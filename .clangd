@@ -1,0 +1,20 @@
+CompileFlags:
+  Remove:
+    - -mtp=*
+    - -march=*
+    - -mtune=*
+    - -fpic
+    - -fvisibility=*
+    - -ffunction-sections
+    - -fdata-sections
+    - -fno-asynchronous-unwind-tables
+    - -fno-unwind-tables
+    - -fno-exceptions
+    - -Wno-invalid-offsetof
+    - -Wno-volatile
+    - -nostartfiles
+    - -specs*
+    - -march=*
+  Add:
+    - --target=aarch64-none-elf
+    - -std=c++23
