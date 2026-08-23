@@ -39,9 +39,9 @@ public:
 
     // mouse coordinate getters
 
-    static void getMouseCoords(float *x, float *y);
+    static void getMouseCoords(float* x, float* y);
 
-    static void getScrollDelta(float *x, float *y);
+    static void getScrollDelta(float* x, float* y);
 
     // specific button funcs
 
@@ -117,11 +117,10 @@ public:
 
     static bool isReleasePadDown() { return isButtonRelease(nn::hid::NpadButton::Down); }
 
-    static nn::hid::NpadBaseState* GetControllerState() {return &curControllerState;}
-
+    static nn::hid::NpadBaseState* GetControllerState() { return &curControllerState; }
 
 private:
-    static bool tryGetContState(nn::hid::NpadBaseState *state, ulong port);
+    static bool tryGetContState(nn::hid::NpadBaseState* state, ulong port);
 
     static char getKeyValue(nn::hid::KeyboardKey key, bool isUpper, bool isModifier);
 

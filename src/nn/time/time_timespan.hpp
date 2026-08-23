@@ -21,10 +21,10 @@
 namespace nn {
 
     struct TimeSpanType {
-      public:
+    public:
         s64 _ns;
 
-      public:
+    public:
         static constexpr ALWAYS_INLINE TimeSpanType FromNanoSeconds(s64 ns) { return {ns}; }
         static constexpr ALWAYS_INLINE TimeSpanType FromMicroSeconds(s64 ms) {
             return FromNanoSeconds(ms * INT64_C(1000));
@@ -96,12 +96,11 @@ namespace nn {
 
     class TimeSpan {
 
-      private:
+    private:
         TimeSpanType m_ts;
 
-      public:
-        constexpr ALWAYS_INLINE TimeSpan(const TimeSpanType& t) : m_ts(t) { /* ... */
-        }
+    public:
+        constexpr ALWAYS_INLINE TimeSpan(const TimeSpanType& t) : m_ts(t) { /* ... */ }
 
         static constexpr ALWAYS_INLINE TimeSpan FromNanoSeconds(s64 ns) { return TimeSpanType::FromNanoSeconds(ns); }
         static constexpr ALWAYS_INLINE TimeSpan FromMicroSeconds(s64 ms) { return TimeSpanType::FromMicroSeconds(ms); }

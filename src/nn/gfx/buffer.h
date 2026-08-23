@@ -7,20 +7,16 @@
 
 #include "types.h"
 
-namespace nn
-{
-    namespace gfx
-    {
-        class BufferInfo
-        {
+namespace nn {
+    namespace gfx {
+        class BufferInfo {
         public:
             void SetDefault();
 
             u64 mInfo; // _0
         };
 
-        class BufferTextureViewInfo
-        {
+        class BufferTextureViewInfo {
         public:
             void SetDefault();
 
@@ -28,5 +24,5 @@ namespace nn
             u64 _8;
             u64 _10;
         };
-    };
-};
+    }; // namespace gfx
+}; // namespace nn

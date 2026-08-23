@@ -25,12 +25,11 @@
 namespace nn::os::detail {
 
     class InternalCriticalSection {
-      private:
+    private:
         InternalCriticalSectionImplByHorizon m_impl;
 
-      public:
-        constexpr InternalCriticalSection() : m_impl() { /* ... */
-        }
+    public:
+        constexpr InternalCriticalSection() : m_impl() { /* ... */ }
 
         constexpr void Initialize() { m_impl.Initialize(); }
         constexpr void Finalize() { m_impl.Finalize(); }

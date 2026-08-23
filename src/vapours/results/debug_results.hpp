@@ -21,8 +21,8 @@ namespace ams::dbg {
 
     R_DEFINE_NAMESPACE_RESULT_MODULE(183);
 
-    R_DEFINE_ERROR_RESULT(CannotDebug,     1);
+    R_DEFINE_ERROR_RESULT(CannotDebug, 1);
     R_DEFINE_ERROR_RESULT(AlreadyAttached, 2);
-    R_DEFINE_ERROR_RESULT(Cancelled,       3);
+    R_DEFINE_ERROR_RESULT(Cancelled, 3);
 
-}
+} // namespace ams::dbg

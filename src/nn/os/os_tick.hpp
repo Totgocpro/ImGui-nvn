@@ -30,16 +30,14 @@ namespace nn::os {
     Tick ConvertToTick(TimeSpan ts);
 
     class Tick {
-      private:
+    private:
         s64 m_tick;
 
-      public:
-        constexpr explicit Tick(s64 t = 0) : m_tick(t) { /* ... */
-        }
-        Tick(TimeSpan ts) : m_tick(ConvertToTick(ts).GetInt64Value()) { /* ... */
-        }
+    public:
+        constexpr explicit Tick(s64 t = 0) : m_tick(t) { /* ... */ }
+        Tick(TimeSpan ts) : m_tick(ConvertToTick(ts).GetInt64Value()) { /* ... */ }
 
-      public:
+    public:
         constexpr s64 GetInt64Value() const { return m_tick; }
         TimeSpan ToTimeSpan() const { return ConvertToTimeSpan(*this); }
 

@@ -4,5 +4,5 @@ namespace nn {
     namespace ui2d {
         class TextureInfo;
         class TextureData;
-    }
-}
+    } // namespace ui2d
+} // namespace nn

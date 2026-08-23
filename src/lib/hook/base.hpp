@@ -3,19 +3,19 @@
 #include "util/func_ptrs.hpp"
 #include "util/modules.hpp"
 
-#include <type_traits>
 #include <cstring>
+#include <type_traits>
 
 #include "nx64/impl.hpp"
 
-#define _HOOK_STATIC_CALLBACK_ASSERT() \
+#define _HOOK_STATIC_CALLBACK_ASSERT()                                                                                 \
     static_assert(!std::is_member_function_pointer_v<CallbackFuncPtr<>>, "Callback method must be static!")
 
-namespace exl::hook {  
+namespace exl::hook {
 
     /* TODO: 32-bit. */
     namespace arch = nx64;
-    
+
     namespace {
         using Entrypoint = util::GenericFuncPtr<void, void*, void*>;
     };
@@ -26,11 +26,9 @@ namespace exl::hook {
         UNREACHABLE;
     }
 
-    inline void Initialize() {
-        arch::Initialize();
-    }
-    
-    template<typename InFunc, typename CbFunc>
+    inline void Initialize() { arch::Initialize(); }
+
+    template <typename InFunc, typename CbFunc>
     CbFunc Hook(InFunc hook, CbFunc callback, bool do_trampoline = false) {
 
         /* Workaround for being unable to cast member functions. */
@@ -56,4 +54,4 @@ namespace exl::hook {
     inline void HookInline(uintptr_t hook, InlineCallback callback) {
         arch::HookInline(hook, reinterpret_cast<uintptr_t>(callback));
     }
-}
+} // namespace exl::hook

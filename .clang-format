@@ -5,4 +5,5 @@ ColumnLimit: 120
 NamespaceIndentation: All
 PointerAlignment: Left
 AlwaysBreakTemplateDeclarations: Yes
+BreakBeforeBraces: Attach
 AccessModifierOffset: -4

@@ -10,7 +10,7 @@ public:
 
     explicit MemoryBuffer(size_t size, nvn::MemoryPoolFlags flags);
 
-    explicit MemoryBuffer(size_t size, void *buffer, nvn::MemoryPoolFlags flags);
+    explicit MemoryBuffer(size_t size, void* buffer, nvn::MemoryPoolFlags flags);
 
     void Finalize();
 
@@ -18,7 +18,7 @@ public:
 
     nvn::BufferAddress GetBufferAddress() const { return buffer.GetAddress(); };
 
-    u8 *GetMemPtr() const { return (u8 *) pool.Map(); }
+    u8* GetMemPtr() const { return (u8*)pool.Map(); }
 
     bool IsBufferReady() { return mIsReady; }
 
@@ -30,6 +30,6 @@ private:
     nvn::MemoryPool pool;
     nvn::Buffer buffer;
 
-    void *memBuffer;
+    void* memBuffer;
     bool mIsReady = false;
 };

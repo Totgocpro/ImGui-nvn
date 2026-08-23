@@ -21,4 +21,4 @@ namespace rtld {
         uint32_t gnu_build_id_start_offset;
         uint32_t gnu_build_id_end_offset;
     };
-}
+} // namespace rtld

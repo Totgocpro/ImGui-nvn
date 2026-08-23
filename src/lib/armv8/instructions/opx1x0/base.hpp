@@ -12,11 +12,9 @@ namespace exl::armv8::inst::impl {
         ACCESSOR(Op3, 16, 22);
         ACCESSOR(Op4, 10, 12);
 
-        constexpr Opx1x0Instruction(u8 op0) : Instruction(0b0100) {
-            SetOp0(op0);
-        }
+        constexpr Opx1x0Instruction(u8 op0) : Instruction(0b0100) { SetOp0(op0); }
     };
-}
+} // namespace exl::armv8::inst::impl
 
 #include "load_store_register_offset/base.hpp"
 #include "load_store_register_unscaled_immediate/base.hpp"

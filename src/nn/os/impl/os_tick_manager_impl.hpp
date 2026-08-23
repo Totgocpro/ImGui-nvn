@@ -29,12 +29,11 @@ namespace nn::os::detail {
         (std::numeric_limits<s64>::max() / TimeSpan::FromSeconds(1).GetNanoSeconds()) - 1;
 
     class TickManager {
-      private:
+    private:
         TickManagerImpl m_impl;
 
-      public:
-        constexpr TickManager() : m_impl() { /* ... */
-        }
+    public:
+        constexpr TickManager() : m_impl() { /* ... */ }
 
         ALWAYS_INLINE Tick GetTick() const { return m_impl.GetTick(); }
 

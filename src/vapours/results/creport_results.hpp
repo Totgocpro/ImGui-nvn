@@ -22,16 +22,16 @@ namespace ams::creport {
     R_DEFINE_NAMESPACE_RESULT_MODULE(168);
 
     R_DEFINE_ERROR_RESULT(UndefinedInstruction, 0);
-    R_DEFINE_ERROR_RESULT(InstructionAbort,     1);
-    R_DEFINE_ERROR_RESULT(DataAbort,            2);
-    R_DEFINE_ERROR_RESULT(AlignmentFault,       3);
-    R_DEFINE_ERROR_RESULT(DebuggerAttached,     4);
-    R_DEFINE_ERROR_RESULT(BreakPoint,           5);
-    R_DEFINE_ERROR_RESULT(UserBreak,            6);
-    R_DEFINE_ERROR_RESULT(DebuggerBreak,        7);
-    R_DEFINE_ERROR_RESULT(UndefinedSystemCall,  8);
-    R_DEFINE_ERROR_RESULT(MemorySystemError,    9);
+    R_DEFINE_ERROR_RESULT(InstructionAbort, 1);
+    R_DEFINE_ERROR_RESULT(DataAbort, 2);
+    R_DEFINE_ERROR_RESULT(AlignmentFault, 3);
+    R_DEFINE_ERROR_RESULT(DebuggerAttached, 4);
+    R_DEFINE_ERROR_RESULT(BreakPoint, 5);
+    R_DEFINE_ERROR_RESULT(UserBreak, 6);
+    R_DEFINE_ERROR_RESULT(DebuggerBreak, 7);
+    R_DEFINE_ERROR_RESULT(UndefinedSystemCall, 8);
+    R_DEFINE_ERROR_RESULT(MemorySystemError, 9);
 
-    R_DEFINE_ERROR_RESULT(IncompleteReport,     99);
+    R_DEFINE_ERROR_RESULT(IncompleteReport, 99);
 
-}
+} // namespace ams::creport

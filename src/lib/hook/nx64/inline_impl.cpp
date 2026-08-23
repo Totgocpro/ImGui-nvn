@@ -22,28 +22,20 @@ namespace exl::hook::nx64 {
     static size_t s_EntryIndex = 0;
 
     extern "C" {
-        extern char exl_inline_hook_impl;
+    extern char exl_inline_hook_impl;
     }
 
-    static uintptr_t GetImpl() {
-        return reinterpret_cast<uintptr_t>(&exl_inline_hook_impl);
-    }
+    static uintptr_t GetImpl() { return reinterpret_cast<uintptr_t>(&exl_inline_hook_impl); }
 
-    static const Entry* GetEntryRx() {
-        return reinterpret_cast<const Entry*>(s_InlineHookJit.GetRo());
-    }
+    static const Entry* GetEntryRx() { return reinterpret_cast<const Entry*>(s_InlineHookJit.GetRo()); }
 
-    static Entry* GetEntryRw() {
-        return reinterpret_cast<Entry*>(s_InlineHookJit.GetRw());
-    }
+    static Entry* GetEntryRw() { return reinterpret_cast<Entry*>(s_InlineHookJit.GetRw()); }
 
-    void InitializeInline() {
-        s_InlineHookJit.Initialize();
-    }
+    void InitializeInline() { s_InlineHookJit.Initialize(); }
 
     void HookInline(uintptr_t hook, uintptr_t callback) {
         /* Ensure enough space in the pool. */
-        if(s_EntryIndex >= InlinePoolCount)
+        if (s_EntryIndex >= InlinePoolCount)
             EXL_ABORT(result::HookTrampolineAllocFail);
 
         /* Grab entry from pool. */
@@ -58,20 +50,18 @@ namespace exl::hook::nx64 {
 
         /* Construct entrypoint instructions. */
         auto impl = GetImpl();
-        entryRw->m_CbEntry = {
-            /* Backup LR register to stack, as we are about to trash it. */
-            inst::SturUnscaledImmediate(reg::LR, reg::SP, -0x10),
-            /* Branch to implementation. */
-            inst::BranchLink(impl - (entryCb + 4)),
-            /* Restore proper LR. */
-            inst::LdurUnscaledImmediate(reg::LR, reg::SP, -0x10),
-            /* Branch to trampoline. */
-            inst::Branch(trampoline - (entryCb + 8))
-        };
+        entryRw->m_CbEntry = {/* Backup LR register to stack, as we are about to trash it. */
+                              inst::SturUnscaledImmediate(reg::LR, reg::SP, -0x10),
+                              /* Branch to implementation. */
+                              inst::BranchLink(impl - (entryCb + 4)),
+                              /* Restore proper LR. */
+                              inst::LdurUnscaledImmediate(reg::LR, reg::SP, -0x10),
+                              /* Branch to trampoline. */
+                              inst::Branch(trampoline - (entryCb + 8))};
         /* Assign callback to be called to be used by impl. */
         entryRw->m_Callback = callback;
 
         /* Finally, flush caches to have RX region to be consistent. */
         s_InlineHookJit.Flush();
     }
-}
+} // namespace exl::hook::nx64

@@ -21,8 +21,8 @@ namespace ams::vi {
 
     R_DEFINE_NAMESPACE_RESULT_MODULE(114);
 
-    R_DEFINE_ERROR_RESULT(OperationFailed,     1);
-    R_DEFINE_ERROR_RESULT(NotSupported,        6);
-    R_DEFINE_ERROR_RESULT(NotFound,            7);
+    R_DEFINE_ERROR_RESULT(OperationFailed, 1);
+    R_DEFINE_ERROR_RESULT(NotSupported, 6);
+    R_DEFINE_ERROR_RESULT(NotFound, 7);
 
-}
+} // namespace ams::vi

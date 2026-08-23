@@ -21,23 +21,23 @@ namespace ams::erpt {
 
     R_DEFINE_NAMESPACE_RESULT_MODULE(147);
 
-    R_DEFINE_ERROR_RESULT(NotInitialized,            1);
-    R_DEFINE_ERROR_RESULT(AlreadyInitialized,        2);
-    R_DEFINE_ERROR_RESULT(OutOfArraySpace,           3);
-    R_DEFINE_ERROR_RESULT(OutOfFieldSpace,           4);
-    R_DEFINE_ERROR_RESULT(OutOfMemory,               5);
-    R_DEFINE_ERROR_RESULT(InvalidArgument,           7);
-    R_DEFINE_ERROR_RESULT(NotFound,                  8);
-    R_DEFINE_ERROR_RESULT(FieldCategoryMismatch,     9);
-    R_DEFINE_ERROR_RESULT(FieldTypeMismatch,        10);
-    R_DEFINE_ERROR_RESULT(AlreadyExists,            11);
-    R_DEFINE_ERROR_RESULT(CorruptJournal,           12);
-    R_DEFINE_ERROR_RESULT(CategoryNotFound,         13);
-    R_DEFINE_ERROR_RESULT(RequiredContextMissing,   14);
-    R_DEFINE_ERROR_RESULT(RequiredFieldMissing,     15);
-    R_DEFINE_ERROR_RESULT(FormatterError,           16);
-    R_DEFINE_ERROR_RESULT(InvalidPowerState,        17);
-    R_DEFINE_ERROR_RESULT(ArrayFieldTooLarge,       18);
-    R_DEFINE_ERROR_RESULT(AlreadyOwned,             19);
+    R_DEFINE_ERROR_RESULT(NotInitialized, 1);
+    R_DEFINE_ERROR_RESULT(AlreadyInitialized, 2);
+    R_DEFINE_ERROR_RESULT(OutOfArraySpace, 3);
+    R_DEFINE_ERROR_RESULT(OutOfFieldSpace, 4);
+    R_DEFINE_ERROR_RESULT(OutOfMemory, 5);
+    R_DEFINE_ERROR_RESULT(InvalidArgument, 7);
+    R_DEFINE_ERROR_RESULT(NotFound, 8);
+    R_DEFINE_ERROR_RESULT(FieldCategoryMismatch, 9);
+    R_DEFINE_ERROR_RESULT(FieldTypeMismatch, 10);
+    R_DEFINE_ERROR_RESULT(AlreadyExists, 11);
+    R_DEFINE_ERROR_RESULT(CorruptJournal, 12);
+    R_DEFINE_ERROR_RESULT(CategoryNotFound, 13);
+    R_DEFINE_ERROR_RESULT(RequiredContextMissing, 14);
+    R_DEFINE_ERROR_RESULT(RequiredFieldMissing, 15);
+    R_DEFINE_ERROR_RESULT(FormatterError, 16);
+    R_DEFINE_ERROR_RESULT(InvalidPowerState, 17);
+    R_DEFINE_ERROR_RESULT(ArrayFieldTooLarge, 18);
+    R_DEFINE_ERROR_RESULT(AlreadyOwned, 19);
 
-}
+} // namespace ams::erpt

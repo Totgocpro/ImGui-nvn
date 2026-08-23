@@ -10,18 +10,17 @@
 // Looks like C calls like malloc etc. are still present, though
 
 namespace Mem {
-  void Init();
+    void Init();
 
-  void* Allocate(size_t size);
+    void* Allocate(size_t size);
 
-  void* AllocateAlign(size_t align, size_t size);
+    void* AllocateAlign(size_t align, size_t size);
 
-  void Deallocate(void *ptr);
+    void Deallocate(void* ptr);
 
-  void* Reallocate(void *ptr, size_t new_size);
+    void* Reallocate(void* ptr, size_t new_size);
 
-  // Nouveaux wrappers pour la mémoire
-  void* Set(void* dest, int ch, size_t count);
-  void* Copy(void* dest, const void* src, size_t count);
-}
-
+    // Nouveaux wrappers pour la mémoire
+    void* Set(void* dest, int ch, size_t count);
+    void* Copy(void* dest, const void* src, size_t count);
+} // namespace Mem

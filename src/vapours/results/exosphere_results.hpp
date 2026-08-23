@@ -22,9 +22,8 @@ namespace ams::exosphere {
     /* Please note: These results are all custom, and not official. */
     R_DEFINE_NAMESPACE_RESULT_MODULE(444);
 
-
     /* Result 1-1000 reserved for Atmosphere. */
-    R_DEFINE_ERROR_RESULT(NotPresent,       1);
-    R_DEFINE_ERROR_RESULT(VersionMismatch,  2);
+    R_DEFINE_ERROR_RESULT(NotPresent, 1);
+    R_DEFINE_ERROR_RESULT(VersionMismatch, 2);
 
-}
+} // namespace ams::exosphere

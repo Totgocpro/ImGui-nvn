@@ -1,4 +1,5 @@
 #pragma once
+#include "types.h"
 
 namespace exl::hook::nx64 {
 
@@ -19,25 +20,17 @@ namespace exl::hook::nx64 {
     namespace impl {
         /* This type is only unioned with GpRegisters, so this is valid. */
         struct GpRegisterAccessorImpl {
-            GpRegisters& Get() {
-                return *reinterpret_cast<GpRegisters*>(this);
-            }
+            GpRegisters& Get() { return *reinterpret_cast<GpRegisters*>(this); }
         };
 
         struct GpRegisterAccessor64 : public GpRegisterAccessorImpl {
-            u64& operator[](int index)
-            {
-                return Get().m_Gp[index].X;
-            }
+            u64& operator[](int index) { return Get().m_Gp[index].X; }
         };
 
         struct GpRegisterAccessor32 : public GpRegisterAccessorImpl {
-            u32& operator[](int index)
-            {
-                return Get().m_Gp[index].W;
-            }
+            u32& operator[](int index) { return Get().m_Gp[index].W; }
         };
-    }
+    } // namespace impl
 
     struct InlineCtx {
         union {
@@ -49,4 +42,4 @@ namespace exl::hook::nx64 {
     };
 
     void InitializeInline();
-}
+} // namespace exl::hook::nx64

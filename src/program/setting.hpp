@@ -25,4 +25,4 @@ namespace exl::setting {
     /* Sanity checks. */
     static_assert(ALIGN_UP(JitSize, PAGE_SIZE) == JitSize, "");
     static_assert(ALIGN_UP(InlinePoolSize, PAGE_SIZE) == JitSize, "");
-}
+} // namespace exl::setting

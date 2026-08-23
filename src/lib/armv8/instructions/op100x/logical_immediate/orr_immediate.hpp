@@ -2,13 +2,13 @@
 
 #include "base.hpp"
 
-#include <bit>
 #include <algorithm>
+#include <bit>
 
 namespace exl::armv8::inst {
 
     struct OrrImmediate : public impl::op100x::LogicalImmediate {
-        
+
         static constexpr u8 Opc = 0b01;
 
         static constexpr auto ImmBase = 10;
@@ -21,17 +21,17 @@ namespace exl::armv8::inst {
 
         static constexpr auto NLow = 22;
 
-        ACCESSOR(N,     NLow);
-        ACCESSOR(Immr,  ImmrLow, ImmrHigh);
-        ACCESSOR(Imms,  ImmsLow, ImmsHigh);
-        ACCESSOR(Rn,    5, 10);
-        ACCESSOR(Rd,    0, 5);
+        ACCESSOR(N, NLow);
+        ACCESSOR(Immr, ImmrLow, ImmrHigh);
+        ACCESSOR(Imms, ImmsLow, ImmsHigh);
+        ACCESSOR(Rn, 5, 10);
+        ACCESSOR(Rd, 0, 5);
 
         using ImmType = u16;
 
-        static constexpr auto RMaskForImm  = util::Mask<ImmType, ImmrLow - ImmBase, ImmrHigh - ImmBase>();
-        static constexpr auto SMaskForImm  = util::Mask<ImmType, ImmsLow - ImmBase, ImmsHigh - ImmBase>();
-        static constexpr auto NMaskForImm  = util::Mask<ImmType, NLow - ImmBase>();
+        static constexpr auto RMaskForImm = util::Mask<ImmType, ImmrLow - ImmBase, ImmrHigh - ImmBase>();
+        static constexpr auto SMaskForImm = util::Mask<ImmType, ImmsLow - ImmBase, ImmsHigh - ImmBase>();
+        static constexpr auto NMaskForImm = util::Mask<ImmType, NLow - ImmBase>();
 
         static constexpr util::BitSet<ImmType> EncodeImmediate(ImmType imm) {
             /*
@@ -64,12 +64,11 @@ namespace exl::armv8::inst {
             b.SetBits<SMaskForImm>(s);
             b.SetBits<NMaskForImm>(n);
             return b;
-        } 
-
+        }
 
         constexpr OrrImmediate(reg::Register rd, reg::Register rn, ImmType imm) : LogicalImmediate(rd.Is64(), Opc) {
             auto immb = EncodeImmediate(imm);
-            
+
             /* static_asert(rd.Is64() == rn.Is64(), ""); */
             /* static_assert(rd.Is32() != immb.BitsOf<ImmMask3>(), ""); */
 
@@ -79,12 +78,11 @@ namespace exl::armv8::inst {
             SetRn(rn.Index());
             SetRd(rd.Index());
         }
-
     };
 
-    //static constexpr auto Test = OrrImmediate(reg::X0, reg::X1, 0b11111);
+    // static constexpr auto Test = OrrImmediate(reg::X0, reg::X1, 0b11111);
 
-    //static_assert(Test.Value()   == 0xB2401020, "");
-    //static_assert(OrrImmediate(reg::W2, reg::W3, 0b111100).Value()  == 0x321E0C62, "");
-    //static_assert(OrrImmediate(reg::X4, reg::X5, 0b111).Value()     == 0xB24008A4, "");
-}
+    // static_assert(Test.Value()   == 0xB2401020, "");
+    // static_assert(OrrImmediate(reg::W2, reg::W3, 0b111100).Value()  == 0x321E0C62, "");
+    // static_assert(OrrImmediate(reg::X4, reg::X5, 0b111).Value()     == 0xB24008A4, "");
+} // namespace exl::armv8::inst

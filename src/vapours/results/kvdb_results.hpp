@@ -21,13 +21,13 @@ namespace ams::kvdb {
 
     R_DEFINE_NAMESPACE_RESULT_MODULE(20);
 
-    R_DEFINE_ERROR_RESULT(OutOfKeyResource,        1);
-    R_DEFINE_ERROR_RESULT(KeyNotFound,             2);
-    R_DEFINE_ERROR_RESULT(AllocationFailed,        4);
-    R_DEFINE_ERROR_RESULT(InvalidKeyValue,         5);
-    R_DEFINE_ERROR_RESULT(BufferInsufficient,      6);
+    R_DEFINE_ERROR_RESULT(OutOfKeyResource, 1);
+    R_DEFINE_ERROR_RESULT(KeyNotFound, 2);
+    R_DEFINE_ERROR_RESULT(AllocationFailed, 4);
+    R_DEFINE_ERROR_RESULT(InvalidKeyValue, 5);
+    R_DEFINE_ERROR_RESULT(BufferInsufficient, 6);
 
-    R_DEFINE_ERROR_RESULT(InvalidFilesystemState,  8);
-    R_DEFINE_ERROR_RESULT(NotCreated,              9);
+    R_DEFINE_ERROR_RESULT(InvalidFilesystemState, 8);
+    R_DEFINE_ERROR_RESULT(NotCreated, 9);
 
-}
+} // namespace ams::kvdb

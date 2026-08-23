@@ -23,19 +23,17 @@ namespace nn::os::detail {
     class InternalConditionVariableImplByHorizon;
 
     class InternalCriticalSectionImplByHorizon {
-      private:
+    private:
         friend class InternalConditionVariableImplByHorizon;
 
-      private:
+    private:
         u32 m_thread_handle;
 
-      public:
-        constexpr InternalCriticalSectionImplByHorizon() : m_thread_handle(INVALID_HANDLE) { /* ... */
-        }
+    public:
+        constexpr InternalCriticalSectionImplByHorizon() : m_thread_handle(INVALID_HANDLE) { /* ... */ }
 
         constexpr void Initialize() { m_thread_handle = INVALID_HANDLE; }
-        constexpr void Finalize() { /* ... */
-        }
+        constexpr void Finalize() { /* ... */ }
 
         void Enter();
         bool TryEnter();

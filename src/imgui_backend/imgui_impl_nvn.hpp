@@ -2,18 +2,18 @@
 
 #define IMGUI_USER_CONFIG "imgui_backend/nvn_imgui_config.h"
 
+#include "MemoryBuffer.h"
 #include "imgui.h"
 #include "nvn_Cpp.h"
 #include "nvn_CppMethods.h"
 #include "types.h"
-#include "MemoryBuffer.h"
 
 #include "os/os_tick.hpp"
 
 #ifdef __cplusplus
 
 struct CompiledData {
-    u8 *ptr;
+    u8* ptr;
     ulong size;
 };
 
@@ -30,7 +30,6 @@ struct BinaryHeader {
     u32 mVertexDataOffset;
     u32 mFragmentControlOffset;
     u32 mFragmentDataOffset;
-
 };
 
 namespace ImguiNvnBackend {
@@ -39,18 +38,18 @@ namespace ImguiNvnBackend {
     static constexpr int MaxSampDescriptors = 256 + 100;
 
     struct NvnBackendInitInfo {
-        nvn::Device *device;
-        nvn::Queue *queue;
-        nvn::CommandBuffer *cmdBuf;
+        nvn::Device* device;
+        nvn::Queue* queue;
+        nvn::CommandBuffer* cmdBuf;
     };
 
     struct NvnBackendData {
 
         // general data
 
-        nvn::Device *device;
-        nvn::Queue *queue;
-        nvn::CommandBuffer *cmdBuf;
+        nvn::Device* device;
+        nvn::Queue* queue;
+        nvn::CommandBuffer* cmdBuf;
 
         // builders
 
@@ -63,8 +62,8 @@ namespace ImguiNvnBackend {
 
         nvn::Program shaderProgram;
 
-        MemoryBuffer *shaderMemory;
-        MemoryBuffer *uniformMemory;
+        MemoryBuffer* shaderMemory;
+        MemoryBuffer* uniformMemory;
 
         nvn::ShaderData shaderDatas[2]; // 0 - Vert 1 - Frag
 
@@ -89,8 +88,8 @@ namespace ImguiNvnBackend {
 
         // render data
 
-        MemoryBuffer *vtxBuffer;
-        MemoryBuffer *idxBuffer;
+        MemoryBuffer* vtxBuffer;
+        MemoryBuffer* idxBuffer;
 
         // misc data
 
@@ -100,16 +99,15 @@ namespace ImguiNvnBackend {
         bool isDisableInput = true;
 
         CompiledData imguiShaderBinary;
-
     };
 
     bool createShaders();
 
-    bool setupShaders(u8 *shaderBinary, ulong binarySize);
+    bool setupShaders(u8* shaderBinary, ulong binarySize);
 
     bool setupFont();
 
-    void InitBackend(const NvnBackendInitInfo &initInfo);
+    void InitBackend(const NvnBackendInitInfo& initInfo);
 
     void ShutdownBackend();
 
@@ -119,9 +117,9 @@ namespace ImguiNvnBackend {
 
     void setRenderStates();
 
-    void renderDrawData(ImDrawData *drawData);
+    void renderDrawData(ImDrawData* drawData);
 
-    NvnBackendData *getBackendData();
+    NvnBackendData* getBackendData();
 }; // namespace ImguiNvnBackend
 
 #endif

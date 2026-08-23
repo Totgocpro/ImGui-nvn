@@ -26,12 +26,11 @@
 namespace nn::os::detail {
 
     class InternalConditionVariable {
-      private:
+    private:
         InternalConditionVariableImplByHorizon m_impl;
 
-      public:
-        constexpr InternalConditionVariable() : m_impl() { /* ... */
-        }
+    public:
+        constexpr InternalConditionVariable() : m_impl() { /* ... */ }
 
         constexpr void Initialize() { m_impl.Initialize(); }
 

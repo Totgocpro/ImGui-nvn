@@ -25,10 +25,10 @@
 namespace nn::os::detail {
 
     class TimeoutHelper {
-      private:
+    private:
         Tick m_absolute_end_tick;
 
-      public:
+    public:
         explicit TimeoutHelper(TimeSpan timeout) {
             if (timeout == TimeSpan::FromNanoSeconds(0)) {
                 /* If timeout is zero, don't do relative tick calculations. */

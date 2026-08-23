@@ -22,7 +22,7 @@ namespace nn::os::detail {
     using TargetTimeSpan = ::nn::TimeSpan;
 
     class TimeoutHelperImpl {
-      public:
+    public:
         static TargetTimeSpan ConvertToImplTime(Tick tick) { return detail::GetTickManager().ConvertToTimeSpan(tick); }
 
         static void Sleep(TimeSpan tm);

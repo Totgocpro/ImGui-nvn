@@ -22,9 +22,9 @@ namespace exl::armv8::inst {
         }
     };
 
-    static_assert(Ret(reg::X0).Value()  == 0xD65F0000, "");
-    static_assert(Ret(reg::X1).Value()  == 0xD65F0020, "");
-    static_assert(Ret(reg::X2).Value()  == 0xD65F0040, "");
+    static_assert(Ret(reg::X0).Value() == 0xD65F0000, "");
+    static_assert(Ret(reg::X1).Value() == 0xD65F0020, "");
+    static_assert(Ret(reg::X2).Value() == 0xD65F0040, "");
     static_assert(Ret(reg::X30).Value() == 0xD65F03C0, "");
-    static_assert(Ret().Value()         == 0xD65F03C0, "");
-}
+    static_assert(Ret().Value() == 0xD65F03C0, "");
+} // namespace exl::armv8::inst

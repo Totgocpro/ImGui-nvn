@@ -2,9 +2,7 @@
 
 #include "types.h"
 
-#define IMGUINVN_ADDDRAW(FuncBody) nvnImGui::addDrawFunc([]() {             \
-FuncBody                                                                    \
-});                                                                         \
+#define IMGUINVN_ADDDRAW(FuncBody) nvnImGui::addDrawFunc([]() { FuncBody });
 
 namespace nvnImGui {
 
@@ -17,4 +15,4 @@ namespace nvnImGui {
     void procDraw();
 
     void addDrawFunc(ProcDrawFunc func);
-}
+} // namespace nvnImGui

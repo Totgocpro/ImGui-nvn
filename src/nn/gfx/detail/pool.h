@@ -2,16 +2,12 @@
 
 #include "deviceimpl.h"
 
-namespace nn
-{
-    namespace gfx
-    {
+namespace nn {
+    namespace gfx {
         struct MemoryPoolInfo;
 
-        namespace detail
-        {
-            class MemoryPoolData
-            {
+        namespace detail {
+            class MemoryPoolData {
             public:
                 void SetDefault();
 
@@ -20,22 +16,24 @@ namespace nn
                 u64 _8;
             };
 
-            template<typename T>
-            class MemoryPoolImpl
-            {
+            template <typename T>
+            class MemoryPoolImpl {
             public:
                 MemoryPoolImpl();
                 ~MemoryPoolImpl();
 
-                void Initialize(nn::gfx::detail::DeviceImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8>>> *, nn::gfx::MemoryPoolInfo const &);
-                void Finalize(nn::gfx::detail::DeviceImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8>>> *);
+                void Initialize(
+                    nn::gfx::detail::DeviceImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8>>>*,
+                    nn::gfx::MemoryPoolInfo const&);
+                void Finalize(
+                    nn::gfx::detail::DeviceImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8>>>*);
                 void* Map() const;
                 void Unmap() const;
                 void FlushMappedRange(s64, u64) const;
                 void InvalidateMappedRange(s64, u64) const;
 
                 u8 _0[0x120]; // pool data
-            };   
-        };
-    };
-};
+            };
+        }; // namespace detail
+    }; // namespace gfx
+}; // namespace nn

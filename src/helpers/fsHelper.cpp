@@ -1,11 +1,11 @@
 #include "fsHelper.h"
-#include "logger/Logger.hpp"
 #include "diag/assert.hpp"
 #include "helpers/memoryHelper.h"
 #include "init.h"
+#include "logger/Logger.hpp"
 
 namespace FsHelper {
-    nn::Result writeFileToPath(void *buf, size_t size, const char *path) {
+    nn::Result writeFileToPath(void* buf, size_t size, const char* path) {
         nn::fs::FileHandle handle;
 
         if (isFileExist(path)) {
@@ -36,7 +36,7 @@ namespace FsHelper {
     }
 
     // make sure to free buffer after usage is done
-    void loadFileFromPath(LoadData &loadData) {
+    void loadFileFromPath(LoadData& loadData) {
 
         nn::fs::FileHandle handle;
 
@@ -56,8 +56,7 @@ namespace FsHelper {
         nn::fs::CloseFile(handle);
     }
 
-
-    long getFileSize(const char *path) {
+    long getFileSize(const char* path) {
         nn::fs::FileHandle handle;
         long result = -1;
 
@@ -71,10 +70,10 @@ namespace FsHelper {
         return result;
     }
 
-    bool isFileExist(const char *path) {
+    bool isFileExist(const char* path) {
         nn::fs::DirectoryEntryType type;
         nn::Result result = nn::fs::GetEntryType(&type, path);
 
         return type == nn::fs::DirectoryEntryType_File;
     }
-}
+} // namespace FsHelper

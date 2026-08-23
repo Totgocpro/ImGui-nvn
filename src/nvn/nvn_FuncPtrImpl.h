@@ -519,371 +519,291 @@ PFNNVNCOMMANDBUFFERWAITEVENTPROC pfnc_nvnCommandBufferWaitEvent;
 PFNNVNCOMMANDBUFFERSIGNALEVENTPROC pfnc_nvnCommandBufferSignalEvent;
 
 void nvnLoadCProcs(const NVNdevice* device, PFNNVNDEVICEGETPROCADDRESSPROC deviceGetProcAddress) {
-    pfnc_nvnDeviceBuilderSetDefaults = (PFNNVNDEVICEBUILDERSETDEFAULTSPROC)deviceGetProcAddress(
-        device, "nvnDeviceBuilderSetDefaults");
+    pfnc_nvnDeviceBuilderSetDefaults =
+        (PFNNVNDEVICEBUILDERSETDEFAULTSPROC)deviceGetProcAddress(device, "nvnDeviceBuilderSetDefaults");
     pfnc_nvnDeviceBuilderSetFlags =
         (PFNNVNDEVICEBUILDERSETFLAGSPROC)deviceGetProcAddress(device, "nvnDeviceBuilderSetFlags");
-    pfnc_nvnDeviceInitialize =
-        (PFNNVNDEVICEINITIALIZEPROC)deviceGetProcAddress(device, "nvnDeviceInitialize");
-    pfnc_nvnDeviceFinalize =
-        (PFNNVNDEVICEFINALIZEPROC)deviceGetProcAddress(device, "nvnDeviceFinalize");
-    pfnc_nvnDeviceSetDebugLabel =
-        (PFNNVNDEVICESETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnDeviceSetDebugLabel");
+    pfnc_nvnDeviceInitialize = (PFNNVNDEVICEINITIALIZEPROC)deviceGetProcAddress(device, "nvnDeviceInitialize");
+    pfnc_nvnDeviceFinalize = (PFNNVNDEVICEFINALIZEPROC)deviceGetProcAddress(device, "nvnDeviceFinalize");
+    pfnc_nvnDeviceSetDebugLabel = (PFNNVNDEVICESETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnDeviceSetDebugLabel");
     pfnc_nvnDeviceGetProcAddress =
         (PFNNVNDEVICEGETPROCADDRESSPROC)deviceGetProcAddress(device, "nvnDeviceGetProcAddress");
-    pfnc_nvnDeviceGetInteger =
-        (PFNNVNDEVICEGETINTEGERPROC)deviceGetProcAddress(device, "nvnDeviceGetInteger");
+    pfnc_nvnDeviceGetInteger = (PFNNVNDEVICEGETINTEGERPROC)deviceGetProcAddress(device, "nvnDeviceGetInteger");
     pfnc_nvnDeviceGetCurrentTimestampInNanoseconds =
         (PFNNVNDEVICEGETCURRENTTIMESTAMPINNANOSECONDSPROC)deviceGetProcAddress(
             device, "nvnDeviceGetCurrentTimestampInNanoseconds");
     pfnc_nvnDeviceSetIntermediateShaderCache =
-        (PFNNVNDEVICESETINTERMEDIATESHADERCACHEPROC)deviceGetProcAddress(
-            device, "nvnDeviceSetIntermediateShaderCache");
+        (PFNNVNDEVICESETINTERMEDIATESHADERCACHEPROC)deviceGetProcAddress(device, "nvnDeviceSetIntermediateShaderCache");
     pfnc_nvnDeviceGetTextureHandle =
         (PFNNVNDEVICEGETTEXTUREHANDLEPROC)deviceGetProcAddress(device, "nvnDeviceGetTextureHandle");
-    pfnc_nvnDeviceGetTexelFetchHandle = (PFNNVNDEVICEGETTEXELFETCHHANDLEPROC)deviceGetProcAddress(
-        device, "nvnDeviceGetTexelFetchHandle");
+    pfnc_nvnDeviceGetTexelFetchHandle =
+        (PFNNVNDEVICEGETTEXELFETCHHANDLEPROC)deviceGetProcAddress(device, "nvnDeviceGetTexelFetchHandle");
     pfnc_nvnDeviceGetImageHandle =
         (PFNNVNDEVICEGETIMAGEHANDLEPROC)deviceGetProcAddress(device, "nvnDeviceGetImageHandle");
-    pfnc_nvnDeviceInstallDebugCallback = (PFNNVNDEVICEINSTALLDEBUGCALLBACKPROC)deviceGetProcAddress(
-        device, "nvnDeviceInstallDebugCallback");
+    pfnc_nvnDeviceInstallDebugCallback =
+        (PFNNVNDEVICEINSTALLDEBUGCALLBACKPROC)deviceGetProcAddress(device, "nvnDeviceInstallDebugCallback");
     pfnc_nvnDeviceGenerateDebugDomainId =
-        (PFNNVNDEVICEGENERATEDEBUGDOMAINIDPROC)deviceGetProcAddress(
-            device, "nvnDeviceGenerateDebugDomainId");
-    pfnc_nvnDeviceSetWindowOriginMode = (PFNNVNDEVICESETWINDOWORIGINMODEPROC)deviceGetProcAddress(
-        device, "nvnDeviceSetWindowOriginMode");
-    pfnc_nvnDeviceSetDepthMode =
-        (PFNNVNDEVICESETDEPTHMODEPROC)deviceGetProcAddress(device, "nvnDeviceSetDepthMode");
+        (PFNNVNDEVICEGENERATEDEBUGDOMAINIDPROC)deviceGetProcAddress(device, "nvnDeviceGenerateDebugDomainId");
+    pfnc_nvnDeviceSetWindowOriginMode =
+        (PFNNVNDEVICESETWINDOWORIGINMODEPROC)deviceGetProcAddress(device, "nvnDeviceSetWindowOriginMode");
+    pfnc_nvnDeviceSetDepthMode = (PFNNVNDEVICESETDEPTHMODEPROC)deviceGetProcAddress(device, "nvnDeviceSetDepthMode");
     pfnc_nvnDeviceRegisterFastClearColor =
-        (PFNNVNDEVICEREGISTERFASTCLEARCOLORPROC)deviceGetProcAddress(
-            device, "nvnDeviceRegisterFastClearColor");
+        (PFNNVNDEVICEREGISTERFASTCLEARCOLORPROC)deviceGetProcAddress(device, "nvnDeviceRegisterFastClearColor");
     pfnc_nvnDeviceRegisterFastClearColori =
-        (PFNNVNDEVICEREGISTERFASTCLEARCOLORIPROC)deviceGetProcAddress(
-            device, "nvnDeviceRegisterFastClearColori");
+        (PFNNVNDEVICEREGISTERFASTCLEARCOLORIPROC)deviceGetProcAddress(device, "nvnDeviceRegisterFastClearColori");
     pfnc_nvnDeviceRegisterFastClearColorui =
-        (PFNNVNDEVICEREGISTERFASTCLEARCOLORUIPROC)deviceGetProcAddress(
-            device, "nvnDeviceRegisterFastClearColorui");
+        (PFNNVNDEVICEREGISTERFASTCLEARCOLORUIPROC)deviceGetProcAddress(device, "nvnDeviceRegisterFastClearColorui");
     pfnc_nvnDeviceRegisterFastClearDepth =
-        (PFNNVNDEVICEREGISTERFASTCLEARDEPTHPROC)deviceGetProcAddress(
-            device, "nvnDeviceRegisterFastClearDepth");
-    pfnc_nvnDeviceGetWindowOriginMode = (PFNNVNDEVICEGETWINDOWORIGINMODEPROC)deviceGetProcAddress(
-        device, "nvnDeviceGetWindowOriginMode");
-    pfnc_nvnDeviceGetDepthMode =
-        (PFNNVNDEVICEGETDEPTHMODEPROC)deviceGetProcAddress(device, "nvnDeviceGetDepthMode");
+        (PFNNVNDEVICEREGISTERFASTCLEARDEPTHPROC)deviceGetProcAddress(device, "nvnDeviceRegisterFastClearDepth");
+    pfnc_nvnDeviceGetWindowOriginMode =
+        (PFNNVNDEVICEGETWINDOWORIGINMODEPROC)deviceGetProcAddress(device, "nvnDeviceGetWindowOriginMode");
+    pfnc_nvnDeviceGetDepthMode = (PFNNVNDEVICEGETDEPTHMODEPROC)deviceGetProcAddress(device, "nvnDeviceGetDepthMode");
     pfnc_nvnDeviceGetTimestampInNanoseconds =
-        (PFNNVNDEVICEGETTIMESTAMPINNANOSECONDSPROC)deviceGetProcAddress(
-            device, "nvnDeviceGetTimestampInNanoseconds");
+        (PFNNVNDEVICEGETTIMESTAMPINNANOSECONDSPROC)deviceGetProcAddress(device, "nvnDeviceGetTimestampInNanoseconds");
     pfnc_nvnDeviceApplyDeferredFinalizes =
-        (PFNNVNDEVICEAPPLYDEFERREDFINALIZESPROC)deviceGetProcAddress(
-            device, "nvnDeviceApplyDeferredFinalizes");
+        (PFNNVNDEVICEAPPLYDEFERREDFINALIZESPROC)deviceGetProcAddress(device, "nvnDeviceApplyDeferredFinalizes");
     pfnc_nvnDeviceFinalizeCommandHandle =
-        (PFNNVNDEVICEFINALIZECOMMANDHANDLEPROC)deviceGetProcAddress(
-            device, "nvnDeviceFinalizeCommandHandle");
-    pfnc_nvnDeviceWalkDebugDatabase = (PFNNVNDEVICEWALKDEBUGDATABASEPROC)deviceGetProcAddress(
-        device, "nvnDeviceWalkDebugDatabase");
+        (PFNNVNDEVICEFINALIZECOMMANDHANDLEPROC)deviceGetProcAddress(device, "nvnDeviceFinalizeCommandHandle");
+    pfnc_nvnDeviceWalkDebugDatabase =
+        (PFNNVNDEVICEWALKDEBUGDATABASEPROC)deviceGetProcAddress(device, "nvnDeviceWalkDebugDatabase");
     pfnc_nvnDeviceGetSeparateTextureHandle =
-        (PFNNVNDEVICEGETSEPARATETEXTUREHANDLEPROC)deviceGetProcAddress(
-            device, "nvnDeviceGetSeparateTextureHandle");
+        (PFNNVNDEVICEGETSEPARATETEXTUREHANDLEPROC)deviceGetProcAddress(device, "nvnDeviceGetSeparateTextureHandle");
     pfnc_nvnDeviceGetSeparateSamplerHandle =
-        (PFNNVNDEVICEGETSEPARATESAMPLERHANDLEPROC)deviceGetProcAddress(
-            device, "nvnDeviceGetSeparateSamplerHandle");
+        (PFNNVNDEVICEGETSEPARATESAMPLERHANDLEPROC)deviceGetProcAddress(device, "nvnDeviceGetSeparateSamplerHandle");
     pfnc_nvnDeviceIsExternalDebuggerAttached =
-        (PFNNVNDEVICEISEXTERNALDEBUGGERATTACHEDPROC)deviceGetProcAddress(
-            device, "nvnDeviceIsExternalDebuggerAttached");
-    pfnc_nvnQueueGetError =
-        (PFNNVNQUEUEGETERRORPROC)deviceGetProcAddress(device, "nvnQueueGetError");
+        (PFNNVNDEVICEISEXTERNALDEBUGGERATTACHEDPROC)deviceGetProcAddress(device, "nvnDeviceIsExternalDebuggerAttached");
+    pfnc_nvnQueueGetError = (PFNNVNQUEUEGETERRORPROC)deviceGetProcAddress(device, "nvnQueueGetError");
     pfnc_nvnQueueGetTotalCommandMemoryUsed =
-        (PFNNVNQUEUEGETTOTALCOMMANDMEMORYUSEDPROC)deviceGetProcAddress(
-            device, "nvnQueueGetTotalCommandMemoryUsed");
+        (PFNNVNQUEUEGETTOTALCOMMANDMEMORYUSEDPROC)deviceGetProcAddress(device, "nvnQueueGetTotalCommandMemoryUsed");
     pfnc_nvnQueueGetTotalControlMemoryUsed =
-        (PFNNVNQUEUEGETTOTALCONTROLMEMORYUSEDPROC)deviceGetProcAddress(
-            device, "nvnQueueGetTotalControlMemoryUsed");
+        (PFNNVNQUEUEGETTOTALCONTROLMEMORYUSEDPROC)deviceGetProcAddress(device, "nvnQueueGetTotalControlMemoryUsed");
     pfnc_nvnQueueGetTotalComputeMemoryUsed =
-        (PFNNVNQUEUEGETTOTALCOMPUTEMEMORYUSEDPROC)deviceGetProcAddress(
-            device, "nvnQueueGetTotalComputeMemoryUsed");
+        (PFNNVNQUEUEGETTOTALCOMPUTEMEMORYUSEDPROC)deviceGetProcAddress(device, "nvnQueueGetTotalComputeMemoryUsed");
     pfnc_nvnQueueResetMemoryUsageCounts =
-        (PFNNVNQUEUERESETMEMORYUSAGECOUNTSPROC)deviceGetProcAddress(
-            device, "nvnQueueResetMemoryUsageCounts");
+        (PFNNVNQUEUERESETMEMORYUSAGECOUNTSPROC)deviceGetProcAddress(device, "nvnQueueResetMemoryUsageCounts");
     pfnc_nvnQueueBuilderSetDevice =
         (PFNNVNQUEUEBUILDERSETDEVICEPROC)deviceGetProcAddress(device, "nvnQueueBuilderSetDevice");
-    pfnc_nvnQueueBuilderSetDefaults = (PFNNVNQUEUEBUILDERSETDEFAULTSPROC)deviceGetProcAddress(
-        device, "nvnQueueBuilderSetDefaults");
+    pfnc_nvnQueueBuilderSetDefaults =
+        (PFNNVNQUEUEBUILDERSETDEFAULTSPROC)deviceGetProcAddress(device, "nvnQueueBuilderSetDefaults");
     pfnc_nvnQueueBuilderSetFlags =
         (PFNNVNQUEUEBUILDERSETFLAGSPROC)deviceGetProcAddress(device, "nvnQueueBuilderSetFlags");
     pfnc_nvnQueueBuilderSetCommandMemorySize =
-        (PFNNVNQUEUEBUILDERSETCOMMANDMEMORYSIZEPROC)deviceGetProcAddress(
-            device, "nvnQueueBuilderSetCommandMemorySize");
+        (PFNNVNQUEUEBUILDERSETCOMMANDMEMORYSIZEPROC)deviceGetProcAddress(device, "nvnQueueBuilderSetCommandMemorySize");
     pfnc_nvnQueueBuilderSetComputeMemorySize =
-        (PFNNVNQUEUEBUILDERSETCOMPUTEMEMORYSIZEPROC)deviceGetProcAddress(
-            device, "nvnQueueBuilderSetComputeMemorySize");
+        (PFNNVNQUEUEBUILDERSETCOMPUTEMEMORYSIZEPROC)deviceGetProcAddress(device, "nvnQueueBuilderSetComputeMemorySize");
     pfnc_nvnQueueBuilderSetControlMemorySize =
-        (PFNNVNQUEUEBUILDERSETCONTROLMEMORYSIZEPROC)deviceGetProcAddress(
-            device, "nvnQueueBuilderSetControlMemorySize");
+        (PFNNVNQUEUEBUILDERSETCONTROLMEMORYSIZEPROC)deviceGetProcAddress(device, "nvnQueueBuilderSetControlMemorySize");
     pfnc_nvnQueueBuilderGetQueueMemorySize =
-        (PFNNVNQUEUEBUILDERGETQUEUEMEMORYSIZEPROC)deviceGetProcAddress(
-            device, "nvnQueueBuilderGetQueueMemorySize");
-    pfnc_nvnQueueBuilderSetQueueMemory = (PFNNVNQUEUEBUILDERSETQUEUEMEMORYPROC)deviceGetProcAddress(
-        device, "nvnQueueBuilderSetQueueMemory");
-    pfnc_nvnQueueBuilderSetCommandFlushThreshold =
-        (PFNNVNQUEUEBUILDERSETCOMMANDFLUSHTHRESHOLDPROC)deviceGetProcAddress(
-            device, "nvnQueueBuilderSetCommandFlushThreshold");
-    pfnc_nvnQueueInitialize =
-        (PFNNVNQUEUEINITIALIZEPROC)deviceGetProcAddress(device, "nvnQueueInitialize");
-    pfnc_nvnQueueFinalize =
-        (PFNNVNQUEUEFINALIZEPROC)deviceGetProcAddress(device, "nvnQueueFinalize");
-    pfnc_nvnQueueSetDebugLabel =
-        (PFNNVNQUEUESETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnQueueSetDebugLabel");
-    pfnc_nvnQueueSubmitCommands =
-        (PFNNVNQUEUESUBMITCOMMANDSPROC)deviceGetProcAddress(device, "nvnQueueSubmitCommands");
+        (PFNNVNQUEUEBUILDERGETQUEUEMEMORYSIZEPROC)deviceGetProcAddress(device, "nvnQueueBuilderGetQueueMemorySize");
+    pfnc_nvnQueueBuilderSetQueueMemory =
+        (PFNNVNQUEUEBUILDERSETQUEUEMEMORYPROC)deviceGetProcAddress(device, "nvnQueueBuilderSetQueueMemory");
+    pfnc_nvnQueueBuilderSetCommandFlushThreshold = (PFNNVNQUEUEBUILDERSETCOMMANDFLUSHTHRESHOLDPROC)deviceGetProcAddress(
+        device, "nvnQueueBuilderSetCommandFlushThreshold");
+    pfnc_nvnQueueInitialize = (PFNNVNQUEUEINITIALIZEPROC)deviceGetProcAddress(device, "nvnQueueInitialize");
+    pfnc_nvnQueueFinalize = (PFNNVNQUEUEFINALIZEPROC)deviceGetProcAddress(device, "nvnQueueFinalize");
+    pfnc_nvnQueueSetDebugLabel = (PFNNVNQUEUESETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnQueueSetDebugLabel");
+    pfnc_nvnQueueSubmitCommands = (PFNNVNQUEUESUBMITCOMMANDSPROC)deviceGetProcAddress(device, "nvnQueueSubmitCommands");
     pfnc_nvnQueueFlush = (PFNNVNQUEUEFLUSHPROC)deviceGetProcAddress(device, "nvnQueueFlush");
     pfnc_nvnQueueFinish = (PFNNVNQUEUEFINISHPROC)deviceGetProcAddress(device, "nvnQueueFinish");
-    pfnc_nvnQueuePresentTexture =
-        (PFNNVNQUEUEPRESENTTEXTUREPROC)deviceGetProcAddress(device, "nvnQueuePresentTexture");
-    pfnc_nvnQueueAcquireTexture =
-        (PFNNVNQUEUEACQUIRETEXTUREPROC)deviceGetProcAddress(device, "nvnQueueAcquireTexture");
+    pfnc_nvnQueuePresentTexture = (PFNNVNQUEUEPRESENTTEXTUREPROC)deviceGetProcAddress(device, "nvnQueuePresentTexture");
+    pfnc_nvnQueueAcquireTexture = (PFNNVNQUEUEACQUIRETEXTUREPROC)deviceGetProcAddress(device, "nvnQueueAcquireTexture");
     pfnc_nvnWindowBuilderSetDevice =
         (PFNNVNWINDOWBUILDERSETDEVICEPROC)deviceGetProcAddress(device, "nvnWindowBuilderSetDevice");
-    pfnc_nvnWindowBuilderSetDefaults = (PFNNVNWINDOWBUILDERSETDEFAULTSPROC)deviceGetProcAddress(
-        device, "nvnWindowBuilderSetDefaults");
+    pfnc_nvnWindowBuilderSetDefaults =
+        (PFNNVNWINDOWBUILDERSETDEFAULTSPROC)deviceGetProcAddress(device, "nvnWindowBuilderSetDefaults");
     pfnc_nvnWindowBuilderSetNativeWindow =
-        (PFNNVNWINDOWBUILDERSETNATIVEWINDOWPROC)deviceGetProcAddress(
-            device, "nvnWindowBuilderSetNativeWindow");
-    pfnc_nvnWindowBuilderSetTextures = (PFNNVNWINDOWBUILDERSETTEXTURESPROC)deviceGetProcAddress(
-        device, "nvnWindowBuilderSetTextures");
+        (PFNNVNWINDOWBUILDERSETNATIVEWINDOWPROC)deviceGetProcAddress(device, "nvnWindowBuilderSetNativeWindow");
+    pfnc_nvnWindowBuilderSetTextures =
+        (PFNNVNWINDOWBUILDERSETTEXTURESPROC)deviceGetProcAddress(device, "nvnWindowBuilderSetTextures");
     pfnc_nvnWindowBuilderSetPresentInterval =
-        (PFNNVNWINDOWBUILDERSETPRESENTINTERVALPROC)deviceGetProcAddress(
-            device, "nvnWindowBuilderSetPresentInterval");
+        (PFNNVNWINDOWBUILDERSETPRESENTINTERVALPROC)deviceGetProcAddress(device, "nvnWindowBuilderSetPresentInterval");
     pfnc_nvnWindowBuilderGetNativeWindow =
-        (PFNNVNWINDOWBUILDERGETNATIVEWINDOWPROC)deviceGetProcAddress(
-            device, "nvnWindowBuilderGetNativeWindow");
+        (PFNNVNWINDOWBUILDERGETNATIVEWINDOWPROC)deviceGetProcAddress(device, "nvnWindowBuilderGetNativeWindow");
     pfnc_nvnWindowBuilderGetPresentInterval =
-        (PFNNVNWINDOWBUILDERGETPRESENTINTERVALPROC)deviceGetProcAddress(
-            device, "nvnWindowBuilderGetPresentInterval");
-    pfnc_nvnWindowInitialize =
-        (PFNNVNWINDOWINITIALIZEPROC)deviceGetProcAddress(device, "nvnWindowInitialize");
-    pfnc_nvnWindowFinalize =
-        (PFNNVNWINDOWFINALIZEPROC)deviceGetProcAddress(device, "nvnWindowFinalize");
-    pfnc_nvnWindowSetDebugLabel =
-        (PFNNVNWINDOWSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnWindowSetDebugLabel");
+        (PFNNVNWINDOWBUILDERGETPRESENTINTERVALPROC)deviceGetProcAddress(device, "nvnWindowBuilderGetPresentInterval");
+    pfnc_nvnWindowInitialize = (PFNNVNWINDOWINITIALIZEPROC)deviceGetProcAddress(device, "nvnWindowInitialize");
+    pfnc_nvnWindowFinalize = (PFNNVNWINDOWFINALIZEPROC)deviceGetProcAddress(device, "nvnWindowFinalize");
+    pfnc_nvnWindowSetDebugLabel = (PFNNVNWINDOWSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnWindowSetDebugLabel");
     pfnc_nvnWindowAcquireTexture =
         (PFNNVNWINDOWACQUIRETEXTUREPROC)deviceGetProcAddress(device, "nvnWindowAcquireTexture");
     pfnc_nvnWindowGetNativeWindow =
         (PFNNVNWINDOWGETNATIVEWINDOWPROC)deviceGetProcAddress(device, "nvnWindowGetNativeWindow");
-    pfnc_nvnWindowGetPresentInterval = (PFNNVNWINDOWGETPRESENTINTERVALPROC)deviceGetProcAddress(
-        device, "nvnWindowGetPresentInterval");
-    pfnc_nvnWindowSetPresentInterval = (PFNNVNWINDOWSETPRESENTINTERVALPROC)deviceGetProcAddress(
-        device, "nvnWindowSetPresentInterval");
-    pfnc_nvnWindowSetCrop =
-        (PFNNVNWINDOWSETCROPPROC)deviceGetProcAddress(device, "nvnWindowSetCrop");
-    pfnc_nvnWindowGetCrop =
-        (PFNNVNWINDOWGETCROPPROC)deviceGetProcAddress(device, "nvnWindowGetCrop");
-    pfnc_nvnProgramInitialize =
-        (PFNNVNPROGRAMINITIALIZEPROC)deviceGetProcAddress(device, "nvnProgramInitialize");
-    pfnc_nvnProgramFinalize =
-        (PFNNVNPROGRAMFINALIZEPROC)deviceGetProcAddress(device, "nvnProgramFinalize");
+    pfnc_nvnWindowGetPresentInterval =
+        (PFNNVNWINDOWGETPRESENTINTERVALPROC)deviceGetProcAddress(device, "nvnWindowGetPresentInterval");
+    pfnc_nvnWindowSetPresentInterval =
+        (PFNNVNWINDOWSETPRESENTINTERVALPROC)deviceGetProcAddress(device, "nvnWindowSetPresentInterval");
+    pfnc_nvnWindowSetCrop = (PFNNVNWINDOWSETCROPPROC)deviceGetProcAddress(device, "nvnWindowSetCrop");
+    pfnc_nvnWindowGetCrop = (PFNNVNWINDOWGETCROPPROC)deviceGetProcAddress(device, "nvnWindowGetCrop");
+    pfnc_nvnProgramInitialize = (PFNNVNPROGRAMINITIALIZEPROC)deviceGetProcAddress(device, "nvnProgramInitialize");
+    pfnc_nvnProgramFinalize = (PFNNVNPROGRAMFINALIZEPROC)deviceGetProcAddress(device, "nvnProgramFinalize");
     pfnc_nvnProgramSetDebugLabel =
         (PFNNVNPROGRAMSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnProgramSetDebugLabel");
-    pfnc_nvnProgramSetShaders =
-        (PFNNVNPROGRAMSETSHADERSPROC)deviceGetProcAddress(device, "nvnProgramSetShaders");
-    pfnc_nvnMemoryPoolBuilderSetDevice = (PFNNVNMEMORYPOOLBUILDERSETDEVICEPROC)deviceGetProcAddress(
-        device, "nvnMemoryPoolBuilderSetDevice");
+    pfnc_nvnProgramSetShaders = (PFNNVNPROGRAMSETSHADERSPROC)deviceGetProcAddress(device, "nvnProgramSetShaders");
+    pfnc_nvnMemoryPoolBuilderSetDevice =
+        (PFNNVNMEMORYPOOLBUILDERSETDEVICEPROC)deviceGetProcAddress(device, "nvnMemoryPoolBuilderSetDevice");
     pfnc_nvnMemoryPoolBuilderSetDefaults =
-        (PFNNVNMEMORYPOOLBUILDERSETDEFAULTSPROC)deviceGetProcAddress(
-            device, "nvnMemoryPoolBuilderSetDefaults");
+        (PFNNVNMEMORYPOOLBUILDERSETDEFAULTSPROC)deviceGetProcAddress(device, "nvnMemoryPoolBuilderSetDefaults");
     pfnc_nvnMemoryPoolBuilderSetStorage =
-        (PFNNVNMEMORYPOOLBUILDERSETSTORAGEPROC)deviceGetProcAddress(
-            device, "nvnMemoryPoolBuilderSetStorage");
-    pfnc_nvnMemoryPoolBuilderSetFlags = (PFNNVNMEMORYPOOLBUILDERSETFLAGSPROC)deviceGetProcAddress(
-        device, "nvnMemoryPoolBuilderSetFlags");
-    pfnc_nvnMemoryPoolBuilderGetMemory = (PFNNVNMEMORYPOOLBUILDERGETMEMORYPROC)deviceGetProcAddress(
-        device, "nvnMemoryPoolBuilderGetMemory");
-    pfnc_nvnMemoryPoolBuilderGetSize = (PFNNVNMEMORYPOOLBUILDERGETSIZEPROC)deviceGetProcAddress(
-        device, "nvnMemoryPoolBuilderGetSize");
-    pfnc_nvnMemoryPoolBuilderGetFlags = (PFNNVNMEMORYPOOLBUILDERGETFLAGSPROC)deviceGetProcAddress(
-        device, "nvnMemoryPoolBuilderGetFlags");
+        (PFNNVNMEMORYPOOLBUILDERSETSTORAGEPROC)deviceGetProcAddress(device, "nvnMemoryPoolBuilderSetStorage");
+    pfnc_nvnMemoryPoolBuilderSetFlags =
+        (PFNNVNMEMORYPOOLBUILDERSETFLAGSPROC)deviceGetProcAddress(device, "nvnMemoryPoolBuilderSetFlags");
+    pfnc_nvnMemoryPoolBuilderGetMemory =
+        (PFNNVNMEMORYPOOLBUILDERGETMEMORYPROC)deviceGetProcAddress(device, "nvnMemoryPoolBuilderGetMemory");
+    pfnc_nvnMemoryPoolBuilderGetSize =
+        (PFNNVNMEMORYPOOLBUILDERGETSIZEPROC)deviceGetProcAddress(device, "nvnMemoryPoolBuilderGetSize");
+    pfnc_nvnMemoryPoolBuilderGetFlags =
+        (PFNNVNMEMORYPOOLBUILDERGETFLAGSPROC)deviceGetProcAddress(device, "nvnMemoryPoolBuilderGetFlags");
     pfnc_nvnMemoryPoolInitialize =
         (PFNNVNMEMORYPOOLINITIALIZEPROC)deviceGetProcAddress(device, "nvnMemoryPoolInitialize");
-    pfnc_nvnMemoryPoolSetDebugLabel = (PFNNVNMEMORYPOOLSETDEBUGLABELPROC)deviceGetProcAddress(
-        device, "nvnMemoryPoolSetDebugLabel");
-    pfnc_nvnMemoryPoolFinalize =
-        (PFNNVNMEMORYPOOLFINALIZEPROC)deviceGetProcAddress(device, "nvnMemoryPoolFinalize");
-    pfnc_nvnMemoryPoolMap =
-        (PFNNVNMEMORYPOOLMAPPROC)deviceGetProcAddress(device, "nvnMemoryPoolMap");
-    pfnc_nvnMemoryPoolFlushMappedRange = (PFNNVNMEMORYPOOLFLUSHMAPPEDRANGEPROC)deviceGetProcAddress(
-        device, "nvnMemoryPoolFlushMappedRange");
+    pfnc_nvnMemoryPoolSetDebugLabel =
+        (PFNNVNMEMORYPOOLSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnMemoryPoolSetDebugLabel");
+    pfnc_nvnMemoryPoolFinalize = (PFNNVNMEMORYPOOLFINALIZEPROC)deviceGetProcAddress(device, "nvnMemoryPoolFinalize");
+    pfnc_nvnMemoryPoolMap = (PFNNVNMEMORYPOOLMAPPROC)deviceGetProcAddress(device, "nvnMemoryPoolMap");
+    pfnc_nvnMemoryPoolFlushMappedRange =
+        (PFNNVNMEMORYPOOLFLUSHMAPPEDRANGEPROC)deviceGetProcAddress(device, "nvnMemoryPoolFlushMappedRange");
     pfnc_nvnMemoryPoolInvalidateMappedRange =
-        (PFNNVNMEMORYPOOLINVALIDATEMAPPEDRANGEPROC)deviceGetProcAddress(
-            device, "nvnMemoryPoolInvalidateMappedRange");
-    pfnc_nvnMemoryPoolGetBufferAddress = (PFNNVNMEMORYPOOLGETBUFFERADDRESSPROC)deviceGetProcAddress(
-        device, "nvnMemoryPoolGetBufferAddress");
+        (PFNNVNMEMORYPOOLINVALIDATEMAPPEDRANGEPROC)deviceGetProcAddress(device, "nvnMemoryPoolInvalidateMappedRange");
+    pfnc_nvnMemoryPoolGetBufferAddress =
+        (PFNNVNMEMORYPOOLGETBUFFERADDRESSPROC)deviceGetProcAddress(device, "nvnMemoryPoolGetBufferAddress");
     pfnc_nvnMemoryPoolMapVirtual =
         (PFNNVNMEMORYPOOLMAPVIRTUALPROC)deviceGetProcAddress(device, "nvnMemoryPoolMapVirtual");
-    pfnc_nvnMemoryPoolGetSize =
-        (PFNNVNMEMORYPOOLGETSIZEPROC)deviceGetProcAddress(device, "nvnMemoryPoolGetSize");
-    pfnc_nvnMemoryPoolGetFlags =
-        (PFNNVNMEMORYPOOLGETFLAGSPROC)deviceGetProcAddress(device, "nvnMemoryPoolGetFlags");
+    pfnc_nvnMemoryPoolGetSize = (PFNNVNMEMORYPOOLGETSIZEPROC)deviceGetProcAddress(device, "nvnMemoryPoolGetSize");
+    pfnc_nvnMemoryPoolGetFlags = (PFNNVNMEMORYPOOLGETFLAGSPROC)deviceGetProcAddress(device, "nvnMemoryPoolGetFlags");
     pfnc_nvnTexturePoolInitialize =
         (PFNNVNTEXTUREPOOLINITIALIZEPROC)deviceGetProcAddress(device, "nvnTexturePoolInitialize");
-    pfnc_nvnTexturePoolSetDebugLabel = (PFNNVNTEXTUREPOOLSETDEBUGLABELPROC)deviceGetProcAddress(
-        device, "nvnTexturePoolSetDebugLabel");
-    pfnc_nvnTexturePoolFinalize =
-        (PFNNVNTEXTUREPOOLFINALIZEPROC)deviceGetProcAddress(device, "nvnTexturePoolFinalize");
-    pfnc_nvnTexturePoolRegisterTexture = (PFNNVNTEXTUREPOOLREGISTERTEXTUREPROC)deviceGetProcAddress(
-        device, "nvnTexturePoolRegisterTexture");
-    pfnc_nvnTexturePoolRegisterImage = (PFNNVNTEXTUREPOOLREGISTERIMAGEPROC)deviceGetProcAddress(
-        device, "nvnTexturePoolRegisterImage");
-    pfnc_nvnTexturePoolGetMemoryPool = (PFNNVNTEXTUREPOOLGETMEMORYPOOLPROC)deviceGetProcAddress(
-        device, "nvnTexturePoolGetMemoryPool");
-    pfnc_nvnTexturePoolGetMemoryOffset = (PFNNVNTEXTUREPOOLGETMEMORYOFFSETPROC)deviceGetProcAddress(
-        device, "nvnTexturePoolGetMemoryOffset");
-    pfnc_nvnTexturePoolGetSize =
-        (PFNNVNTEXTUREPOOLGETSIZEPROC)deviceGetProcAddress(device, "nvnTexturePoolGetSize");
+    pfnc_nvnTexturePoolSetDebugLabel =
+        (PFNNVNTEXTUREPOOLSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnTexturePoolSetDebugLabel");
+    pfnc_nvnTexturePoolFinalize = (PFNNVNTEXTUREPOOLFINALIZEPROC)deviceGetProcAddress(device, "nvnTexturePoolFinalize");
+    pfnc_nvnTexturePoolRegisterTexture =
+        (PFNNVNTEXTUREPOOLREGISTERTEXTUREPROC)deviceGetProcAddress(device, "nvnTexturePoolRegisterTexture");
+    pfnc_nvnTexturePoolRegisterImage =
+        (PFNNVNTEXTUREPOOLREGISTERIMAGEPROC)deviceGetProcAddress(device, "nvnTexturePoolRegisterImage");
+    pfnc_nvnTexturePoolGetMemoryPool =
+        (PFNNVNTEXTUREPOOLGETMEMORYPOOLPROC)deviceGetProcAddress(device, "nvnTexturePoolGetMemoryPool");
+    pfnc_nvnTexturePoolGetMemoryOffset =
+        (PFNNVNTEXTUREPOOLGETMEMORYOFFSETPROC)deviceGetProcAddress(device, "nvnTexturePoolGetMemoryOffset");
+    pfnc_nvnTexturePoolGetSize = (PFNNVNTEXTUREPOOLGETSIZEPROC)deviceGetProcAddress(device, "nvnTexturePoolGetSize");
     pfnc_nvnSamplerPoolInitialize =
         (PFNNVNSAMPLERPOOLINITIALIZEPROC)deviceGetProcAddress(device, "nvnSamplerPoolInitialize");
-    pfnc_nvnSamplerPoolSetDebugLabel = (PFNNVNSAMPLERPOOLSETDEBUGLABELPROC)deviceGetProcAddress(
-        device, "nvnSamplerPoolSetDebugLabel");
-    pfnc_nvnSamplerPoolFinalize =
-        (PFNNVNSAMPLERPOOLFINALIZEPROC)deviceGetProcAddress(device, "nvnSamplerPoolFinalize");
-    pfnc_nvnSamplerPoolRegisterSampler = (PFNNVNSAMPLERPOOLREGISTERSAMPLERPROC)deviceGetProcAddress(
-        device, "nvnSamplerPoolRegisterSampler");
-    pfnc_nvnSamplerPoolRegisterSamplerBuilder =
-        (PFNNVNSAMPLERPOOLREGISTERSAMPLERBUILDERPROC)deviceGetProcAddress(
-            device, "nvnSamplerPoolRegisterSamplerBuilder");
-    pfnc_nvnSamplerPoolGetMemoryPool = (PFNNVNSAMPLERPOOLGETMEMORYPOOLPROC)deviceGetProcAddress(
-        device, "nvnSamplerPoolGetMemoryPool");
-    pfnc_nvnSamplerPoolGetMemoryOffset = (PFNNVNSAMPLERPOOLGETMEMORYOFFSETPROC)deviceGetProcAddress(
-        device, "nvnSamplerPoolGetMemoryOffset");
-    pfnc_nvnSamplerPoolGetSize =
-        (PFNNVNSAMPLERPOOLGETSIZEPROC)deviceGetProcAddress(device, "nvnSamplerPoolGetSize");
+    pfnc_nvnSamplerPoolSetDebugLabel =
+        (PFNNVNSAMPLERPOOLSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnSamplerPoolSetDebugLabel");
+    pfnc_nvnSamplerPoolFinalize = (PFNNVNSAMPLERPOOLFINALIZEPROC)deviceGetProcAddress(device, "nvnSamplerPoolFinalize");
+    pfnc_nvnSamplerPoolRegisterSampler =
+        (PFNNVNSAMPLERPOOLREGISTERSAMPLERPROC)deviceGetProcAddress(device, "nvnSamplerPoolRegisterSampler");
+    pfnc_nvnSamplerPoolRegisterSamplerBuilder = (PFNNVNSAMPLERPOOLREGISTERSAMPLERBUILDERPROC)deviceGetProcAddress(
+        device, "nvnSamplerPoolRegisterSamplerBuilder");
+    pfnc_nvnSamplerPoolGetMemoryPool =
+        (PFNNVNSAMPLERPOOLGETMEMORYPOOLPROC)deviceGetProcAddress(device, "nvnSamplerPoolGetMemoryPool");
+    pfnc_nvnSamplerPoolGetMemoryOffset =
+        (PFNNVNSAMPLERPOOLGETMEMORYOFFSETPROC)deviceGetProcAddress(device, "nvnSamplerPoolGetMemoryOffset");
+    pfnc_nvnSamplerPoolGetSize = (PFNNVNSAMPLERPOOLGETSIZEPROC)deviceGetProcAddress(device, "nvnSamplerPoolGetSize");
     pfnc_nvnBufferBuilderSetDevice =
         (PFNNVNBUFFERBUILDERSETDEVICEPROC)deviceGetProcAddress(device, "nvnBufferBuilderSetDevice");
-    pfnc_nvnBufferBuilderSetDefaults = (PFNNVNBUFFERBUILDERSETDEFAULTSPROC)deviceGetProcAddress(
-        device, "nvnBufferBuilderSetDefaults");
-    pfnc_nvnBufferBuilderSetStorage = (PFNNVNBUFFERBUILDERSETSTORAGEPROC)deviceGetProcAddress(
-        device, "nvnBufferBuilderSetStorage");
-    pfnc_nvnBufferBuilderGetMemoryPool = (PFNNVNBUFFERBUILDERGETMEMORYPOOLPROC)deviceGetProcAddress(
-        device, "nvnBufferBuilderGetMemoryPool");
+    pfnc_nvnBufferBuilderSetDefaults =
+        (PFNNVNBUFFERBUILDERSETDEFAULTSPROC)deviceGetProcAddress(device, "nvnBufferBuilderSetDefaults");
+    pfnc_nvnBufferBuilderSetStorage =
+        (PFNNVNBUFFERBUILDERSETSTORAGEPROC)deviceGetProcAddress(device, "nvnBufferBuilderSetStorage");
+    pfnc_nvnBufferBuilderGetMemoryPool =
+        (PFNNVNBUFFERBUILDERGETMEMORYPOOLPROC)deviceGetProcAddress(device, "nvnBufferBuilderGetMemoryPool");
     pfnc_nvnBufferBuilderGetMemoryOffset =
-        (PFNNVNBUFFERBUILDERGETMEMORYOFFSETPROC)deviceGetProcAddress(
-            device, "nvnBufferBuilderGetMemoryOffset");
+        (PFNNVNBUFFERBUILDERGETMEMORYOFFSETPROC)deviceGetProcAddress(device, "nvnBufferBuilderGetMemoryOffset");
     pfnc_nvnBufferBuilderGetSize =
         (PFNNVNBUFFERBUILDERGETSIZEPROC)deviceGetProcAddress(device, "nvnBufferBuilderGetSize");
-    pfnc_nvnBufferInitialize =
-        (PFNNVNBUFFERINITIALIZEPROC)deviceGetProcAddress(device, "nvnBufferInitialize");
-    pfnc_nvnBufferSetDebugLabel =
-        (PFNNVNBUFFERSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnBufferSetDebugLabel");
-    pfnc_nvnBufferFinalize =
-        (PFNNVNBUFFERFINALIZEPROC)deviceGetProcAddress(device, "nvnBufferFinalize");
+    pfnc_nvnBufferInitialize = (PFNNVNBUFFERINITIALIZEPROC)deviceGetProcAddress(device, "nvnBufferInitialize");
+    pfnc_nvnBufferSetDebugLabel = (PFNNVNBUFFERSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnBufferSetDebugLabel");
+    pfnc_nvnBufferFinalize = (PFNNVNBUFFERFINALIZEPROC)deviceGetProcAddress(device, "nvnBufferFinalize");
     pfnc_nvnBufferMap = (PFNNVNBUFFERMAPPROC)deviceGetProcAddress(device, "nvnBufferMap");
-    pfnc_nvnBufferGetAddress =
-        (PFNNVNBUFFERGETADDRESSPROC)deviceGetProcAddress(device, "nvnBufferGetAddress");
+    pfnc_nvnBufferGetAddress = (PFNNVNBUFFERGETADDRESSPROC)deviceGetProcAddress(device, "nvnBufferGetAddress");
     pfnc_nvnBufferFlushMappedRange =
         (PFNNVNBUFFERFLUSHMAPPEDRANGEPROC)deviceGetProcAddress(device, "nvnBufferFlushMappedRange");
     pfnc_nvnBufferInvalidateMappedRange =
-        (PFNNVNBUFFERINVALIDATEMAPPEDRANGEPROC)deviceGetProcAddress(
-            device, "nvnBufferInvalidateMappedRange");
-    pfnc_nvnBufferGetMemoryPool =
-        (PFNNVNBUFFERGETMEMORYPOOLPROC)deviceGetProcAddress(device, "nvnBufferGetMemoryPool");
+        (PFNNVNBUFFERINVALIDATEMAPPEDRANGEPROC)deviceGetProcAddress(device, "nvnBufferInvalidateMappedRange");
+    pfnc_nvnBufferGetMemoryPool = (PFNNVNBUFFERGETMEMORYPOOLPROC)deviceGetProcAddress(device, "nvnBufferGetMemoryPool");
     pfnc_nvnBufferGetMemoryOffset =
         (PFNNVNBUFFERGETMEMORYOFFSETPROC)deviceGetProcAddress(device, "nvnBufferGetMemoryOffset");
-    pfnc_nvnBufferGetSize =
-        (PFNNVNBUFFERGETSIZEPROC)deviceGetProcAddress(device, "nvnBufferGetSize");
-    pfnc_nvnBufferGetDebugID =
-        (PFNNVNBUFFERGETDEBUGIDPROC)deviceGetProcAddress(device, "nvnBufferGetDebugID");
-    pfnc_nvnTextureBuilderSetDevice = (PFNNVNTEXTUREBUILDERSETDEVICEPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetDevice");
-    pfnc_nvnTextureBuilderSetDefaults = (PFNNVNTEXTUREBUILDERSETDEFAULTSPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetDefaults");
+    pfnc_nvnBufferGetSize = (PFNNVNBUFFERGETSIZEPROC)deviceGetProcAddress(device, "nvnBufferGetSize");
+    pfnc_nvnBufferGetDebugID = (PFNNVNBUFFERGETDEBUGIDPROC)deviceGetProcAddress(device, "nvnBufferGetDebugID");
+    pfnc_nvnTextureBuilderSetDevice =
+        (PFNNVNTEXTUREBUILDERSETDEVICEPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetDevice");
+    pfnc_nvnTextureBuilderSetDefaults =
+        (PFNNVNTEXTUREBUILDERSETDEFAULTSPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetDefaults");
     pfnc_nvnTextureBuilderSetFlags =
         (PFNNVNTEXTUREBUILDERSETFLAGSPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetFlags");
-    pfnc_nvnTextureBuilderSetTarget = (PFNNVNTEXTUREBUILDERSETTARGETPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetTarget");
+    pfnc_nvnTextureBuilderSetTarget =
+        (PFNNVNTEXTUREBUILDERSETTARGETPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetTarget");
     pfnc_nvnTextureBuilderSetWidth =
         (PFNNVNTEXTUREBUILDERSETWIDTHPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetWidth");
-    pfnc_nvnTextureBuilderSetHeight = (PFNNVNTEXTUREBUILDERSETHEIGHTPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetHeight");
+    pfnc_nvnTextureBuilderSetHeight =
+        (PFNNVNTEXTUREBUILDERSETHEIGHTPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetHeight");
     pfnc_nvnTextureBuilderSetDepth =
         (PFNNVNTEXTUREBUILDERSETDEPTHPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetDepth");
-    pfnc_nvnTextureBuilderSetSize1D = (PFNNVNTEXTUREBUILDERSETSIZE1DPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetSize1D");
-    pfnc_nvnTextureBuilderSetSize2D = (PFNNVNTEXTUREBUILDERSETSIZE2DPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetSize2D");
-    pfnc_nvnTextureBuilderSetSize3D = (PFNNVNTEXTUREBUILDERSETSIZE3DPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetSize3D");
-    pfnc_nvnTextureBuilderSetLevels = (PFNNVNTEXTUREBUILDERSETLEVELSPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetLevels");
-    pfnc_nvnTextureBuilderSetFormat = (PFNNVNTEXTUREBUILDERSETFORMATPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetFormat");
-    pfnc_nvnTextureBuilderSetSamples = (PFNNVNTEXTUREBUILDERSETSAMPLESPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetSamples");
-    pfnc_nvnTextureBuilderSetSwizzle = (PFNNVNTEXTUREBUILDERSETSWIZZLEPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetSwizzle");
-    pfnc_nvnTextureBuilderSetDepthStencilMode =
-        (PFNNVNTEXTUREBUILDERSETDEPTHSTENCILMODEPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderSetDepthStencilMode");
+    pfnc_nvnTextureBuilderSetSize1D =
+        (PFNNVNTEXTUREBUILDERSETSIZE1DPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetSize1D");
+    pfnc_nvnTextureBuilderSetSize2D =
+        (PFNNVNTEXTUREBUILDERSETSIZE2DPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetSize2D");
+    pfnc_nvnTextureBuilderSetSize3D =
+        (PFNNVNTEXTUREBUILDERSETSIZE3DPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetSize3D");
+    pfnc_nvnTextureBuilderSetLevels =
+        (PFNNVNTEXTUREBUILDERSETLEVELSPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetLevels");
+    pfnc_nvnTextureBuilderSetFormat =
+        (PFNNVNTEXTUREBUILDERSETFORMATPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetFormat");
+    pfnc_nvnTextureBuilderSetSamples =
+        (PFNNVNTEXTUREBUILDERSETSAMPLESPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetSamples");
+    pfnc_nvnTextureBuilderSetSwizzle =
+        (PFNNVNTEXTUREBUILDERSETSWIZZLEPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetSwizzle");
+    pfnc_nvnTextureBuilderSetDepthStencilMode = (PFNNVNTEXTUREBUILDERSETDEPTHSTENCILMODEPROC)deviceGetProcAddress(
+        device, "nvnTextureBuilderSetDepthStencilMode");
     pfnc_nvnTextureBuilderGetStorageSize =
-        (PFNNVNTEXTUREBUILDERGETSTORAGESIZEPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderGetStorageSize");
-    pfnc_nvnTextureBuilderGetStorageAlignment =
-        (PFNNVNTEXTUREBUILDERGETSTORAGEALIGNMENTPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderGetStorageAlignment");
-    pfnc_nvnTextureBuilderSetStorage = (PFNNVNTEXTUREBUILDERSETSTORAGEPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetStorage");
-    pfnc_nvnTextureBuilderSetPackagedTextureData =
-        (PFNNVNTEXTUREBUILDERSETPACKAGEDTEXTUREDATAPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderSetPackagedTextureData");
+        (PFNNVNTEXTUREBUILDERGETSTORAGESIZEPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetStorageSize");
+    pfnc_nvnTextureBuilderGetStorageAlignment = (PFNNVNTEXTUREBUILDERGETSTORAGEALIGNMENTPROC)deviceGetProcAddress(
+        device, "nvnTextureBuilderGetStorageAlignment");
+    pfnc_nvnTextureBuilderSetStorage =
+        (PFNNVNTEXTUREBUILDERSETSTORAGEPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetStorage");
+    pfnc_nvnTextureBuilderSetPackagedTextureData = (PFNNVNTEXTUREBUILDERSETPACKAGEDTEXTUREDATAPROC)deviceGetProcAddress(
+        device, "nvnTextureBuilderSetPackagedTextureData");
     pfnc_nvnTextureBuilderSetPackagedTextureLayout =
         (PFNNVNTEXTUREBUILDERSETPACKAGEDTEXTURELAYOUTPROC)deviceGetProcAddress(
             device, "nvnTextureBuilderSetPackagedTextureLayout");
-    pfnc_nvnTextureBuilderSetStride = (PFNNVNTEXTUREBUILDERSETSTRIDEPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderSetStride");
+    pfnc_nvnTextureBuilderSetStride =
+        (PFNNVNTEXTUREBUILDERSETSTRIDEPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetStride");
     pfnc_nvnTextureBuilderSetGLTextureName =
-        (PFNNVNTEXTUREBUILDERSETGLTEXTURENAMEPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderSetGLTextureName");
+        (PFNNVNTEXTUREBUILDERSETGLTEXTURENAMEPROC)deviceGetProcAddress(device, "nvnTextureBuilderSetGLTextureName");
     pfnc_nvnTextureBuilderGetStorageClass =
-        (PFNNVNTEXTUREBUILDERGETSTORAGECLASSPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderGetStorageClass");
+        (PFNNVNTEXTUREBUILDERGETSTORAGECLASSPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetStorageClass");
     pfnc_nvnTextureBuilderGetFlags =
         (PFNNVNTEXTUREBUILDERGETFLAGSPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetFlags");
-    pfnc_nvnTextureBuilderGetTarget = (PFNNVNTEXTUREBUILDERGETTARGETPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderGetTarget");
+    pfnc_nvnTextureBuilderGetTarget =
+        (PFNNVNTEXTUREBUILDERGETTARGETPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetTarget");
     pfnc_nvnTextureBuilderGetWidth =
         (PFNNVNTEXTUREBUILDERGETWIDTHPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetWidth");
-    pfnc_nvnTextureBuilderGetHeight = (PFNNVNTEXTUREBUILDERGETHEIGHTPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderGetHeight");
+    pfnc_nvnTextureBuilderGetHeight =
+        (PFNNVNTEXTUREBUILDERGETHEIGHTPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetHeight");
     pfnc_nvnTextureBuilderGetDepth =
         (PFNNVNTEXTUREBUILDERGETDEPTHPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetDepth");
-    pfnc_nvnTextureBuilderGetLevels = (PFNNVNTEXTUREBUILDERGETLEVELSPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderGetLevels");
-    pfnc_nvnTextureBuilderGetFormat = (PFNNVNTEXTUREBUILDERGETFORMATPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderGetFormat");
-    pfnc_nvnTextureBuilderGetSamples = (PFNNVNTEXTUREBUILDERGETSAMPLESPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderGetSamples");
-    pfnc_nvnTextureBuilderGetSwizzle = (PFNNVNTEXTUREBUILDERGETSWIZZLEPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderGetSwizzle");
-    pfnc_nvnTextureBuilderGetDepthStencilMode =
-        (PFNNVNTEXTUREBUILDERGETDEPTHSTENCILMODEPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderGetDepthStencilMode");
-    pfnc_nvnTextureBuilderGetPackagedTextureData =
-        (PFNNVNTEXTUREBUILDERGETPACKAGEDTEXTUREDATAPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderGetPackagedTextureData");
-    pfnc_nvnTextureBuilderGetStride = (PFNNVNTEXTUREBUILDERGETSTRIDEPROC)deviceGetProcAddress(
-        device, "nvnTextureBuilderGetStride");
-    pfnc_nvnTextureBuilderGetSparseTileLayout =
-        (PFNNVNTEXTUREBUILDERGETSPARSETILELAYOUTPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderGetSparseTileLayout");
+    pfnc_nvnTextureBuilderGetLevels =
+        (PFNNVNTEXTUREBUILDERGETLEVELSPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetLevels");
+    pfnc_nvnTextureBuilderGetFormat =
+        (PFNNVNTEXTUREBUILDERGETFORMATPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetFormat");
+    pfnc_nvnTextureBuilderGetSamples =
+        (PFNNVNTEXTUREBUILDERGETSAMPLESPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetSamples");
+    pfnc_nvnTextureBuilderGetSwizzle =
+        (PFNNVNTEXTUREBUILDERGETSWIZZLEPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetSwizzle");
+    pfnc_nvnTextureBuilderGetDepthStencilMode = (PFNNVNTEXTUREBUILDERGETDEPTHSTENCILMODEPROC)deviceGetProcAddress(
+        device, "nvnTextureBuilderGetDepthStencilMode");
+    pfnc_nvnTextureBuilderGetPackagedTextureData = (PFNNVNTEXTUREBUILDERGETPACKAGEDTEXTUREDATAPROC)deviceGetProcAddress(
+        device, "nvnTextureBuilderGetPackagedTextureData");
+    pfnc_nvnTextureBuilderGetStride =
+        (PFNNVNTEXTUREBUILDERGETSTRIDEPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetStride");
+    pfnc_nvnTextureBuilderGetSparseTileLayout = (PFNNVNTEXTUREBUILDERGETSPARSETILELAYOUTPROC)deviceGetProcAddress(
+        device, "nvnTextureBuilderGetSparseTileLayout");
     pfnc_nvnTextureBuilderGetGLTextureName =
-        (PFNNVNTEXTUREBUILDERGETGLTEXTURENAMEPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderGetGLTextureName");
-    pfnc_nvnTextureBuilderGetZCullStorageSize =
-        (PFNNVNTEXTUREBUILDERGETZCULLSTORAGESIZEPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderGetZCullStorageSize");
+        (PFNNVNTEXTUREBUILDERGETGLTEXTURENAMEPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetGLTextureName");
+    pfnc_nvnTextureBuilderGetZCullStorageSize = (PFNNVNTEXTUREBUILDERGETZCULLSTORAGESIZEPROC)deviceGetProcAddress(
+        device, "nvnTextureBuilderGetZCullStorageSize");
     pfnc_nvnTextureBuilderGetMemoryPool =
-        (PFNNVNTEXTUREBUILDERGETMEMORYPOOLPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderGetMemoryPool");
+        (PFNNVNTEXTUREBUILDERGETMEMORYPOOLPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetMemoryPool");
     pfnc_nvnTextureBuilderGetMemoryOffset =
-        (PFNNVNTEXTUREBUILDERGETMEMORYOFFSETPROC)deviceGetProcAddress(
-            device, "nvnTextureBuilderGetMemoryOffset");
+        (PFNNVNTEXTUREBUILDERGETMEMORYOFFSETPROC)deviceGetProcAddress(device, "nvnTextureBuilderGetMemoryOffset");
     pfnc_nvnTextureViewSetDefaults =
         (PFNNVNTEXTUREVIEWSETDEFAULTSPROC)deviceGetProcAddress(device, "nvnTextureViewSetDefaults");
     pfnc_nvnTextureViewSetLevels =
@@ -895,8 +815,7 @@ void nvnLoadCProcs(const NVNdevice* device, PFNNVNDEVICEGETPROCADDRESSPROC devic
     pfnc_nvnTextureViewSetSwizzle =
         (PFNNVNTEXTUREVIEWSETSWIZZLEPROC)deviceGetProcAddress(device, "nvnTextureViewSetSwizzle");
     pfnc_nvnTextureViewSetDepthStencilMode =
-        (PFNNVNTEXTUREVIEWSETDEPTHSTENCILMODEPROC)deviceGetProcAddress(
-            device, "nvnTextureViewSetDepthStencilMode");
+        (PFNNVNTEXTUREVIEWSETDEPTHSTENCILMODEPROC)deviceGetProcAddress(device, "nvnTextureViewSetDepthStencilMode");
     pfnc_nvnTextureViewSetTarget =
         (PFNNVNTEXTUREVIEWSETTARGETPROC)deviceGetProcAddress(device, "nvnTextureViewSetTarget");
     pfnc_nvnTextureViewGetLevels =
@@ -908,240 +827,191 @@ void nvnLoadCProcs(const NVNdevice* device, PFNNVNDEVICEGETPROCADDRESSPROC devic
     pfnc_nvnTextureViewGetSwizzle =
         (PFNNVNTEXTUREVIEWGETSWIZZLEPROC)deviceGetProcAddress(device, "nvnTextureViewGetSwizzle");
     pfnc_nvnTextureViewGetDepthStencilMode =
-        (PFNNVNTEXTUREVIEWGETDEPTHSTENCILMODEPROC)deviceGetProcAddress(
-            device, "nvnTextureViewGetDepthStencilMode");
+        (PFNNVNTEXTUREVIEWGETDEPTHSTENCILMODEPROC)deviceGetProcAddress(device, "nvnTextureViewGetDepthStencilMode");
     pfnc_nvnTextureViewGetTarget =
         (PFNNVNTEXTUREVIEWGETTARGETPROC)deviceGetProcAddress(device, "nvnTextureViewGetTarget");
-    pfnc_nvnTextureViewCompare =
-        (PFNNVNTEXTUREVIEWCOMPAREPROC)deviceGetProcAddress(device, "nvnTextureViewCompare");
-    pfnc_nvnTextureInitialize =
-        (PFNNVNTEXTUREINITIALIZEPROC)deviceGetProcAddress(device, "nvnTextureInitialize");
-    pfnc_nvnTextureGetZCullStorageSize = (PFNNVNTEXTUREGETZCULLSTORAGESIZEPROC)deviceGetProcAddress(
-        device, "nvnTextureGetZCullStorageSize");
-    pfnc_nvnTextureFinalize =
-        (PFNNVNTEXTUREFINALIZEPROC)deviceGetProcAddress(device, "nvnTextureFinalize");
+    pfnc_nvnTextureViewCompare = (PFNNVNTEXTUREVIEWCOMPAREPROC)deviceGetProcAddress(device, "nvnTextureViewCompare");
+    pfnc_nvnTextureInitialize = (PFNNVNTEXTUREINITIALIZEPROC)deviceGetProcAddress(device, "nvnTextureInitialize");
+    pfnc_nvnTextureGetZCullStorageSize =
+        (PFNNVNTEXTUREGETZCULLSTORAGESIZEPROC)deviceGetProcAddress(device, "nvnTextureGetZCullStorageSize");
+    pfnc_nvnTextureFinalize = (PFNNVNTEXTUREFINALIZEPROC)deviceGetProcAddress(device, "nvnTextureFinalize");
     pfnc_nvnTextureSetDebugLabel =
         (PFNNVNTEXTURESETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnTextureSetDebugLabel");
     pfnc_nvnTextureGetStorageClass =
         (PFNNVNTEXTUREGETSTORAGECLASSPROC)deviceGetProcAddress(device, "nvnTextureGetStorageClass");
     pfnc_nvnTextureGetViewOffset =
         (PFNNVNTEXTUREGETVIEWOFFSETPROC)deviceGetProcAddress(device, "nvnTextureGetViewOffset");
-    pfnc_nvnTextureGetFlags =
-        (PFNNVNTEXTUREGETFLAGSPROC)deviceGetProcAddress(device, "nvnTextureGetFlags");
-    pfnc_nvnTextureGetTarget =
-        (PFNNVNTEXTUREGETTARGETPROC)deviceGetProcAddress(device, "nvnTextureGetTarget");
-    pfnc_nvnTextureGetWidth =
-        (PFNNVNTEXTUREGETWIDTHPROC)deviceGetProcAddress(device, "nvnTextureGetWidth");
-    pfnc_nvnTextureGetHeight =
-        (PFNNVNTEXTUREGETHEIGHTPROC)deviceGetProcAddress(device, "nvnTextureGetHeight");
-    pfnc_nvnTextureGetDepth =
-        (PFNNVNTEXTUREGETDEPTHPROC)deviceGetProcAddress(device, "nvnTextureGetDepth");
-    pfnc_nvnTextureGetLevels =
-        (PFNNVNTEXTUREGETLEVELSPROC)deviceGetProcAddress(device, "nvnTextureGetLevels");
-    pfnc_nvnTextureGetFormat =
-        (PFNNVNTEXTUREGETFORMATPROC)deviceGetProcAddress(device, "nvnTextureGetFormat");
-    pfnc_nvnTextureGetSamples =
-        (PFNNVNTEXTUREGETSAMPLESPROC)deviceGetProcAddress(device, "nvnTextureGetSamples");
-    pfnc_nvnTextureGetSwizzle =
-        (PFNNVNTEXTUREGETSWIZZLEPROC)deviceGetProcAddress(device, "nvnTextureGetSwizzle");
-    pfnc_nvnTextureGetDepthStencilMode = (PFNNVNTEXTUREGETDEPTHSTENCILMODEPROC)deviceGetProcAddress(
-        device, "nvnTextureGetDepthStencilMode");
-    pfnc_nvnTextureGetStride =
-        (PFNNVNTEXTUREGETSTRIDEPROC)deviceGetProcAddress(device, "nvnTextureGetStride");
-    pfnc_nvnTextureGetTextureAddress = (PFNNVNTEXTUREGETTEXTUREADDRESSPROC)deviceGetProcAddress(
-        device, "nvnTextureGetTextureAddress");
-    pfnc_nvnTextureGetSparseTileLayout = (PFNNVNTEXTUREGETSPARSETILELAYOUTPROC)deviceGetProcAddress(
-        device, "nvnTextureGetSparseTileLayout");
-    pfnc_nvnTextureWriteTexels =
-        (PFNNVNTEXTUREWRITETEXELSPROC)deviceGetProcAddress(device, "nvnTextureWriteTexels");
-    pfnc_nvnTextureWriteTexelsStrided = (PFNNVNTEXTUREWRITETEXELSSTRIDEDPROC)deviceGetProcAddress(
-        device, "nvnTextureWriteTexelsStrided");
-    pfnc_nvnTextureReadTexels =
-        (PFNNVNTEXTUREREADTEXELSPROC)deviceGetProcAddress(device, "nvnTextureReadTexels");
-    pfnc_nvnTextureReadTexelsStrided = (PFNNVNTEXTUREREADTEXELSSTRIDEDPROC)deviceGetProcAddress(
-        device, "nvnTextureReadTexelsStrided");
-    pfnc_nvnTextureFlushTexels =
-        (PFNNVNTEXTUREFLUSHTEXELSPROC)deviceGetProcAddress(device, "nvnTextureFlushTexels");
-    pfnc_nvnTextureInvalidateTexels = (PFNNVNTEXTUREINVALIDATETEXELSPROC)deviceGetProcAddress(
-        device, "nvnTextureInvalidateTexels");
+    pfnc_nvnTextureGetFlags = (PFNNVNTEXTUREGETFLAGSPROC)deviceGetProcAddress(device, "nvnTextureGetFlags");
+    pfnc_nvnTextureGetTarget = (PFNNVNTEXTUREGETTARGETPROC)deviceGetProcAddress(device, "nvnTextureGetTarget");
+    pfnc_nvnTextureGetWidth = (PFNNVNTEXTUREGETWIDTHPROC)deviceGetProcAddress(device, "nvnTextureGetWidth");
+    pfnc_nvnTextureGetHeight = (PFNNVNTEXTUREGETHEIGHTPROC)deviceGetProcAddress(device, "nvnTextureGetHeight");
+    pfnc_nvnTextureGetDepth = (PFNNVNTEXTUREGETDEPTHPROC)deviceGetProcAddress(device, "nvnTextureGetDepth");
+    pfnc_nvnTextureGetLevels = (PFNNVNTEXTUREGETLEVELSPROC)deviceGetProcAddress(device, "nvnTextureGetLevels");
+    pfnc_nvnTextureGetFormat = (PFNNVNTEXTUREGETFORMATPROC)deviceGetProcAddress(device, "nvnTextureGetFormat");
+    pfnc_nvnTextureGetSamples = (PFNNVNTEXTUREGETSAMPLESPROC)deviceGetProcAddress(device, "nvnTextureGetSamples");
+    pfnc_nvnTextureGetSwizzle = (PFNNVNTEXTUREGETSWIZZLEPROC)deviceGetProcAddress(device, "nvnTextureGetSwizzle");
+    pfnc_nvnTextureGetDepthStencilMode =
+        (PFNNVNTEXTUREGETDEPTHSTENCILMODEPROC)deviceGetProcAddress(device, "nvnTextureGetDepthStencilMode");
+    pfnc_nvnTextureGetStride = (PFNNVNTEXTUREGETSTRIDEPROC)deviceGetProcAddress(device, "nvnTextureGetStride");
+    pfnc_nvnTextureGetTextureAddress =
+        (PFNNVNTEXTUREGETTEXTUREADDRESSPROC)deviceGetProcAddress(device, "nvnTextureGetTextureAddress");
+    pfnc_nvnTextureGetSparseTileLayout =
+        (PFNNVNTEXTUREGETSPARSETILELAYOUTPROC)deviceGetProcAddress(device, "nvnTextureGetSparseTileLayout");
+    pfnc_nvnTextureWriteTexels = (PFNNVNTEXTUREWRITETEXELSPROC)deviceGetProcAddress(device, "nvnTextureWriteTexels");
+    pfnc_nvnTextureWriteTexelsStrided =
+        (PFNNVNTEXTUREWRITETEXELSSTRIDEDPROC)deviceGetProcAddress(device, "nvnTextureWriteTexelsStrided");
+    pfnc_nvnTextureReadTexels = (PFNNVNTEXTUREREADTEXELSPROC)deviceGetProcAddress(device, "nvnTextureReadTexels");
+    pfnc_nvnTextureReadTexelsStrided =
+        (PFNNVNTEXTUREREADTEXELSSTRIDEDPROC)deviceGetProcAddress(device, "nvnTextureReadTexelsStrided");
+    pfnc_nvnTextureFlushTexels = (PFNNVNTEXTUREFLUSHTEXELSPROC)deviceGetProcAddress(device, "nvnTextureFlushTexels");
+    pfnc_nvnTextureInvalidateTexels =
+        (PFNNVNTEXTUREINVALIDATETEXELSPROC)deviceGetProcAddress(device, "nvnTextureInvalidateTexels");
     pfnc_nvnTextureGetMemoryPool =
         (PFNNVNTEXTUREGETMEMORYPOOLPROC)deviceGetProcAddress(device, "nvnTextureGetMemoryPool");
     pfnc_nvnTextureGetMemoryOffset =
         (PFNNVNTEXTUREGETMEMORYOFFSETPROC)deviceGetProcAddress(device, "nvnTextureGetMemoryOffset");
     pfnc_nvnTextureGetStorageSize =
         (PFNNVNTEXTUREGETSTORAGESIZEPROC)deviceGetProcAddress(device, "nvnTextureGetStorageSize");
-    pfnc_nvnTextureCompare =
-        (PFNNVNTEXTURECOMPAREPROC)deviceGetProcAddress(device, "nvnTextureCompare");
-    pfnc_nvnTextureGetDebugID =
-        (PFNNVNTEXTUREGETDEBUGIDPROC)deviceGetProcAddress(device, "nvnTextureGetDebugID");
-    pfnc_nvnSamplerBuilderSetDevice = (PFNNVNSAMPLERBUILDERSETDEVICEPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderSetDevice");
-    pfnc_nvnSamplerBuilderSetDefaults = (PFNNVNSAMPLERBUILDERSETDEFAULTSPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderSetDefaults");
+    pfnc_nvnTextureCompare = (PFNNVNTEXTURECOMPAREPROC)deviceGetProcAddress(device, "nvnTextureCompare");
+    pfnc_nvnTextureGetDebugID = (PFNNVNTEXTUREGETDEBUGIDPROC)deviceGetProcAddress(device, "nvnTextureGetDebugID");
+    pfnc_nvnSamplerBuilderSetDevice =
+        (PFNNVNSAMPLERBUILDERSETDEVICEPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetDevice");
+    pfnc_nvnSamplerBuilderSetDefaults =
+        (PFNNVNSAMPLERBUILDERSETDEFAULTSPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetDefaults");
     pfnc_nvnSamplerBuilderSetMinMagFilter =
-        (PFNNVNSAMPLERBUILDERSETMINMAGFILTERPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderSetMinMagFilter");
-    pfnc_nvnSamplerBuilderSetWrapMode = (PFNNVNSAMPLERBUILDERSETWRAPMODEPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderSetWrapMode");
-    pfnc_nvnSamplerBuilderSetLodClamp = (PFNNVNSAMPLERBUILDERSETLODCLAMPPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderSetLodClamp");
-    pfnc_nvnSamplerBuilderSetLodBias = (PFNNVNSAMPLERBUILDERSETLODBIASPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderSetLodBias");
-    pfnc_nvnSamplerBuilderSetCompare = (PFNNVNSAMPLERBUILDERSETCOMPAREPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderSetCompare");
+        (PFNNVNSAMPLERBUILDERSETMINMAGFILTERPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetMinMagFilter");
+    pfnc_nvnSamplerBuilderSetWrapMode =
+        (PFNNVNSAMPLERBUILDERSETWRAPMODEPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetWrapMode");
+    pfnc_nvnSamplerBuilderSetLodClamp =
+        (PFNNVNSAMPLERBUILDERSETLODCLAMPPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetLodClamp");
+    pfnc_nvnSamplerBuilderSetLodBias =
+        (PFNNVNSAMPLERBUILDERSETLODBIASPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetLodBias");
+    pfnc_nvnSamplerBuilderSetCompare =
+        (PFNNVNSAMPLERBUILDERSETCOMPAREPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetCompare");
     pfnc_nvnSamplerBuilderSetBorderColor =
-        (PFNNVNSAMPLERBUILDERSETBORDERCOLORPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderSetBorderColor");
+        (PFNNVNSAMPLERBUILDERSETBORDERCOLORPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetBorderColor");
     pfnc_nvnSamplerBuilderSetBorderColori =
-        (PFNNVNSAMPLERBUILDERSETBORDERCOLORIPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderSetBorderColori");
+        (PFNNVNSAMPLERBUILDERSETBORDERCOLORIPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetBorderColori");
     pfnc_nvnSamplerBuilderSetBorderColorui =
-        (PFNNVNSAMPLERBUILDERSETBORDERCOLORUIPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderSetBorderColorui");
+        (PFNNVNSAMPLERBUILDERSETBORDERCOLORUIPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetBorderColorui");
     pfnc_nvnSamplerBuilderSetMaxAnisotropy =
-        (PFNNVNSAMPLERBUILDERSETMAXANISOTROPYPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderSetMaxAnisotropy");
+        (PFNNVNSAMPLERBUILDERSETMAXANISOTROPYPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetMaxAnisotropy");
     pfnc_nvnSamplerBuilderSetReductionFilter =
-        (PFNNVNSAMPLERBUILDERSETREDUCTIONFILTERPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderSetReductionFilter");
-    pfnc_nvnSamplerBuilderSetLodSnap = (PFNNVNSAMPLERBUILDERSETLODSNAPPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderSetLodSnap");
+        (PFNNVNSAMPLERBUILDERSETREDUCTIONFILTERPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetReductionFilter");
+    pfnc_nvnSamplerBuilderSetLodSnap =
+        (PFNNVNSAMPLERBUILDERSETLODSNAPPROC)deviceGetProcAddress(device, "nvnSamplerBuilderSetLodSnap");
     pfnc_nvnSamplerBuilderGetMinMagFilter =
-        (PFNNVNSAMPLERBUILDERGETMINMAGFILTERPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderGetMinMagFilter");
-    pfnc_nvnSamplerBuilderGetWrapMode = (PFNNVNSAMPLERBUILDERGETWRAPMODEPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderGetWrapMode");
-    pfnc_nvnSamplerBuilderGetLodClamp = (PFNNVNSAMPLERBUILDERGETLODCLAMPPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderGetLodClamp");
-    pfnc_nvnSamplerBuilderGetLodBias = (PFNNVNSAMPLERBUILDERGETLODBIASPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderGetLodBias");
-    pfnc_nvnSamplerBuilderGetCompare = (PFNNVNSAMPLERBUILDERGETCOMPAREPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderGetCompare");
+        (PFNNVNSAMPLERBUILDERGETMINMAGFILTERPROC)deviceGetProcAddress(device, "nvnSamplerBuilderGetMinMagFilter");
+    pfnc_nvnSamplerBuilderGetWrapMode =
+        (PFNNVNSAMPLERBUILDERGETWRAPMODEPROC)deviceGetProcAddress(device, "nvnSamplerBuilderGetWrapMode");
+    pfnc_nvnSamplerBuilderGetLodClamp =
+        (PFNNVNSAMPLERBUILDERGETLODCLAMPPROC)deviceGetProcAddress(device, "nvnSamplerBuilderGetLodClamp");
+    pfnc_nvnSamplerBuilderGetLodBias =
+        (PFNNVNSAMPLERBUILDERGETLODBIASPROC)deviceGetProcAddress(device, "nvnSamplerBuilderGetLodBias");
+    pfnc_nvnSamplerBuilderGetCompare =
+        (PFNNVNSAMPLERBUILDERGETCOMPAREPROC)deviceGetProcAddress(device, "nvnSamplerBuilderGetCompare");
     pfnc_nvnSamplerBuilderGetBorderColor =
-        (PFNNVNSAMPLERBUILDERGETBORDERCOLORPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderGetBorderColor");
+        (PFNNVNSAMPLERBUILDERGETBORDERCOLORPROC)deviceGetProcAddress(device, "nvnSamplerBuilderGetBorderColor");
     pfnc_nvnSamplerBuilderGetBorderColori =
-        (PFNNVNSAMPLERBUILDERGETBORDERCOLORIPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderGetBorderColori");
+        (PFNNVNSAMPLERBUILDERGETBORDERCOLORIPROC)deviceGetProcAddress(device, "nvnSamplerBuilderGetBorderColori");
     pfnc_nvnSamplerBuilderGetBorderColorui =
-        (PFNNVNSAMPLERBUILDERGETBORDERCOLORUIPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderGetBorderColorui");
+        (PFNNVNSAMPLERBUILDERGETBORDERCOLORUIPROC)deviceGetProcAddress(device, "nvnSamplerBuilderGetBorderColorui");
     pfnc_nvnSamplerBuilderGetMaxAnisotropy =
-        (PFNNVNSAMPLERBUILDERGETMAXANISOTROPYPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderGetMaxAnisotropy");
+        (PFNNVNSAMPLERBUILDERGETMAXANISOTROPYPROC)deviceGetProcAddress(device, "nvnSamplerBuilderGetMaxAnisotropy");
     pfnc_nvnSamplerBuilderGetReductionFilter =
-        (PFNNVNSAMPLERBUILDERGETREDUCTIONFILTERPROC)deviceGetProcAddress(
-            device, "nvnSamplerBuilderGetReductionFilter");
-    pfnc_nvnSamplerBuilderGetLodSnap = (PFNNVNSAMPLERBUILDERGETLODSNAPPROC)deviceGetProcAddress(
-        device, "nvnSamplerBuilderGetLodSnap");
-    pfnc_nvnSamplerInitialize =
-        (PFNNVNSAMPLERINITIALIZEPROC)deviceGetProcAddress(device, "nvnSamplerInitialize");
-    pfnc_nvnSamplerFinalize =
-        (PFNNVNSAMPLERFINALIZEPROC)deviceGetProcAddress(device, "nvnSamplerFinalize");
+        (PFNNVNSAMPLERBUILDERGETREDUCTIONFILTERPROC)deviceGetProcAddress(device, "nvnSamplerBuilderGetReductionFilter");
+    pfnc_nvnSamplerBuilderGetLodSnap =
+        (PFNNVNSAMPLERBUILDERGETLODSNAPPROC)deviceGetProcAddress(device, "nvnSamplerBuilderGetLodSnap");
+    pfnc_nvnSamplerInitialize = (PFNNVNSAMPLERINITIALIZEPROC)deviceGetProcAddress(device, "nvnSamplerInitialize");
+    pfnc_nvnSamplerFinalize = (PFNNVNSAMPLERFINALIZEPROC)deviceGetProcAddress(device, "nvnSamplerFinalize");
     pfnc_nvnSamplerSetDebugLabel =
         (PFNNVNSAMPLERSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnSamplerSetDebugLabel");
     pfnc_nvnSamplerGetMinMagFilter =
         (PFNNVNSAMPLERGETMINMAGFILTERPROC)deviceGetProcAddress(device, "nvnSamplerGetMinMagFilter");
-    pfnc_nvnSamplerGetWrapMode =
-        (PFNNVNSAMPLERGETWRAPMODEPROC)deviceGetProcAddress(device, "nvnSamplerGetWrapMode");
-    pfnc_nvnSamplerGetLodClamp =
-        (PFNNVNSAMPLERGETLODCLAMPPROC)deviceGetProcAddress(device, "nvnSamplerGetLodClamp");
-    pfnc_nvnSamplerGetLodBias =
-        (PFNNVNSAMPLERGETLODBIASPROC)deviceGetProcAddress(device, "nvnSamplerGetLodBias");
-    pfnc_nvnSamplerGetCompare =
-        (PFNNVNSAMPLERGETCOMPAREPROC)deviceGetProcAddress(device, "nvnSamplerGetCompare");
+    pfnc_nvnSamplerGetWrapMode = (PFNNVNSAMPLERGETWRAPMODEPROC)deviceGetProcAddress(device, "nvnSamplerGetWrapMode");
+    pfnc_nvnSamplerGetLodClamp = (PFNNVNSAMPLERGETLODCLAMPPROC)deviceGetProcAddress(device, "nvnSamplerGetLodClamp");
+    pfnc_nvnSamplerGetLodBias = (PFNNVNSAMPLERGETLODBIASPROC)deviceGetProcAddress(device, "nvnSamplerGetLodBias");
+    pfnc_nvnSamplerGetCompare = (PFNNVNSAMPLERGETCOMPAREPROC)deviceGetProcAddress(device, "nvnSamplerGetCompare");
     pfnc_nvnSamplerGetBorderColor =
         (PFNNVNSAMPLERGETBORDERCOLORPROC)deviceGetProcAddress(device, "nvnSamplerGetBorderColor");
     pfnc_nvnSamplerGetBorderColori =
         (PFNNVNSAMPLERGETBORDERCOLORIPROC)deviceGetProcAddress(device, "nvnSamplerGetBorderColori");
-    pfnc_nvnSamplerGetBorderColorui = (PFNNVNSAMPLERGETBORDERCOLORUIPROC)deviceGetProcAddress(
-        device, "nvnSamplerGetBorderColorui");
-    pfnc_nvnSamplerGetMaxAnisotropy = (PFNNVNSAMPLERGETMAXANISOTROPYPROC)deviceGetProcAddress(
-        device, "nvnSamplerGetMaxAnisotropy");
-    pfnc_nvnSamplerGetReductionFilter = (PFNNVNSAMPLERGETREDUCTIONFILTERPROC)deviceGetProcAddress(
-        device, "nvnSamplerGetReductionFilter");
-    pfnc_nvnSamplerCompare =
-        (PFNNVNSAMPLERCOMPAREPROC)deviceGetProcAddress(device, "nvnSamplerCompare");
-    pfnc_nvnSamplerGetDebugID =
-        (PFNNVNSAMPLERGETDEBUGIDPROC)deviceGetProcAddress(device, "nvnSamplerGetDebugID");
+    pfnc_nvnSamplerGetBorderColorui =
+        (PFNNVNSAMPLERGETBORDERCOLORUIPROC)deviceGetProcAddress(device, "nvnSamplerGetBorderColorui");
+    pfnc_nvnSamplerGetMaxAnisotropy =
+        (PFNNVNSAMPLERGETMAXANISOTROPYPROC)deviceGetProcAddress(device, "nvnSamplerGetMaxAnisotropy");
+    pfnc_nvnSamplerGetReductionFilter =
+        (PFNNVNSAMPLERGETREDUCTIONFILTERPROC)deviceGetProcAddress(device, "nvnSamplerGetReductionFilter");
+    pfnc_nvnSamplerCompare = (PFNNVNSAMPLERCOMPAREPROC)deviceGetProcAddress(device, "nvnSamplerCompare");
+    pfnc_nvnSamplerGetDebugID = (PFNNVNSAMPLERGETDEBUGIDPROC)deviceGetProcAddress(device, "nvnSamplerGetDebugID");
     pfnc_nvnBlendStateSetDefaults =
         (PFNNVNBLENDSTATESETDEFAULTSPROC)deviceGetProcAddress(device, "nvnBlendStateSetDefaults");
-    pfnc_nvnBlendStateSetBlendTarget = (PFNNVNBLENDSTATESETBLENDTARGETPROC)deviceGetProcAddress(
-        device, "nvnBlendStateSetBlendTarget");
+    pfnc_nvnBlendStateSetBlendTarget =
+        (PFNNVNBLENDSTATESETBLENDTARGETPROC)deviceGetProcAddress(device, "nvnBlendStateSetBlendTarget");
     pfnc_nvnBlendStateSetBlendFunc =
         (PFNNVNBLENDSTATESETBLENDFUNCPROC)deviceGetProcAddress(device, "nvnBlendStateSetBlendFunc");
-    pfnc_nvnBlendStateSetBlendEquation = (PFNNVNBLENDSTATESETBLENDEQUATIONPROC)deviceGetProcAddress(
-        device, "nvnBlendStateSetBlendEquation");
-    pfnc_nvnBlendStateSetAdvancedMode = (PFNNVNBLENDSTATESETADVANCEDMODEPROC)deviceGetProcAddress(
-        device, "nvnBlendStateSetAdvancedMode");
+    pfnc_nvnBlendStateSetBlendEquation =
+        (PFNNVNBLENDSTATESETBLENDEQUATIONPROC)deviceGetProcAddress(device, "nvnBlendStateSetBlendEquation");
+    pfnc_nvnBlendStateSetAdvancedMode =
+        (PFNNVNBLENDSTATESETADVANCEDMODEPROC)deviceGetProcAddress(device, "nvnBlendStateSetAdvancedMode");
     pfnc_nvnBlendStateSetAdvancedOverlap =
-        (PFNNVNBLENDSTATESETADVANCEDOVERLAPPROC)deviceGetProcAddress(
-            device, "nvnBlendStateSetAdvancedOverlap");
+        (PFNNVNBLENDSTATESETADVANCEDOVERLAPPROC)deviceGetProcAddress(device, "nvnBlendStateSetAdvancedOverlap");
     pfnc_nvnBlendStateSetAdvancedPremultipliedSrc =
         (PFNNVNBLENDSTATESETADVANCEDPREMULTIPLIEDSRCPROC)deviceGetProcAddress(
             device, "nvnBlendStateSetAdvancedPremultipliedSrc");
-    pfnc_nvnBlendStateSetAdvancedNormalizedDst =
-        (PFNNVNBLENDSTATESETADVANCEDNORMALIZEDDSTPROC)deviceGetProcAddress(
-            device, "nvnBlendStateSetAdvancedNormalizedDst");
-    pfnc_nvnBlendStateGetBlendTarget = (PFNNVNBLENDSTATEGETBLENDTARGETPROC)deviceGetProcAddress(
-        device, "nvnBlendStateGetBlendTarget");
+    pfnc_nvnBlendStateSetAdvancedNormalizedDst = (PFNNVNBLENDSTATESETADVANCEDNORMALIZEDDSTPROC)deviceGetProcAddress(
+        device, "nvnBlendStateSetAdvancedNormalizedDst");
+    pfnc_nvnBlendStateGetBlendTarget =
+        (PFNNVNBLENDSTATEGETBLENDTARGETPROC)deviceGetProcAddress(device, "nvnBlendStateGetBlendTarget");
     pfnc_nvnBlendStateGetBlendFunc =
         (PFNNVNBLENDSTATEGETBLENDFUNCPROC)deviceGetProcAddress(device, "nvnBlendStateGetBlendFunc");
-    pfnc_nvnBlendStateGetBlendEquation = (PFNNVNBLENDSTATEGETBLENDEQUATIONPROC)deviceGetProcAddress(
-        device, "nvnBlendStateGetBlendEquation");
-    pfnc_nvnBlendStateGetAdvancedMode = (PFNNVNBLENDSTATEGETADVANCEDMODEPROC)deviceGetProcAddress(
-        device, "nvnBlendStateGetAdvancedMode");
+    pfnc_nvnBlendStateGetBlendEquation =
+        (PFNNVNBLENDSTATEGETBLENDEQUATIONPROC)deviceGetProcAddress(device, "nvnBlendStateGetBlendEquation");
+    pfnc_nvnBlendStateGetAdvancedMode =
+        (PFNNVNBLENDSTATEGETADVANCEDMODEPROC)deviceGetProcAddress(device, "nvnBlendStateGetAdvancedMode");
     pfnc_nvnBlendStateGetAdvancedOverlap =
-        (PFNNVNBLENDSTATEGETADVANCEDOVERLAPPROC)deviceGetProcAddress(
-            device, "nvnBlendStateGetAdvancedOverlap");
+        (PFNNVNBLENDSTATEGETADVANCEDOVERLAPPROC)deviceGetProcAddress(device, "nvnBlendStateGetAdvancedOverlap");
     pfnc_nvnBlendStateGetAdvancedPremultipliedSrc =
         (PFNNVNBLENDSTATEGETADVANCEDPREMULTIPLIEDSRCPROC)deviceGetProcAddress(
             device, "nvnBlendStateGetAdvancedPremultipliedSrc");
-    pfnc_nvnBlendStateGetAdvancedNormalizedDst =
-        (PFNNVNBLENDSTATEGETADVANCEDNORMALIZEDDSTPROC)deviceGetProcAddress(
-            device, "nvnBlendStateGetAdvancedNormalizedDst");
+    pfnc_nvnBlendStateGetAdvancedNormalizedDst = (PFNNVNBLENDSTATEGETADVANCEDNORMALIZEDDSTPROC)deviceGetProcAddress(
+        device, "nvnBlendStateGetAdvancedNormalizedDst");
     pfnc_nvnColorStateSetDefaults =
         (PFNNVNCOLORSTATESETDEFAULTSPROC)deviceGetProcAddress(device, "nvnColorStateSetDefaults");
-    pfnc_nvnColorStateSetBlendEnable = (PFNNVNCOLORSTATESETBLENDENABLEPROC)deviceGetProcAddress(
-        device, "nvnColorStateSetBlendEnable");
+    pfnc_nvnColorStateSetBlendEnable =
+        (PFNNVNCOLORSTATESETBLENDENABLEPROC)deviceGetProcAddress(device, "nvnColorStateSetBlendEnable");
     pfnc_nvnColorStateSetLogicOp =
         (PFNNVNCOLORSTATESETLOGICOPPROC)deviceGetProcAddress(device, "nvnColorStateSetLogicOp");
     pfnc_nvnColorStateSetAlphaTest =
         (PFNNVNCOLORSTATESETALPHATESTPROC)deviceGetProcAddress(device, "nvnColorStateSetAlphaTest");
-    pfnc_nvnColorStateGetBlendEnable = (PFNNVNCOLORSTATEGETBLENDENABLEPROC)deviceGetProcAddress(
-        device, "nvnColorStateGetBlendEnable");
+    pfnc_nvnColorStateGetBlendEnable =
+        (PFNNVNCOLORSTATEGETBLENDENABLEPROC)deviceGetProcAddress(device, "nvnColorStateGetBlendEnable");
     pfnc_nvnColorStateGetLogicOp =
         (PFNNVNCOLORSTATEGETLOGICOPPROC)deviceGetProcAddress(device, "nvnColorStateGetLogicOp");
     pfnc_nvnColorStateGetAlphaTest =
         (PFNNVNCOLORSTATEGETALPHATESTPROC)deviceGetProcAddress(device, "nvnColorStateGetAlphaTest");
     pfnc_nvnChannelMaskStateSetDefaults =
-        (PFNNVNCHANNELMASKSTATESETDEFAULTSPROC)deviceGetProcAddress(
-            device, "nvnChannelMaskStateSetDefaults");
+        (PFNNVNCHANNELMASKSTATESETDEFAULTSPROC)deviceGetProcAddress(device, "nvnChannelMaskStateSetDefaults");
     pfnc_nvnChannelMaskStateSetChannelMask =
-        (PFNNVNCHANNELMASKSTATESETCHANNELMASKPROC)deviceGetProcAddress(
-            device, "nvnChannelMaskStateSetChannelMask");
+        (PFNNVNCHANNELMASKSTATESETCHANNELMASKPROC)deviceGetProcAddress(device, "nvnChannelMaskStateSetChannelMask");
     pfnc_nvnChannelMaskStateGetChannelMask =
-        (PFNNVNCHANNELMASKSTATEGETCHANNELMASKPROC)deviceGetProcAddress(
-            device, "nvnChannelMaskStateGetChannelMask");
+        (PFNNVNCHANNELMASKSTATEGETCHANNELMASKPROC)deviceGetProcAddress(device, "nvnChannelMaskStateGetChannelMask");
     pfnc_nvnMultisampleStateSetDefaults =
-        (PFNNVNMULTISAMPLESTATESETDEFAULTSPROC)deviceGetProcAddress(
-            device, "nvnMultisampleStateSetDefaults");
-    pfnc_nvnMultisampleStateSetMultisampleEnable =
-        (PFNNVNMULTISAMPLESTATESETMULTISAMPLEENABLEPROC)deviceGetProcAddress(
-            device, "nvnMultisampleStateSetMultisampleEnable");
-    pfnc_nvnMultisampleStateSetSamples = (PFNNVNMULTISAMPLESTATESETSAMPLESPROC)deviceGetProcAddress(
-        device, "nvnMultisampleStateSetSamples");
+        (PFNNVNMULTISAMPLESTATESETDEFAULTSPROC)deviceGetProcAddress(device, "nvnMultisampleStateSetDefaults");
+    pfnc_nvnMultisampleStateSetMultisampleEnable = (PFNNVNMULTISAMPLESTATESETMULTISAMPLEENABLEPROC)deviceGetProcAddress(
+        device, "nvnMultisampleStateSetMultisampleEnable");
+    pfnc_nvnMultisampleStateSetSamples =
+        (PFNNVNMULTISAMPLESTATESETSAMPLESPROC)deviceGetProcAddress(device, "nvnMultisampleStateSetSamples");
     pfnc_nvnMultisampleStateSetAlphaToCoverageEnable =
         (PFNNVNMULTISAMPLESTATESETALPHATOCOVERAGEENABLEPROC)deviceGetProcAddress(
             device, "nvnMultisampleStateSetAlphaToCoverageEnable");
     pfnc_nvnMultisampleStateSetAlphaToCoverageDither =
         (PFNNVNMULTISAMPLESTATESETALPHATOCOVERAGEDITHERPROC)deviceGetProcAddress(
             device, "nvnMultisampleStateSetAlphaToCoverageDither");
-    pfnc_nvnMultisampleStateGetMultisampleEnable =
-        (PFNNVNMULTISAMPLESTATEGETMULTISAMPLEENABLEPROC)deviceGetProcAddress(
-            device, "nvnMultisampleStateGetMultisampleEnable");
-    pfnc_nvnMultisampleStateGetSamples = (PFNNVNMULTISAMPLESTATEGETSAMPLESPROC)deviceGetProcAddress(
-        device, "nvnMultisampleStateGetSamples");
+    pfnc_nvnMultisampleStateGetMultisampleEnable = (PFNNVNMULTISAMPLESTATEGETMULTISAMPLEENABLEPROC)deviceGetProcAddress(
+        device, "nvnMultisampleStateGetMultisampleEnable");
+    pfnc_nvnMultisampleStateGetSamples =
+        (PFNNVNMULTISAMPLESTATEGETSAMPLESPROC)deviceGetProcAddress(device, "nvnMultisampleStateGetSamples");
     pfnc_nvnMultisampleStateGetAlphaToCoverageEnable =
         (PFNNVNMULTISAMPLESTATEGETALPHATOCOVERAGEENABLEPROC)deviceGetProcAddress(
             device, "nvnMultisampleStateGetAlphaToCoverageEnable");
@@ -1149,11 +1019,9 @@ void nvnLoadCProcs(const NVNdevice* device, PFNNVNDEVICEGETPROCADDRESSPROC devic
         (PFNNVNMULTISAMPLESTATEGETALPHATOCOVERAGEDITHERPROC)deviceGetProcAddress(
             device, "nvnMultisampleStateGetAlphaToCoverageDither");
     pfnc_nvnMultisampleStateSetRasterSamples =
-        (PFNNVNMULTISAMPLESTATESETRASTERSAMPLESPROC)deviceGetProcAddress(
-            device, "nvnMultisampleStateSetRasterSamples");
+        (PFNNVNMULTISAMPLESTATESETRASTERSAMPLESPROC)deviceGetProcAddress(device, "nvnMultisampleStateSetRasterSamples");
     pfnc_nvnMultisampleStateGetRasterSamples =
-        (PFNNVNMULTISAMPLESTATEGETRASTERSAMPLESPROC)deviceGetProcAddress(
-            device, "nvnMultisampleStateGetRasterSamples");
+        (PFNNVNMULTISAMPLESTATEGETRASTERSAMPLESPROC)deviceGetProcAddress(device, "nvnMultisampleStateGetRasterSamples");
     pfnc_nvnMultisampleStateSetCoverageModulationMode =
         (PFNNVNMULTISAMPLESTATESETCOVERAGEMODULATIONMODEPROC)deviceGetProcAddress(
             device, "nvnMultisampleStateSetCoverageModulationMode");
@@ -1187,177 +1055,134 @@ void nvnLoadCProcs(const NVNdevice* device, PFNNVNDEVICEGETPROCADDRESSPROC devic
     pfnc_nvnMultisampleStateGetSampleLocationsGridEnable =
         (PFNNVNMULTISAMPLESTATEGETSAMPLELOCATIONSGRIDENABLEPROC)deviceGetProcAddress(
             device, "nvnMultisampleStateGetSampleLocationsGridEnable");
-    pfnc_nvnMultisampleStateSetSampleLocations =
-        (PFNNVNMULTISAMPLESTATESETSAMPLELOCATIONSPROC)deviceGetProcAddress(
-            device, "nvnMultisampleStateSetSampleLocations");
-    pfnc_nvnPolygonStateSetDefaults = (PFNNVNPOLYGONSTATESETDEFAULTSPROC)deviceGetProcAddress(
-        device, "nvnPolygonStateSetDefaults");
-    pfnc_nvnPolygonStateSetCullFace = (PFNNVNPOLYGONSTATESETCULLFACEPROC)deviceGetProcAddress(
-        device, "nvnPolygonStateSetCullFace");
-    pfnc_nvnPolygonStateSetFrontFace = (PFNNVNPOLYGONSTATESETFRONTFACEPROC)deviceGetProcAddress(
-        device, "nvnPolygonStateSetFrontFace");
-    pfnc_nvnPolygonStateSetPolygonMode = (PFNNVNPOLYGONSTATESETPOLYGONMODEPROC)deviceGetProcAddress(
-        device, "nvnPolygonStateSetPolygonMode");
-    pfnc_nvnPolygonStateSetPolygonOffsetEnables =
-        (PFNNVNPOLYGONSTATESETPOLYGONOFFSETENABLESPROC)deviceGetProcAddress(
-            device, "nvnPolygonStateSetPolygonOffsetEnables");
-    pfnc_nvnPolygonStateGetCullFace = (PFNNVNPOLYGONSTATEGETCULLFACEPROC)deviceGetProcAddress(
-        device, "nvnPolygonStateGetCullFace");
-    pfnc_nvnPolygonStateGetFrontFace = (PFNNVNPOLYGONSTATEGETFRONTFACEPROC)deviceGetProcAddress(
-        device, "nvnPolygonStateGetFrontFace");
-    pfnc_nvnPolygonStateGetPolygonMode = (PFNNVNPOLYGONSTATEGETPOLYGONMODEPROC)deviceGetProcAddress(
-        device, "nvnPolygonStateGetPolygonMode");
-    pfnc_nvnPolygonStateGetPolygonOffsetEnables =
-        (PFNNVNPOLYGONSTATEGETPOLYGONOFFSETENABLESPROC)deviceGetProcAddress(
-            device, "nvnPolygonStateGetPolygonOffsetEnables");
+    pfnc_nvnMultisampleStateSetSampleLocations = (PFNNVNMULTISAMPLESTATESETSAMPLELOCATIONSPROC)deviceGetProcAddress(
+        device, "nvnMultisampleStateSetSampleLocations");
+    pfnc_nvnPolygonStateSetDefaults =
+        (PFNNVNPOLYGONSTATESETDEFAULTSPROC)deviceGetProcAddress(device, "nvnPolygonStateSetDefaults");
+    pfnc_nvnPolygonStateSetCullFace =
+        (PFNNVNPOLYGONSTATESETCULLFACEPROC)deviceGetProcAddress(device, "nvnPolygonStateSetCullFace");
+    pfnc_nvnPolygonStateSetFrontFace =
+        (PFNNVNPOLYGONSTATESETFRONTFACEPROC)deviceGetProcAddress(device, "nvnPolygonStateSetFrontFace");
+    pfnc_nvnPolygonStateSetPolygonMode =
+        (PFNNVNPOLYGONSTATESETPOLYGONMODEPROC)deviceGetProcAddress(device, "nvnPolygonStateSetPolygonMode");
+    pfnc_nvnPolygonStateSetPolygonOffsetEnables = (PFNNVNPOLYGONSTATESETPOLYGONOFFSETENABLESPROC)deviceGetProcAddress(
+        device, "nvnPolygonStateSetPolygonOffsetEnables");
+    pfnc_nvnPolygonStateGetCullFace =
+        (PFNNVNPOLYGONSTATEGETCULLFACEPROC)deviceGetProcAddress(device, "nvnPolygonStateGetCullFace");
+    pfnc_nvnPolygonStateGetFrontFace =
+        (PFNNVNPOLYGONSTATEGETFRONTFACEPROC)deviceGetProcAddress(device, "nvnPolygonStateGetFrontFace");
+    pfnc_nvnPolygonStateGetPolygonMode =
+        (PFNNVNPOLYGONSTATEGETPOLYGONMODEPROC)deviceGetProcAddress(device, "nvnPolygonStateGetPolygonMode");
+    pfnc_nvnPolygonStateGetPolygonOffsetEnables = (PFNNVNPOLYGONSTATEGETPOLYGONOFFSETENABLESPROC)deviceGetProcAddress(
+        device, "nvnPolygonStateGetPolygonOffsetEnables");
     pfnc_nvnDepthStencilStateSetDefaults =
-        (PFNNVNDEPTHSTENCILSTATESETDEFAULTSPROC)deviceGetProcAddress(
-            device, "nvnDepthStencilStateSetDefaults");
-    pfnc_nvnDepthStencilStateSetDepthTestEnable =
-        (PFNNVNDEPTHSTENCILSTATESETDEPTHTESTENABLEPROC)deviceGetProcAddress(
-            device, "nvnDepthStencilStateSetDepthTestEnable");
-    pfnc_nvnDepthStencilStateSetDepthWriteEnable =
-        (PFNNVNDEPTHSTENCILSTATESETDEPTHWRITEENABLEPROC)deviceGetProcAddress(
-            device, "nvnDepthStencilStateSetDepthWriteEnable");
+        (PFNNVNDEPTHSTENCILSTATESETDEFAULTSPROC)deviceGetProcAddress(device, "nvnDepthStencilStateSetDefaults");
+    pfnc_nvnDepthStencilStateSetDepthTestEnable = (PFNNVNDEPTHSTENCILSTATESETDEPTHTESTENABLEPROC)deviceGetProcAddress(
+        device, "nvnDepthStencilStateSetDepthTestEnable");
+    pfnc_nvnDepthStencilStateSetDepthWriteEnable = (PFNNVNDEPTHSTENCILSTATESETDEPTHWRITEENABLEPROC)deviceGetProcAddress(
+        device, "nvnDepthStencilStateSetDepthWriteEnable");
     pfnc_nvnDepthStencilStateSetDepthFunc =
-        (PFNNVNDEPTHSTENCILSTATESETDEPTHFUNCPROC)deviceGetProcAddress(
-            device, "nvnDepthStencilStateSetDepthFunc");
+        (PFNNVNDEPTHSTENCILSTATESETDEPTHFUNCPROC)deviceGetProcAddress(device, "nvnDepthStencilStateSetDepthFunc");
     pfnc_nvnDepthStencilStateSetStencilTestEnable =
         (PFNNVNDEPTHSTENCILSTATESETSTENCILTESTENABLEPROC)deviceGetProcAddress(
             device, "nvnDepthStencilStateSetStencilTestEnable");
     pfnc_nvnDepthStencilStateSetStencilFunc =
-        (PFNNVNDEPTHSTENCILSTATESETSTENCILFUNCPROC)deviceGetProcAddress(
-            device, "nvnDepthStencilStateSetStencilFunc");
+        (PFNNVNDEPTHSTENCILSTATESETSTENCILFUNCPROC)deviceGetProcAddress(device, "nvnDepthStencilStateSetStencilFunc");
     pfnc_nvnDepthStencilStateSetStencilOp =
-        (PFNNVNDEPTHSTENCILSTATESETSTENCILOPPROC)deviceGetProcAddress(
-            device, "nvnDepthStencilStateSetStencilOp");
-    pfnc_nvnDepthStencilStateGetDepthTestEnable =
-        (PFNNVNDEPTHSTENCILSTATEGETDEPTHTESTENABLEPROC)deviceGetProcAddress(
-            device, "nvnDepthStencilStateGetDepthTestEnable");
-    pfnc_nvnDepthStencilStateGetDepthWriteEnable =
-        (PFNNVNDEPTHSTENCILSTATEGETDEPTHWRITEENABLEPROC)deviceGetProcAddress(
-            device, "nvnDepthStencilStateGetDepthWriteEnable");
+        (PFNNVNDEPTHSTENCILSTATESETSTENCILOPPROC)deviceGetProcAddress(device, "nvnDepthStencilStateSetStencilOp");
+    pfnc_nvnDepthStencilStateGetDepthTestEnable = (PFNNVNDEPTHSTENCILSTATEGETDEPTHTESTENABLEPROC)deviceGetProcAddress(
+        device, "nvnDepthStencilStateGetDepthTestEnable");
+    pfnc_nvnDepthStencilStateGetDepthWriteEnable = (PFNNVNDEPTHSTENCILSTATEGETDEPTHWRITEENABLEPROC)deviceGetProcAddress(
+        device, "nvnDepthStencilStateGetDepthWriteEnable");
     pfnc_nvnDepthStencilStateGetDepthFunc =
-        (PFNNVNDEPTHSTENCILSTATEGETDEPTHFUNCPROC)deviceGetProcAddress(
-            device, "nvnDepthStencilStateGetDepthFunc");
+        (PFNNVNDEPTHSTENCILSTATEGETDEPTHFUNCPROC)deviceGetProcAddress(device, "nvnDepthStencilStateGetDepthFunc");
     pfnc_nvnDepthStencilStateGetStencilTestEnable =
         (PFNNVNDEPTHSTENCILSTATEGETSTENCILTESTENABLEPROC)deviceGetProcAddress(
             device, "nvnDepthStencilStateGetStencilTestEnable");
     pfnc_nvnDepthStencilStateGetStencilFunc =
-        (PFNNVNDEPTHSTENCILSTATEGETSTENCILFUNCPROC)deviceGetProcAddress(
-            device, "nvnDepthStencilStateGetStencilFunc");
+        (PFNNVNDEPTHSTENCILSTATEGETSTENCILFUNCPROC)deviceGetProcAddress(device, "nvnDepthStencilStateGetStencilFunc");
     pfnc_nvnDepthStencilStateGetStencilOp =
-        (PFNNVNDEPTHSTENCILSTATEGETSTENCILOPPROC)deviceGetProcAddress(
-            device, "nvnDepthStencilStateGetStencilOp");
+        (PFNNVNDEPTHSTENCILSTATEGETSTENCILOPPROC)deviceGetProcAddress(device, "nvnDepthStencilStateGetStencilOp");
     pfnc_nvnVertexAttribStateSetDefaults =
-        (PFNNVNVERTEXATTRIBSTATESETDEFAULTSPROC)deviceGetProcAddress(
-            device, "nvnVertexAttribStateSetDefaults");
-    pfnc_nvnVertexAttribStateSetFormat = (PFNNVNVERTEXATTRIBSTATESETFORMATPROC)deviceGetProcAddress(
-        device, "nvnVertexAttribStateSetFormat");
+        (PFNNVNVERTEXATTRIBSTATESETDEFAULTSPROC)deviceGetProcAddress(device, "nvnVertexAttribStateSetDefaults");
+    pfnc_nvnVertexAttribStateSetFormat =
+        (PFNNVNVERTEXATTRIBSTATESETFORMATPROC)deviceGetProcAddress(device, "nvnVertexAttribStateSetFormat");
     pfnc_nvnVertexAttribStateSetStreamIndex =
-        (PFNNVNVERTEXATTRIBSTATESETSTREAMINDEXPROC)deviceGetProcAddress(
-            device, "nvnVertexAttribStateSetStreamIndex");
-    pfnc_nvnVertexAttribStateGetFormat = (PFNNVNVERTEXATTRIBSTATEGETFORMATPROC)deviceGetProcAddress(
-        device, "nvnVertexAttribStateGetFormat");
+        (PFNNVNVERTEXATTRIBSTATESETSTREAMINDEXPROC)deviceGetProcAddress(device, "nvnVertexAttribStateSetStreamIndex");
+    pfnc_nvnVertexAttribStateGetFormat =
+        (PFNNVNVERTEXATTRIBSTATEGETFORMATPROC)deviceGetProcAddress(device, "nvnVertexAttribStateGetFormat");
     pfnc_nvnVertexAttribStateGetStreamIndex =
-        (PFNNVNVERTEXATTRIBSTATEGETSTREAMINDEXPROC)deviceGetProcAddress(
-            device, "nvnVertexAttribStateGetStreamIndex");
+        (PFNNVNVERTEXATTRIBSTATEGETSTREAMINDEXPROC)deviceGetProcAddress(device, "nvnVertexAttribStateGetStreamIndex");
     pfnc_nvnVertexStreamStateSetDefaults =
-        (PFNNVNVERTEXSTREAMSTATESETDEFAULTSPROC)deviceGetProcAddress(
-            device, "nvnVertexStreamStateSetDefaults");
-    pfnc_nvnVertexStreamStateSetStride = (PFNNVNVERTEXSTREAMSTATESETSTRIDEPROC)deviceGetProcAddress(
-        device, "nvnVertexStreamStateSetStride");
+        (PFNNVNVERTEXSTREAMSTATESETDEFAULTSPROC)deviceGetProcAddress(device, "nvnVertexStreamStateSetDefaults");
+    pfnc_nvnVertexStreamStateSetStride =
+        (PFNNVNVERTEXSTREAMSTATESETSTRIDEPROC)deviceGetProcAddress(device, "nvnVertexStreamStateSetStride");
     pfnc_nvnVertexStreamStateSetDivisor =
-        (PFNNVNVERTEXSTREAMSTATESETDIVISORPROC)deviceGetProcAddress(
-            device, "nvnVertexStreamStateSetDivisor");
-    pfnc_nvnVertexStreamStateGetStride = (PFNNVNVERTEXSTREAMSTATEGETSTRIDEPROC)deviceGetProcAddress(
-        device, "nvnVertexStreamStateGetStride");
+        (PFNNVNVERTEXSTREAMSTATESETDIVISORPROC)deviceGetProcAddress(device, "nvnVertexStreamStateSetDivisor");
+    pfnc_nvnVertexStreamStateGetStride =
+        (PFNNVNVERTEXSTREAMSTATEGETSTRIDEPROC)deviceGetProcAddress(device, "nvnVertexStreamStateGetStride");
     pfnc_nvnVertexStreamStateGetDivisor =
-        (PFNNVNVERTEXSTREAMSTATEGETDIVISORPROC)deviceGetProcAddress(
-            device, "nvnVertexStreamStateGetDivisor");
-    pfnc_nvnCommandBufferInitialize = (PFNNVNCOMMANDBUFFERINITIALIZEPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferInitialize");
+        (PFNNVNVERTEXSTREAMSTATEGETDIVISORPROC)deviceGetProcAddress(device, "nvnVertexStreamStateGetDivisor");
+    pfnc_nvnCommandBufferInitialize =
+        (PFNNVNCOMMANDBUFFERINITIALIZEPROC)deviceGetProcAddress(device, "nvnCommandBufferInitialize");
     pfnc_nvnCommandBufferFinalize =
         (PFNNVNCOMMANDBUFFERFINALIZEPROC)deviceGetProcAddress(device, "nvnCommandBufferFinalize");
-    pfnc_nvnCommandBufferSetDebugLabel = (PFNNVNCOMMANDBUFFERSETDEBUGLABELPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetDebugLabel");
+    pfnc_nvnCommandBufferSetDebugLabel =
+        (PFNNVNCOMMANDBUFFERSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnCommandBufferSetDebugLabel");
     pfnc_nvnCommandBufferSetMemoryCallback =
-        (PFNNVNCOMMANDBUFFERSETMEMORYCALLBACKPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetMemoryCallback");
-    pfnc_nvnCommandBufferSetMemoryCallbackData =
-        (PFNNVNCOMMANDBUFFERSETMEMORYCALLBACKDATAPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetMemoryCallbackData");
+        (PFNNVNCOMMANDBUFFERSETMEMORYCALLBACKPROC)deviceGetProcAddress(device, "nvnCommandBufferSetMemoryCallback");
+    pfnc_nvnCommandBufferSetMemoryCallbackData = (PFNNVNCOMMANDBUFFERSETMEMORYCALLBACKDATAPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferSetMemoryCallbackData");
     pfnc_nvnCommandBufferAddCommandMemory =
-        (PFNNVNCOMMANDBUFFERADDCOMMANDMEMORYPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferAddCommandMemory");
+        (PFNNVNCOMMANDBUFFERADDCOMMANDMEMORYPROC)deviceGetProcAddress(device, "nvnCommandBufferAddCommandMemory");
     pfnc_nvnCommandBufferAddControlMemory =
-        (PFNNVNCOMMANDBUFFERADDCONTROLMEMORYPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferAddControlMemory");
-    pfnc_nvnCommandBufferGetCommandMemorySize =
-        (PFNNVNCOMMANDBUFFERGETCOMMANDMEMORYSIZEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferGetCommandMemorySize");
-    pfnc_nvnCommandBufferGetCommandMemoryUsed =
-        (PFNNVNCOMMANDBUFFERGETCOMMANDMEMORYUSEDPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferGetCommandMemoryUsed");
-    pfnc_nvnCommandBufferGetCommandMemoryFree =
-        (PFNNVNCOMMANDBUFFERGETCOMMANDMEMORYFREEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferGetCommandMemoryFree");
-    pfnc_nvnCommandBufferGetControlMemorySize =
-        (PFNNVNCOMMANDBUFFERGETCONTROLMEMORYSIZEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferGetControlMemorySize");
-    pfnc_nvnCommandBufferGetControlMemoryUsed =
-        (PFNNVNCOMMANDBUFFERGETCONTROLMEMORYUSEDPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferGetControlMemoryUsed");
-    pfnc_nvnCommandBufferGetControlMemoryFree =
-        (PFNNVNCOMMANDBUFFERGETCONTROLMEMORYFREEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferGetControlMemoryFree");
+        (PFNNVNCOMMANDBUFFERADDCONTROLMEMORYPROC)deviceGetProcAddress(device, "nvnCommandBufferAddControlMemory");
+    pfnc_nvnCommandBufferGetCommandMemorySize = (PFNNVNCOMMANDBUFFERGETCOMMANDMEMORYSIZEPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferGetCommandMemorySize");
+    pfnc_nvnCommandBufferGetCommandMemoryUsed = (PFNNVNCOMMANDBUFFERGETCOMMANDMEMORYUSEDPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferGetCommandMemoryUsed");
+    pfnc_nvnCommandBufferGetCommandMemoryFree = (PFNNVNCOMMANDBUFFERGETCOMMANDMEMORYFREEPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferGetCommandMemoryFree");
+    pfnc_nvnCommandBufferGetControlMemorySize = (PFNNVNCOMMANDBUFFERGETCONTROLMEMORYSIZEPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferGetControlMemorySize");
+    pfnc_nvnCommandBufferGetControlMemoryUsed = (PFNNVNCOMMANDBUFFERGETCONTROLMEMORYUSEDPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferGetControlMemoryUsed");
+    pfnc_nvnCommandBufferGetControlMemoryFree = (PFNNVNCOMMANDBUFFERGETCONTROLMEMORYFREEPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferGetControlMemoryFree");
     pfnc_nvnCommandBufferBeginRecording =
-        (PFNNVNCOMMANDBUFFERBEGINRECORDINGPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBeginRecording");
-    pfnc_nvnCommandBufferEndRecording = (PFNNVNCOMMANDBUFFERENDRECORDINGPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferEndRecording");
-    pfnc_nvnCommandBufferCallCommands = (PFNNVNCOMMANDBUFFERCALLCOMMANDSPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferCallCommands");
-    pfnc_nvnCommandBufferCopyCommands = (PFNNVNCOMMANDBUFFERCOPYCOMMANDSPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferCopyCommands");
+        (PFNNVNCOMMANDBUFFERBEGINRECORDINGPROC)deviceGetProcAddress(device, "nvnCommandBufferBeginRecording");
+    pfnc_nvnCommandBufferEndRecording =
+        (PFNNVNCOMMANDBUFFERENDRECORDINGPROC)deviceGetProcAddress(device, "nvnCommandBufferEndRecording");
+    pfnc_nvnCommandBufferCallCommands =
+        (PFNNVNCOMMANDBUFFERCALLCOMMANDSPROC)deviceGetProcAddress(device, "nvnCommandBufferCallCommands");
+    pfnc_nvnCommandBufferCopyCommands =
+        (PFNNVNCOMMANDBUFFERCOPYCOMMANDSPROC)deviceGetProcAddress(device, "nvnCommandBufferCopyCommands");
     pfnc_nvnCommandBufferBindBlendState =
-        (PFNNVNCOMMANDBUFFERBINDBLENDSTATEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindBlendState");
-    pfnc_nvnCommandBufferBindChannelMaskState =
-        (PFNNVNCOMMANDBUFFERBINDCHANNELMASKSTATEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindChannelMaskState");
+        (PFNNVNCOMMANDBUFFERBINDBLENDSTATEPROC)deviceGetProcAddress(device, "nvnCommandBufferBindBlendState");
+    pfnc_nvnCommandBufferBindChannelMaskState = (PFNNVNCOMMANDBUFFERBINDCHANNELMASKSTATEPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferBindChannelMaskState");
     pfnc_nvnCommandBufferBindColorState =
-        (PFNNVNCOMMANDBUFFERBINDCOLORSTATEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindColorState");
-    pfnc_nvnCommandBufferBindMultisampleState =
-        (PFNNVNCOMMANDBUFFERBINDMULTISAMPLESTATEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindMultisampleState");
+        (PFNNVNCOMMANDBUFFERBINDCOLORSTATEPROC)deviceGetProcAddress(device, "nvnCommandBufferBindColorState");
+    pfnc_nvnCommandBufferBindMultisampleState = (PFNNVNCOMMANDBUFFERBINDMULTISAMPLESTATEPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferBindMultisampleState");
     pfnc_nvnCommandBufferBindPolygonState =
-        (PFNNVNCOMMANDBUFFERBINDPOLYGONSTATEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindPolygonState");
-    pfnc_nvnCommandBufferBindDepthStencilState =
-        (PFNNVNCOMMANDBUFFERBINDDEPTHSTENCILSTATEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindDepthStencilState");
-    pfnc_nvnCommandBufferBindVertexAttribState =
-        (PFNNVNCOMMANDBUFFERBINDVERTEXATTRIBSTATEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindVertexAttribState");
-    pfnc_nvnCommandBufferBindVertexStreamState =
-        (PFNNVNCOMMANDBUFFERBINDVERTEXSTREAMSTATEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindVertexStreamState");
-    pfnc_nvnCommandBufferBindProgram = (PFNNVNCOMMANDBUFFERBINDPROGRAMPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferBindProgram");
+        (PFNNVNCOMMANDBUFFERBINDPOLYGONSTATEPROC)deviceGetProcAddress(device, "nvnCommandBufferBindPolygonState");
+    pfnc_nvnCommandBufferBindDepthStencilState = (PFNNVNCOMMANDBUFFERBINDDEPTHSTENCILSTATEPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferBindDepthStencilState");
+    pfnc_nvnCommandBufferBindVertexAttribState = (PFNNVNCOMMANDBUFFERBINDVERTEXATTRIBSTATEPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferBindVertexAttribState");
+    pfnc_nvnCommandBufferBindVertexStreamState = (PFNNVNCOMMANDBUFFERBINDVERTEXSTREAMSTATEPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferBindVertexStreamState");
+    pfnc_nvnCommandBufferBindProgram =
+        (PFNNVNCOMMANDBUFFERBINDPROGRAMPROC)deviceGetProcAddress(device, "nvnCommandBufferBindProgram");
     pfnc_nvnCommandBufferBindVertexBuffer =
-        (PFNNVNCOMMANDBUFFERBINDVERTEXBUFFERPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindVertexBuffer");
+        (PFNNVNCOMMANDBUFFERBINDVERTEXBUFFERPROC)deviceGetProcAddress(device, "nvnCommandBufferBindVertexBuffer");
     pfnc_nvnCommandBufferBindVertexBuffers =
-        (PFNNVNCOMMANDBUFFERBINDVERTEXBUFFERSPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindVertexBuffers");
+        (PFNNVNCOMMANDBUFFERBINDVERTEXBUFFERSPROC)deviceGetProcAddress(device, "nvnCommandBufferBindVertexBuffers");
     pfnc_nvnCommandBufferBindUniformBuffer =
-        (PFNNVNCOMMANDBUFFERBINDUNIFORMBUFFERPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindUniformBuffer");
+        (PFNNVNCOMMANDBUFFERBINDUNIFORMBUFFERPROC)deviceGetProcAddress(device, "nvnCommandBufferBindUniformBuffer");
     pfnc_nvnCommandBufferBindUniformBuffers =
-        (PFNNVNCOMMANDBUFFERBINDUNIFORMBUFFERSPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindUniformBuffers");
+        (PFNNVNCOMMANDBUFFERBINDUNIFORMBUFFERSPROC)deviceGetProcAddress(device, "nvnCommandBufferBindUniformBuffers");
     pfnc_nvnCommandBufferBindTransformFeedbackBuffer =
         (PFNNVNCOMMANDBUFFERBINDTRANSFORMFEEDBACKBUFFERPROC)deviceGetProcAddress(
             device, "nvnCommandBufferBindTransformFeedbackBuffer");
@@ -1365,21 +1190,19 @@ void nvnLoadCProcs(const NVNdevice* device, PFNNVNDEVICEGETPROCADDRESSPROC devic
         (PFNNVNCOMMANDBUFFERBINDTRANSFORMFEEDBACKBUFFERSPROC)deviceGetProcAddress(
             device, "nvnCommandBufferBindTransformFeedbackBuffers");
     pfnc_nvnCommandBufferBindStorageBuffer =
-        (PFNNVNCOMMANDBUFFERBINDSTORAGEBUFFERPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindStorageBuffer");
+        (PFNNVNCOMMANDBUFFERBINDSTORAGEBUFFERPROC)deviceGetProcAddress(device, "nvnCommandBufferBindStorageBuffer");
     pfnc_nvnCommandBufferBindStorageBuffers =
-        (PFNNVNCOMMANDBUFFERBINDSTORAGEBUFFERSPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindStorageBuffers");
-    pfnc_nvnCommandBufferBindTexture = (PFNNVNCOMMANDBUFFERBINDTEXTUREPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferBindTexture");
-    pfnc_nvnCommandBufferBindTextures = (PFNNVNCOMMANDBUFFERBINDTEXTURESPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferBindTextures");
+        (PFNNVNCOMMANDBUFFERBINDSTORAGEBUFFERSPROC)deviceGetProcAddress(device, "nvnCommandBufferBindStorageBuffers");
+    pfnc_nvnCommandBufferBindTexture =
+        (PFNNVNCOMMANDBUFFERBINDTEXTUREPROC)deviceGetProcAddress(device, "nvnCommandBufferBindTexture");
+    pfnc_nvnCommandBufferBindTextures =
+        (PFNNVNCOMMANDBUFFERBINDTEXTURESPROC)deviceGetProcAddress(device, "nvnCommandBufferBindTextures");
     pfnc_nvnCommandBufferBindImage =
         (PFNNVNCOMMANDBUFFERBINDIMAGEPROC)deviceGetProcAddress(device, "nvnCommandBufferBindImage");
-    pfnc_nvnCommandBufferBindImages = (PFNNVNCOMMANDBUFFERBINDIMAGESPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferBindImages");
-    pfnc_nvnCommandBufferSetPatchSize = (PFNNVNCOMMANDBUFFERSETPATCHSIZEPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetPatchSize");
+    pfnc_nvnCommandBufferBindImages =
+        (PFNNVNCOMMANDBUFFERBINDIMAGESPROC)deviceGetProcAddress(device, "nvnCommandBufferBindImages");
+    pfnc_nvnCommandBufferSetPatchSize =
+        (PFNNVNCOMMANDBUFFERSETPATCHSIZEPROC)deviceGetProcAddress(device, "nvnCommandBufferSetPatchSize");
     pfnc_nvnCommandBufferSetInnerTessellationLevels =
         (PFNNVNCOMMANDBUFFERSETINNERTESSELLATIONLEVELSPROC)deviceGetProcAddress(
             device, "nvnCommandBufferSetInnerTessellationLevels");
@@ -1387,126 +1210,99 @@ void nvnLoadCProcs(const NVNdevice* device, PFNNVNDEVICEGETPROCADDRESSPROC devic
         (PFNNVNCOMMANDBUFFERSETOUTERTESSELLATIONLEVELSPROC)deviceGetProcAddress(
             device, "nvnCommandBufferSetOuterTessellationLevels");
     pfnc_nvnCommandBufferSetPrimitiveRestart =
-        (PFNNVNCOMMANDBUFFERSETPRIMITIVERESTARTPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetPrimitiveRestart");
-    pfnc_nvnCommandBufferBeginTransformFeedback =
-        (PFNNVNCOMMANDBUFFERBEGINTRANSFORMFEEDBACKPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBeginTransformFeedback");
-    pfnc_nvnCommandBufferEndTransformFeedback =
-        (PFNNVNCOMMANDBUFFERENDTRANSFORMFEEDBACKPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferEndTransformFeedback");
-    pfnc_nvnCommandBufferPauseTransformFeedback =
-        (PFNNVNCOMMANDBUFFERPAUSETRANSFORMFEEDBACKPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferPauseTransformFeedback");
-    pfnc_nvnCommandBufferResumeTransformFeedback =
-        (PFNNVNCOMMANDBUFFERRESUMETRANSFORMFEEDBACKPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferResumeTransformFeedback");
-    pfnc_nvnCommandBufferDrawTransformFeedback =
-        (PFNNVNCOMMANDBUFFERDRAWTRANSFORMFEEDBACKPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferDrawTransformFeedback");
-    pfnc_nvnCommandBufferDrawArrays = (PFNNVNCOMMANDBUFFERDRAWARRAYSPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferDrawArrays");
-    pfnc_nvnCommandBufferDrawElements = (PFNNVNCOMMANDBUFFERDRAWELEMENTSPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferDrawElements");
-    pfnc_nvnCommandBufferDrawElementsBaseVertex =
-        (PFNNVNCOMMANDBUFFERDRAWELEMENTSBASEVERTEXPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferDrawElementsBaseVertex");
+        (PFNNVNCOMMANDBUFFERSETPRIMITIVERESTARTPROC)deviceGetProcAddress(device, "nvnCommandBufferSetPrimitiveRestart");
+    pfnc_nvnCommandBufferBeginTransformFeedback = (PFNNVNCOMMANDBUFFERBEGINTRANSFORMFEEDBACKPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferBeginTransformFeedback");
+    pfnc_nvnCommandBufferEndTransformFeedback = (PFNNVNCOMMANDBUFFERENDTRANSFORMFEEDBACKPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferEndTransformFeedback");
+    pfnc_nvnCommandBufferPauseTransformFeedback = (PFNNVNCOMMANDBUFFERPAUSETRANSFORMFEEDBACKPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferPauseTransformFeedback");
+    pfnc_nvnCommandBufferResumeTransformFeedback = (PFNNVNCOMMANDBUFFERRESUMETRANSFORMFEEDBACKPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferResumeTransformFeedback");
+    pfnc_nvnCommandBufferDrawTransformFeedback = (PFNNVNCOMMANDBUFFERDRAWTRANSFORMFEEDBACKPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferDrawTransformFeedback");
+    pfnc_nvnCommandBufferDrawArrays =
+        (PFNNVNCOMMANDBUFFERDRAWARRAYSPROC)deviceGetProcAddress(device, "nvnCommandBufferDrawArrays");
+    pfnc_nvnCommandBufferDrawElements =
+        (PFNNVNCOMMANDBUFFERDRAWELEMENTSPROC)deviceGetProcAddress(device, "nvnCommandBufferDrawElements");
+    pfnc_nvnCommandBufferDrawElementsBaseVertex = (PFNNVNCOMMANDBUFFERDRAWELEMENTSBASEVERTEXPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferDrawElementsBaseVertex");
     pfnc_nvnCommandBufferDrawArraysInstanced =
-        (PFNNVNCOMMANDBUFFERDRAWARRAYSINSTANCEDPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferDrawArraysInstanced");
-    pfnc_nvnCommandBufferDrawElementsInstanced =
-        (PFNNVNCOMMANDBUFFERDRAWELEMENTSINSTANCEDPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferDrawElementsInstanced");
+        (PFNNVNCOMMANDBUFFERDRAWARRAYSINSTANCEDPROC)deviceGetProcAddress(device, "nvnCommandBufferDrawArraysInstanced");
+    pfnc_nvnCommandBufferDrawElementsInstanced = (PFNNVNCOMMANDBUFFERDRAWELEMENTSINSTANCEDPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferDrawElementsInstanced");
     pfnc_nvnCommandBufferDrawArraysIndirect =
-        (PFNNVNCOMMANDBUFFERDRAWARRAYSINDIRECTPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferDrawArraysIndirect");
-    pfnc_nvnCommandBufferDrawElementsIndirect =
-        (PFNNVNCOMMANDBUFFERDRAWELEMENTSINDIRECTPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferDrawElementsIndirect");
+        (PFNNVNCOMMANDBUFFERDRAWARRAYSINDIRECTPROC)deviceGetProcAddress(device, "nvnCommandBufferDrawArraysIndirect");
+    pfnc_nvnCommandBufferDrawElementsIndirect = (PFNNVNCOMMANDBUFFERDRAWELEMENTSINDIRECTPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferDrawElementsIndirect");
     pfnc_nvnCommandBufferMultiDrawArraysIndirectCount =
         (PFNNVNCOMMANDBUFFERMULTIDRAWARRAYSINDIRECTCOUNTPROC)deviceGetProcAddress(
             device, "nvnCommandBufferMultiDrawArraysIndirectCount");
     pfnc_nvnCommandBufferMultiDrawElementsIndirectCount =
         (PFNNVNCOMMANDBUFFERMULTIDRAWELEMENTSINDIRECTCOUNTPROC)deviceGetProcAddress(
             device, "nvnCommandBufferMultiDrawElementsIndirectCount");
-    pfnc_nvnCommandBufferClearColor = (PFNNVNCOMMANDBUFFERCLEARCOLORPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferClearColor");
-    pfnc_nvnCommandBufferClearColori = (PFNNVNCOMMANDBUFFERCLEARCOLORIPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferClearColori");
-    pfnc_nvnCommandBufferClearColorui = (PFNNVNCOMMANDBUFFERCLEARCOLORUIPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferClearColorui");
+    pfnc_nvnCommandBufferClearColor =
+        (PFNNVNCOMMANDBUFFERCLEARCOLORPROC)deviceGetProcAddress(device, "nvnCommandBufferClearColor");
+    pfnc_nvnCommandBufferClearColori =
+        (PFNNVNCOMMANDBUFFERCLEARCOLORIPROC)deviceGetProcAddress(device, "nvnCommandBufferClearColori");
+    pfnc_nvnCommandBufferClearColorui =
+        (PFNNVNCOMMANDBUFFERCLEARCOLORUIPROC)deviceGetProcAddress(device, "nvnCommandBufferClearColorui");
     pfnc_nvnCommandBufferClearDepthStencil =
-        (PFNNVNCOMMANDBUFFERCLEARDEPTHSTENCILPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferClearDepthStencil");
+        (PFNNVNCOMMANDBUFFERCLEARDEPTHSTENCILPROC)deviceGetProcAddress(device, "nvnCommandBufferClearDepthStencil");
     pfnc_nvnCommandBufferDispatchCompute =
-        (PFNNVNCOMMANDBUFFERDISPATCHCOMPUTEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferDispatchCompute");
-    pfnc_nvnCommandBufferDispatchComputeIndirect =
-        (PFNNVNCOMMANDBUFFERDISPATCHCOMPUTEINDIRECTPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferDispatchComputeIndirect");
-    pfnc_nvnCommandBufferSetViewport = (PFNNVNCOMMANDBUFFERSETVIEWPORTPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetViewport");
-    pfnc_nvnCommandBufferSetViewports = (PFNNVNCOMMANDBUFFERSETVIEWPORTSPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetViewports");
+        (PFNNVNCOMMANDBUFFERDISPATCHCOMPUTEPROC)deviceGetProcAddress(device, "nvnCommandBufferDispatchCompute");
+    pfnc_nvnCommandBufferDispatchComputeIndirect = (PFNNVNCOMMANDBUFFERDISPATCHCOMPUTEINDIRECTPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferDispatchComputeIndirect");
+    pfnc_nvnCommandBufferSetViewport =
+        (PFNNVNCOMMANDBUFFERSETVIEWPORTPROC)deviceGetProcAddress(device, "nvnCommandBufferSetViewport");
+    pfnc_nvnCommandBufferSetViewports =
+        (PFNNVNCOMMANDBUFFERSETVIEWPORTSPROC)deviceGetProcAddress(device, "nvnCommandBufferSetViewports");
     pfnc_nvnCommandBufferSetViewportSwizzles =
-        (PFNNVNCOMMANDBUFFERSETVIEWPORTSWIZZLESPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetViewportSwizzles");
-    pfnc_nvnCommandBufferSetScissor = (PFNNVNCOMMANDBUFFERSETSCISSORPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetScissor");
-    pfnc_nvnCommandBufferSetScissors = (PFNNVNCOMMANDBUFFERSETSCISSORSPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetScissors");
-    pfnc_nvnCommandBufferSetDepthRange = (PFNNVNCOMMANDBUFFERSETDEPTHRANGEPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetDepthRange");
+        (PFNNVNCOMMANDBUFFERSETVIEWPORTSWIZZLESPROC)deviceGetProcAddress(device, "nvnCommandBufferSetViewportSwizzles");
+    pfnc_nvnCommandBufferSetScissor =
+        (PFNNVNCOMMANDBUFFERSETSCISSORPROC)deviceGetProcAddress(device, "nvnCommandBufferSetScissor");
+    pfnc_nvnCommandBufferSetScissors =
+        (PFNNVNCOMMANDBUFFERSETSCISSORSPROC)deviceGetProcAddress(device, "nvnCommandBufferSetScissors");
+    pfnc_nvnCommandBufferSetDepthRange =
+        (PFNNVNCOMMANDBUFFERSETDEPTHRANGEPROC)deviceGetProcAddress(device, "nvnCommandBufferSetDepthRange");
     pfnc_nvnCommandBufferSetDepthBounds =
-        (PFNNVNCOMMANDBUFFERSETDEPTHBOUNDSPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetDepthBounds");
+        (PFNNVNCOMMANDBUFFERSETDEPTHBOUNDSPROC)deviceGetProcAddress(device, "nvnCommandBufferSetDepthBounds");
     pfnc_nvnCommandBufferSetDepthRanges =
-        (PFNNVNCOMMANDBUFFERSETDEPTHRANGESPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetDepthRanges");
+        (PFNNVNCOMMANDBUFFERSETDEPTHRANGESPROC)deviceGetProcAddress(device, "nvnCommandBufferSetDepthRanges");
     pfnc_nvnCommandBufferSetTiledCacheAction =
-        (PFNNVNCOMMANDBUFFERSETTILEDCACHEACTIONPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetTiledCacheAction");
-    pfnc_nvnCommandBufferSetTiledCacheTileSize =
-        (PFNNVNCOMMANDBUFFERSETTILEDCACHETILESIZEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetTiledCacheTileSize");
+        (PFNNVNCOMMANDBUFFERSETTILEDCACHEACTIONPROC)deviceGetProcAddress(device, "nvnCommandBufferSetTiledCacheAction");
+    pfnc_nvnCommandBufferSetTiledCacheTileSize = (PFNNVNCOMMANDBUFFERSETTILEDCACHETILESIZEPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferSetTiledCacheTileSize");
     pfnc_nvnCommandBufferBindSeparateTexture =
-        (PFNNVNCOMMANDBUFFERBINDSEPARATETEXTUREPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindSeparateTexture");
+        (PFNNVNCOMMANDBUFFERBINDSEPARATETEXTUREPROC)deviceGetProcAddress(device, "nvnCommandBufferBindSeparateTexture");
     pfnc_nvnCommandBufferBindSeparateSampler =
-        (PFNNVNCOMMANDBUFFERBINDSEPARATESAMPLERPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindSeparateSampler");
-    pfnc_nvnCommandBufferBindSeparateTextures =
-        (PFNNVNCOMMANDBUFFERBINDSEPARATETEXTURESPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindSeparateTextures");
-    pfnc_nvnCommandBufferBindSeparateSamplers =
-        (PFNNVNCOMMANDBUFFERBINDSEPARATESAMPLERSPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferBindSeparateSamplers");
+        (PFNNVNCOMMANDBUFFERBINDSEPARATESAMPLERPROC)deviceGetProcAddress(device, "nvnCommandBufferBindSeparateSampler");
+    pfnc_nvnCommandBufferBindSeparateTextures = (PFNNVNCOMMANDBUFFERBINDSEPARATETEXTURESPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferBindSeparateTextures");
+    pfnc_nvnCommandBufferBindSeparateSamplers = (PFNNVNCOMMANDBUFFERBINDSEPARATESAMPLERSPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferBindSeparateSamplers");
     pfnc_nvnCommandBufferSetStencilValueMask =
-        (PFNNVNCOMMANDBUFFERSETSTENCILVALUEMASKPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetStencilValueMask");
+        (PFNNVNCOMMANDBUFFERSETSTENCILVALUEMASKPROC)deviceGetProcAddress(device, "nvnCommandBufferSetStencilValueMask");
     pfnc_nvnCommandBufferSetStencilMask =
-        (PFNNVNCOMMANDBUFFERSETSTENCILMASKPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetStencilMask");
-    pfnc_nvnCommandBufferSetStencilRef = (PFNNVNCOMMANDBUFFERSETSTENCILREFPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetStencilRef");
-    pfnc_nvnCommandBufferSetBlendColor = (PFNNVNCOMMANDBUFFERSETBLENDCOLORPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetBlendColor");
-    pfnc_nvnCommandBufferSetPointSize = (PFNNVNCOMMANDBUFFERSETPOINTSIZEPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetPointSize");
-    pfnc_nvnCommandBufferSetLineWidth = (PFNNVNCOMMANDBUFFERSETLINEWIDTHPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetLineWidth");
-    pfnc_nvnCommandBufferSetPolygonOffsetClamp =
-        (PFNNVNCOMMANDBUFFERSETPOLYGONOFFSETCLAMPPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetPolygonOffsetClamp");
-    pfnc_nvnCommandBufferSetAlphaRef = (PFNNVNCOMMANDBUFFERSETALPHAREFPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetAlphaRef");
-    pfnc_nvnCommandBufferSetSampleMask = (PFNNVNCOMMANDBUFFERSETSAMPLEMASKPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetSampleMask");
-    pfnc_nvnCommandBufferSetRasterizerDiscard =
-        (PFNNVNCOMMANDBUFFERSETRASTERIZERDISCARDPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetRasterizerDiscard");
-    pfnc_nvnCommandBufferSetDepthClamp = (PFNNVNCOMMANDBUFFERSETDEPTHCLAMPPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSetDepthClamp");
+        (PFNNVNCOMMANDBUFFERSETSTENCILMASKPROC)deviceGetProcAddress(device, "nvnCommandBufferSetStencilMask");
+    pfnc_nvnCommandBufferSetStencilRef =
+        (PFNNVNCOMMANDBUFFERSETSTENCILREFPROC)deviceGetProcAddress(device, "nvnCommandBufferSetStencilRef");
+    pfnc_nvnCommandBufferSetBlendColor =
+        (PFNNVNCOMMANDBUFFERSETBLENDCOLORPROC)deviceGetProcAddress(device, "nvnCommandBufferSetBlendColor");
+    pfnc_nvnCommandBufferSetPointSize =
+        (PFNNVNCOMMANDBUFFERSETPOINTSIZEPROC)deviceGetProcAddress(device, "nvnCommandBufferSetPointSize");
+    pfnc_nvnCommandBufferSetLineWidth =
+        (PFNNVNCOMMANDBUFFERSETLINEWIDTHPROC)deviceGetProcAddress(device, "nvnCommandBufferSetLineWidth");
+    pfnc_nvnCommandBufferSetPolygonOffsetClamp = (PFNNVNCOMMANDBUFFERSETPOLYGONOFFSETCLAMPPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferSetPolygonOffsetClamp");
+    pfnc_nvnCommandBufferSetAlphaRef =
+        (PFNNVNCOMMANDBUFFERSETALPHAREFPROC)deviceGetProcAddress(device, "nvnCommandBufferSetAlphaRef");
+    pfnc_nvnCommandBufferSetSampleMask =
+        (PFNNVNCOMMANDBUFFERSETSAMPLEMASKPROC)deviceGetProcAddress(device, "nvnCommandBufferSetSampleMask");
+    pfnc_nvnCommandBufferSetRasterizerDiscard = (PFNNVNCOMMANDBUFFERSETRASTERIZERDISCARDPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferSetRasterizerDiscard");
+    pfnc_nvnCommandBufferSetDepthClamp =
+        (PFNNVNCOMMANDBUFFERSETDEPTHCLAMPPROC)deviceGetProcAddress(device, "nvnCommandBufferSetDepthClamp");
     pfnc_nvnCommandBufferSetConservativeRasterEnable =
         (PFNNVNCOMMANDBUFFERSETCONSERVATIVERASTERENABLEPROC)deviceGetProcAddress(
             device, "nvnCommandBufferSetConservativeRasterEnable");
@@ -1517,57 +1313,46 @@ void nvnLoadCProcs(const NVNdevice* device, PFNNVNDEVICEGETPROCADDRESSPROC devic
         (PFNNVNCOMMANDBUFFERSETSUBPIXELPRECISIONBIASPROC)deviceGetProcAddress(
             device, "nvnCommandBufferSetSubpixelPrecisionBias");
     pfnc_nvnCommandBufferCopyBufferToTexture =
-        (PFNNVNCOMMANDBUFFERCOPYBUFFERTOTEXTUREPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferCopyBufferToTexture");
+        (PFNNVNCOMMANDBUFFERCOPYBUFFERTOTEXTUREPROC)deviceGetProcAddress(device, "nvnCommandBufferCopyBufferToTexture");
     pfnc_nvnCommandBufferCopyTextureToBuffer =
-        (PFNNVNCOMMANDBUFFERCOPYTEXTURETOBUFFERPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferCopyTextureToBuffer");
-    pfnc_nvnCommandBufferCopyTextureToTexture =
-        (PFNNVNCOMMANDBUFFERCOPYTEXTURETOTEXTUREPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferCopyTextureToTexture");
+        (PFNNVNCOMMANDBUFFERCOPYTEXTURETOBUFFERPROC)deviceGetProcAddress(device, "nvnCommandBufferCopyTextureToBuffer");
+    pfnc_nvnCommandBufferCopyTextureToTexture = (PFNNVNCOMMANDBUFFERCOPYTEXTURETOTEXTUREPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferCopyTextureToTexture");
     pfnc_nvnCommandBufferCopyBufferToBuffer =
-        (PFNNVNCOMMANDBUFFERCOPYBUFFERTOBUFFERPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferCopyBufferToBuffer");
-    pfnc_nvnCommandBufferClearBuffer = (PFNNVNCOMMANDBUFFERCLEARBUFFERPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferClearBuffer");
-    pfnc_nvnCommandBufferClearTexture = (PFNNVNCOMMANDBUFFERCLEARTEXTUREPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferClearTexture");
-    pfnc_nvnCommandBufferClearTexturei = (PFNNVNCOMMANDBUFFERCLEARTEXTUREIPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferClearTexturei");
+        (PFNNVNCOMMANDBUFFERCOPYBUFFERTOBUFFERPROC)deviceGetProcAddress(device, "nvnCommandBufferCopyBufferToBuffer");
+    pfnc_nvnCommandBufferClearBuffer =
+        (PFNNVNCOMMANDBUFFERCLEARBUFFERPROC)deviceGetProcAddress(device, "nvnCommandBufferClearBuffer");
+    pfnc_nvnCommandBufferClearTexture =
+        (PFNNVNCOMMANDBUFFERCLEARTEXTUREPROC)deviceGetProcAddress(device, "nvnCommandBufferClearTexture");
+    pfnc_nvnCommandBufferClearTexturei =
+        (PFNNVNCOMMANDBUFFERCLEARTEXTUREIPROC)deviceGetProcAddress(device, "nvnCommandBufferClearTexturei");
     pfnc_nvnCommandBufferClearTextureui =
-        (PFNNVNCOMMANDBUFFERCLEARTEXTUREUIPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferClearTextureui");
+        (PFNNVNCOMMANDBUFFERCLEARTEXTUREUIPROC)deviceGetProcAddress(device, "nvnCommandBufferClearTextureui");
     pfnc_nvnCommandBufferUpdateUniformBuffer =
-        (PFNNVNCOMMANDBUFFERUPDATEUNIFORMBUFFERPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferUpdateUniformBuffer");
-    pfnc_nvnCommandBufferReportCounter = (PFNNVNCOMMANDBUFFERREPORTCOUNTERPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferReportCounter");
-    pfnc_nvnCommandBufferResetCounter = (PFNNVNCOMMANDBUFFERRESETCOUNTERPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferResetCounter");
-    pfnc_nvnCommandBufferReportValue = (PFNNVNCOMMANDBUFFERREPORTVALUEPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferReportValue");
+        (PFNNVNCOMMANDBUFFERUPDATEUNIFORMBUFFERPROC)deviceGetProcAddress(device, "nvnCommandBufferUpdateUniformBuffer");
+    pfnc_nvnCommandBufferReportCounter =
+        (PFNNVNCOMMANDBUFFERREPORTCOUNTERPROC)deviceGetProcAddress(device, "nvnCommandBufferReportCounter");
+    pfnc_nvnCommandBufferResetCounter =
+        (PFNNVNCOMMANDBUFFERRESETCOUNTERPROC)deviceGetProcAddress(device, "nvnCommandBufferResetCounter");
+    pfnc_nvnCommandBufferReportValue =
+        (PFNNVNCOMMANDBUFFERREPORTVALUEPROC)deviceGetProcAddress(device, "nvnCommandBufferReportValue");
     pfnc_nvnCommandBufferSetRenderEnable =
-        (PFNNVNCOMMANDBUFFERSETRENDERENABLEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetRenderEnable");
+        (PFNNVNCOMMANDBUFFERSETRENDERENABLEPROC)deviceGetProcAddress(device, "nvnCommandBufferSetRenderEnable");
     pfnc_nvnCommandBufferSetRenderEnableConditional =
         (PFNNVNCOMMANDBUFFERSETRENDERENABLECONDITIONALPROC)deviceGetProcAddress(
             device, "nvnCommandBufferSetRenderEnableConditional");
     pfnc_nvnCommandBufferSetRenderTargets =
-        (PFNNVNCOMMANDBUFFERSETRENDERTARGETSPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetRenderTargets");
-    pfnc_nvnCommandBufferDiscardColor = (PFNNVNCOMMANDBUFFERDISCARDCOLORPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferDiscardColor");
+        (PFNNVNCOMMANDBUFFERSETRENDERTARGETSPROC)deviceGetProcAddress(device, "nvnCommandBufferSetRenderTargets");
+    pfnc_nvnCommandBufferDiscardColor =
+        (PFNNVNCOMMANDBUFFERDISCARDCOLORPROC)deviceGetProcAddress(device, "nvnCommandBufferDiscardColor");
     pfnc_nvnCommandBufferDiscardDepthStencil =
-        (PFNNVNCOMMANDBUFFERDISCARDDEPTHSTENCILPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferDiscardDepthStencil");
-    pfnc_nvnCommandBufferDownsample = (PFNNVNCOMMANDBUFFERDOWNSAMPLEPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferDownsample");
+        (PFNNVNCOMMANDBUFFERDISCARDDEPTHSTENCILPROC)deviceGetProcAddress(device, "nvnCommandBufferDiscardDepthStencil");
+    pfnc_nvnCommandBufferDownsample =
+        (PFNNVNCOMMANDBUFFERDOWNSAMPLEPROC)deviceGetProcAddress(device, "nvnCommandBufferDownsample");
     pfnc_nvnCommandBufferTiledDownsample =
-        (PFNNVNCOMMANDBUFFERTILEDDOWNSAMPLEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferTiledDownsample");
-    pfnc_nvnCommandBufferDownsampleTextureView =
-        (PFNNVNCOMMANDBUFFERDOWNSAMPLETEXTUREVIEWPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferDownsampleTextureView");
+        (PFNNVNCOMMANDBUFFERTILEDDOWNSAMPLEPROC)deviceGetProcAddress(device, "nvnCommandBufferTiledDownsample");
+    pfnc_nvnCommandBufferDownsampleTextureView = (PFNNVNCOMMANDBUFFERDOWNSAMPLETEXTUREVIEWPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferDownsampleTextureView");
     pfnc_nvnCommandBufferTiledDownsampleTextureView =
         (PFNNVNCOMMANDBUFFERTILEDDOWNSAMPLETEXTUREVIEWPROC)deviceGetProcAddress(
             device, "nvnCommandBufferTiledDownsampleTextureView");
@@ -1578,101 +1363,75 @@ void nvnLoadCProcs(const NVNdevice* device, PFNNVNDEVICEGETPROCADDRESSPROC devic
     pfnc_nvnCommandBufferFenceSync =
         (PFNNVNCOMMANDBUFFERFENCESYNCPROC)deviceGetProcAddress(device, "nvnCommandBufferFenceSync");
     pfnc_nvnCommandBufferSetTexturePool =
-        (PFNNVNCOMMANDBUFFERSETTEXTUREPOOLPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetTexturePool");
+        (PFNNVNCOMMANDBUFFERSETTEXTUREPOOLPROC)deviceGetProcAddress(device, "nvnCommandBufferSetTexturePool");
     pfnc_nvnCommandBufferSetSamplerPool =
-        (PFNNVNCOMMANDBUFFERSETSAMPLERPOOLPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetSamplerPool");
-    pfnc_nvnCommandBufferSetShaderScratchMemory =
-        (PFNNVNCOMMANDBUFFERSETSHADERSCRATCHMEMORYPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetShaderScratchMemory");
-    pfnc_nvnCommandBufferSaveZCullData = (PFNNVNCOMMANDBUFFERSAVEZCULLDATAPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSaveZCullData");
+        (PFNNVNCOMMANDBUFFERSETSAMPLERPOOLPROC)deviceGetProcAddress(device, "nvnCommandBufferSetSamplerPool");
+    pfnc_nvnCommandBufferSetShaderScratchMemory = (PFNNVNCOMMANDBUFFERSETSHADERSCRATCHMEMORYPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferSetShaderScratchMemory");
+    pfnc_nvnCommandBufferSaveZCullData =
+        (PFNNVNCOMMANDBUFFERSAVEZCULLDATAPROC)deviceGetProcAddress(device, "nvnCommandBufferSaveZCullData");
     pfnc_nvnCommandBufferRestoreZCullData =
-        (PFNNVNCOMMANDBUFFERRESTOREZCULLDATAPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferRestoreZCullData");
+        (PFNNVNCOMMANDBUFFERRESTOREZCULLDATAPROC)deviceGetProcAddress(device, "nvnCommandBufferRestoreZCullData");
     pfnc_nvnCommandBufferSetCopyRowStride =
-        (PFNNVNCOMMANDBUFFERSETCOPYROWSTRIDEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetCopyRowStride");
+        (PFNNVNCOMMANDBUFFERSETCOPYROWSTRIDEPROC)deviceGetProcAddress(device, "nvnCommandBufferSetCopyRowStride");
     pfnc_nvnCommandBufferSetCopyImageStride =
-        (PFNNVNCOMMANDBUFFERSETCOPYIMAGESTRIDEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetCopyImageStride");
+        (PFNNVNCOMMANDBUFFERSETCOPYIMAGESTRIDEPROC)deviceGetProcAddress(device, "nvnCommandBufferSetCopyImageStride");
     pfnc_nvnCommandBufferGetCopyRowStride =
-        (PFNNVNCOMMANDBUFFERGETCOPYROWSTRIDEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferGetCopyRowStride");
+        (PFNNVNCOMMANDBUFFERGETCOPYROWSTRIDEPROC)deviceGetProcAddress(device, "nvnCommandBufferGetCopyRowStride");
     pfnc_nvnCommandBufferGetCopyImageStride =
-        (PFNNVNCOMMANDBUFFERGETCOPYIMAGESTRIDEPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferGetCopyImageStride");
-    pfnc_nvnCommandBufferDrawTexture = (PFNNVNCOMMANDBUFFERDRAWTEXTUREPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferDrawTexture");
+        (PFNNVNCOMMANDBUFFERGETCOPYIMAGESTRIDEPROC)deviceGetProcAddress(device, "nvnCommandBufferGetCopyImageStride");
+    pfnc_nvnCommandBufferDrawTexture =
+        (PFNNVNCOMMANDBUFFERDRAWTEXTUREPROC)deviceGetProcAddress(device, "nvnCommandBufferDrawTexture");
     pfnc_nvnProgramSetSubroutineLinkage =
-        (PFNNVNPROGRAMSETSUBROUTINELINKAGEPROC)deviceGetProcAddress(
-            device, "nvnProgramSetSubroutineLinkage");
-    pfnc_nvnCommandBufferSetProgramSubroutines =
-        (PFNNVNCOMMANDBUFFERSETPROGRAMSUBROUTINESPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferSetProgramSubroutines");
+        (PFNNVNPROGRAMSETSUBROUTINELINKAGEPROC)deviceGetProcAddress(device, "nvnProgramSetSubroutineLinkage");
+    pfnc_nvnCommandBufferSetProgramSubroutines = (PFNNVNCOMMANDBUFFERSETPROGRAMSUBROUTINESPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferSetProgramSubroutines");
     pfnc_nvnCommandBufferBindCoverageModulationTable =
         (PFNNVNCOMMANDBUFFERBINDCOVERAGEMODULATIONTABLEPROC)deviceGetProcAddress(
             device, "nvnCommandBufferBindCoverageModulationTable");
     pfnc_nvnCommandBufferResolveDepthBuffer =
-        (PFNNVNCOMMANDBUFFERRESOLVEDEPTHBUFFERPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferResolveDepthBuffer");
-    pfnc_nvnCommandBufferPushDebugGroupStatic =
-        (PFNNVNCOMMANDBUFFERPUSHDEBUGGROUPSTATICPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferPushDebugGroupStatic");
-    pfnc_nvnCommandBufferPushDebugGroupDynamic =
-        (PFNNVNCOMMANDBUFFERPUSHDEBUGGROUPDYNAMICPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferPushDebugGroupDynamic");
+        (PFNNVNCOMMANDBUFFERRESOLVEDEPTHBUFFERPROC)deviceGetProcAddress(device, "nvnCommandBufferResolveDepthBuffer");
+    pfnc_nvnCommandBufferPushDebugGroupStatic = (PFNNVNCOMMANDBUFFERPUSHDEBUGGROUPSTATICPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferPushDebugGroupStatic");
+    pfnc_nvnCommandBufferPushDebugGroupDynamic = (PFNNVNCOMMANDBUFFERPUSHDEBUGGROUPDYNAMICPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferPushDebugGroupDynamic");
     pfnc_nvnCommandBufferPushDebugGroup =
-        (PFNNVNCOMMANDBUFFERPUSHDEBUGGROUPPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferPushDebugGroup");
-    pfnc_nvnCommandBufferPopDebugGroup = (PFNNVNCOMMANDBUFFERPOPDEBUGGROUPPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferPopDebugGroup");
+        (PFNNVNCOMMANDBUFFERPUSHDEBUGGROUPPROC)deviceGetProcAddress(device, "nvnCommandBufferPushDebugGroup");
+    pfnc_nvnCommandBufferPopDebugGroup =
+        (PFNNVNCOMMANDBUFFERPOPDEBUGGROUPPROC)deviceGetProcAddress(device, "nvnCommandBufferPopDebugGroup");
     pfnc_nvnCommandBufferPopDebugGroupId =
-        (PFNNVNCOMMANDBUFFERPOPDEBUGGROUPIDPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferPopDebugGroupId");
-    pfnc_nvnCommandBufferInsertDebugMarkerStatic =
-        (PFNNVNCOMMANDBUFFERINSERTDEBUGMARKERSTATICPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferInsertDebugMarkerStatic");
+        (PFNNVNCOMMANDBUFFERPOPDEBUGGROUPIDPROC)deviceGetProcAddress(device, "nvnCommandBufferPopDebugGroupId");
+    pfnc_nvnCommandBufferInsertDebugMarkerStatic = (PFNNVNCOMMANDBUFFERINSERTDEBUGMARKERSTATICPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferInsertDebugMarkerStatic");
     pfnc_nvnCommandBufferInsertDebugMarkerDynamic =
         (PFNNVNCOMMANDBUFFERINSERTDEBUGMARKERDYNAMICPROC)deviceGetProcAddress(
             device, "nvnCommandBufferInsertDebugMarkerDynamic");
     pfnc_nvnCommandBufferInsertDebugMarker =
-        (PFNNVNCOMMANDBUFFERINSERTDEBUGMARKERPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferInsertDebugMarker");
+        (PFNNVNCOMMANDBUFFERINSERTDEBUGMARKERPROC)deviceGetProcAddress(device, "nvnCommandBufferInsertDebugMarker");
     pfnc_nvnCommandBufferGetMemoryCallback =
-        (PFNNVNCOMMANDBUFFERGETMEMORYCALLBACKPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferGetMemoryCallback");
-    pfnc_nvnCommandBufferGetMemoryCallbackData =
-        (PFNNVNCOMMANDBUFFERGETMEMORYCALLBACKDATAPROC)deviceGetProcAddress(
-            device, "nvnCommandBufferGetMemoryCallbackData");
-    pfnc_nvnCommandBufferIsRecording = (PFNNVNCOMMANDBUFFERISRECORDINGPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferIsRecording");
-    pfnc_nvnSyncInitialize =
-        (PFNNVNSYNCINITIALIZEPROC)deviceGetProcAddress(device, "nvnSyncInitialize");
+        (PFNNVNCOMMANDBUFFERGETMEMORYCALLBACKPROC)deviceGetProcAddress(device, "nvnCommandBufferGetMemoryCallback");
+    pfnc_nvnCommandBufferGetMemoryCallbackData = (PFNNVNCOMMANDBUFFERGETMEMORYCALLBACKDATAPROC)deviceGetProcAddress(
+        device, "nvnCommandBufferGetMemoryCallbackData");
+    pfnc_nvnCommandBufferIsRecording =
+        (PFNNVNCOMMANDBUFFERISRECORDINGPROC)deviceGetProcAddress(device, "nvnCommandBufferIsRecording");
+    pfnc_nvnSyncInitialize = (PFNNVNSYNCINITIALIZEPROC)deviceGetProcAddress(device, "nvnSyncInitialize");
     pfnc_nvnSyncFinalize = (PFNNVNSYNCFINALIZEPROC)deviceGetProcAddress(device, "nvnSyncFinalize");
-    pfnc_nvnSyncSetDebugLabel =
-        (PFNNVNSYNCSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnSyncSetDebugLabel");
-    pfnc_nvnQueueFenceSync =
-        (PFNNVNQUEUEFENCESYNCPROC)deviceGetProcAddress(device, "nvnQueueFenceSync");
+    pfnc_nvnSyncSetDebugLabel = (PFNNVNSYNCSETDEBUGLABELPROC)deviceGetProcAddress(device, "nvnSyncSetDebugLabel");
+    pfnc_nvnQueueFenceSync = (PFNNVNQUEUEFENCESYNCPROC)deviceGetProcAddress(device, "nvnQueueFenceSync");
     pfnc_nvnSyncWait = (PFNNVNSYNCWAITPROC)deviceGetProcAddress(device, "nvnSyncWait");
-    pfnc_nvnQueueWaitSync =
-        (PFNNVNQUEUEWAITSYNCPROC)deviceGetProcAddress(device, "nvnQueueWaitSync");
-    pfnc_nvnEventBuilderSetDefaults = (PFNNVNEVENTBUILDERSETDEFAULTSPROC)deviceGetProcAddress(
-        device, "nvnEventBuilderSetDefaults");
+    pfnc_nvnQueueWaitSync = (PFNNVNQUEUEWAITSYNCPROC)deviceGetProcAddress(device, "nvnQueueWaitSync");
+    pfnc_nvnEventBuilderSetDefaults =
+        (PFNNVNEVENTBUILDERSETDEFAULTSPROC)deviceGetProcAddress(device, "nvnEventBuilderSetDefaults");
     pfnc_nvnEventBuilderSetStorage =
         (PFNNVNEVENTBUILDERSETSTORAGEPROC)deviceGetProcAddress(device, "nvnEventBuilderSetStorage");
-    pfnc_nvnEventInitialize =
-        (PFNNVNEVENTINITIALIZEPROC)deviceGetProcAddress(device, "nvnEventInitialize");
-    pfnc_nvnEventFinalize =
-        (PFNNVNEVENTFINALIZEPROC)deviceGetProcAddress(device, "nvnEventFinalize");
-    pfnc_nvnEventGetValue =
-        (PFNNVNEVENTGETVALUEPROC)deviceGetProcAddress(device, "nvnEventGetValue");
+    pfnc_nvnEventInitialize = (PFNNVNEVENTINITIALIZEPROC)deviceGetProcAddress(device, "nvnEventInitialize");
+    pfnc_nvnEventFinalize = (PFNNVNEVENTFINALIZEPROC)deviceGetProcAddress(device, "nvnEventFinalize");
+    pfnc_nvnEventGetValue = (PFNNVNEVENTGETVALUEPROC)deviceGetProcAddress(device, "nvnEventGetValue");
     pfnc_nvnEventSignal = (PFNNVNEVENTSIGNALPROC)deviceGetProcAddress(device, "nvnEventSignal");
     pfnc_nvnCommandBufferWaitEvent =
         (PFNNVNCOMMANDBUFFERWAITEVENTPROC)deviceGetProcAddress(device, "nvnCommandBufferWaitEvent");
-    pfnc_nvnCommandBufferSignalEvent = (PFNNVNCOMMANDBUFFERSIGNALEVENTPROC)deviceGetProcAddress(
-        device, "nvnCommandBufferSignalEvent");
+    pfnc_nvnCommandBufferSignalEvent =
+        (PFNNVNCOMMANDBUFFERSIGNALEVENTPROC)deviceGetProcAddress(device, "nvnCommandBufferSignalEvent");
 }
 
 #ifdef __cplusplus

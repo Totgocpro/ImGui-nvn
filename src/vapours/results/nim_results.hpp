@@ -23,4 +23,4 @@ namespace ams::nim {
 
     R_DEFINE_ERROR_RESULT(HttpConnectionCanceled, 70);
 
-}
+} // namespace ams::nim

@@ -1,15 +1,17 @@
 #pragma once
 
-#include "types.h"
 #include "result.h"
+#include "types.h"
 
-namespace nn { namespace nifm {
+namespace nn {
+    namespace nifm {
 
-Result Initialize();
-void SubmitNetworkRequest();
-void SubmitNetworkRequestAndWait();
-void CancelNetworkRequest();
-bool IsNetworkRequestOnHold();
-bool IsNetworkAvailable();
+        Result Initialize();
+        void SubmitNetworkRequest();
+        void SubmitNetworkRequestAndWait();
+        void CancelNetworkRequest();
+        bool IsNetworkRequestOnHold();
+        bool IsNetworkAvailable();
 
-} }
+    } // namespace nifm
+} // namespace nn

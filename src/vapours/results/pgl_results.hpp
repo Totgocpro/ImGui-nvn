@@ -21,10 +21,10 @@ namespace ams::pgl {
 
     R_DEFINE_NAMESPACE_RESULT_MODULE(228);
 
-    R_DEFINE_ERROR_RESULT(NotAvailable,               2);
-    R_DEFINE_ERROR_RESULT(ApplicationNotRunning,      3);
-    R_DEFINE_ERROR_RESULT(BufferNotEnough,            4);
+    R_DEFINE_ERROR_RESULT(NotAvailable, 2);
+    R_DEFINE_ERROR_RESULT(ApplicationNotRunning, 3);
+    R_DEFINE_ERROR_RESULT(BufferNotEnough, 4);
     R_DEFINE_ERROR_RESULT(ApplicationContentNotFound, 5);
-    R_DEFINE_ERROR_RESULT(ContentMetaNotFound,        6);
+    R_DEFINE_ERROR_RESULT(ContentMetaNotFound, 6);
 
-}
+} // namespace ams::pgl

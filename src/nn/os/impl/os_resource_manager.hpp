@@ -22,24 +22,23 @@
 namespace nn::os::detail {
 
     class OsResourceManager {
-      private:
+    private:
         TickManager m_tick_manager{};
 
-      public:
+    public:
         OsResourceManager() = default;
 
         constexpr ALWAYS_INLINE TickManager& GetTickManager() { return m_tick_manager; }
     };
 
     class ResourceManagerHolder {
-      private:
+    private:
         static util::TypedStorage<OsResourceManager> s_resource_manager_storage;
 
-      private:
-        constexpr ResourceManagerHolder() { /* ... */
-        }
+    private:
+        constexpr ResourceManagerHolder() { /* ... */ }
 
-      public:
+    public:
         static ALWAYS_INLINE void InitializeResourceManagerInstance() {
             /* Construct the resource manager instance. */
             util::ConstructAt(s_resource_manager_storage);

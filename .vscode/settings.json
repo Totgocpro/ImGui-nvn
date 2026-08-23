@@ -1,12 +1,11 @@
 {
-    "clangd.arguments": [
-        "--compile-commands-dir=${workspaceFolder}/build",
-        "--header-insertion=never",
-        "--background-index"
-    ],
-    "C_Cpp.intelliSenseEngine": "disabled",
-    "editor.formatOnSave": true,
-    "[cpp]": {
-        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
-    }
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+  "[cpp]": {
+    "editor.defaultFormatter": "KylinIdeTeam.kylin-clangd"
+  },
+  "[c]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+  "clangd.format.style": "file"
 }

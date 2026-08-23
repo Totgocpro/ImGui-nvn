@@ -7,16 +7,16 @@ namespace rstl {
     class char_traits;
 
     class rmemory_allocator;
-}
+} // namespace rstl
 
 class CInputStream;
 class COutputStream;
 
 class CObjectId {
-    CObjectId(CInputStream &);
+    CObjectId(CInputStream&);
     void Invalid(void);
-    void FromString(rstl::basic_string<char,rstl::char_traits<char>,rstl::rmemory_allocator> const&);
-    void PutTo(COutputStream &);
+    void FromString(rstl::basic_string<char, rstl::char_traits<char>, rstl::rmemory_allocator> const&);
+    void PutTo(COutputStream&);
     void GetPutToSize(void);
     void operator<(CObjectId const&);
 };

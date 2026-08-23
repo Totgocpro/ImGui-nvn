@@ -24,9 +24,9 @@ namespace ams::time {
     R_DEFINE_ERROR_RESULT(NotInitialized, 0);
 
     R_DEFINE_ERROR_RESULT(NotComparable, 200);
-    R_DEFINE_ERROR_RESULT(Overflowed,    201);
+    R_DEFINE_ERROR_RESULT(Overflowed, 201);
 
     R_DEFINE_ABSTRACT_ERROR_RANGE(InvalidArgument, 900, 919);
-        R_DEFINE_ERROR_RESULT(InvalidPointer,   901);
+    R_DEFINE_ERROR_RESULT(InvalidPointer, 901);
 
-}
+} // namespace ams::time

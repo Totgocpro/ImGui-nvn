@@ -23,4 +23,4 @@ namespace ams::cal {
 
     R_DEFINE_ERROR_RESULT(CalibrationDataCrcError, 101);
 
-}
+} // namespace ams::cal

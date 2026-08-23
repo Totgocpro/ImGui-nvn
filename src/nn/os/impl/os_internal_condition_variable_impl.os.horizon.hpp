@@ -24,12 +24,11 @@ namespace nn::os::detail {
     class TimeoutHelper;
 
     class InternalConditionVariableImplByHorizon {
-      private:
+    private:
         u32 m_value;
 
-      public:
-        constexpr InternalConditionVariableImplByHorizon() : m_value(0) { /* ... */
-        }
+    public:
+        constexpr InternalConditionVariableImplByHorizon() : m_value(0) { /* ... */ }
 
         constexpr void Initialize() { m_value = 0; }
 

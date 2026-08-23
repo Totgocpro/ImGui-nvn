@@ -1,18 +1,18 @@
-#include <cmath>
 #include "imgui_impl_nvn.hpp"
-#include "imgui_hid_mappings.h"
-#include "lib.hpp"
 #include "helpers.h"
-#include "logger/Logger.hpp"
-#include "imgui_shader_bin.h"
 #include "helpers/memoryHelper.h"
+#include "imgui_hid_mappings.h"
+#include "imgui_shader_bin.h"
+#include "lib.hpp"
+#include "logger/Logger.hpp"
+#include <cmath>
 
+#include "nn/hid.h"
 #include "nn/os.h"
 #include <algorithm>
-#include "nn/hid.h"
 
-#include "helpers/InputHelper.h"
 #include "MemoryPoolMaker.h"
+#include "helpers/InputHelper.h"
 
 #define UBOSIZE 0x1000
 
@@ -22,7 +22,7 @@ typedef float Matrix44f[4][4];
 static Matrix44f projMatrix = {};
 
 // orthographic projection matrix calc from glm
-void orthoRH_ZO(Matrix44f &Result, float left, float right, float bottom, float top, float zNear, float zFar) {
+void orthoRH_ZO(Matrix44f& Result, float left, float right, float bottom, float top, float zNear, float zFar) {
 
     Result[0][0] = static_cast<float>(2) / (right - left);
     Result[0][1] = 0.0f;
@@ -36,20 +36,20 @@ void orthoRH_ZO(Matrix44f &Result, float left, float right, float bottom, float 
 
     Result[2][0] = 0.0f;
     Result[2][1] = 0.0f;
-    Result[2][2] = - static_cast<float>(1) / (zFar - zNear);
+    Result[2][2] = -static_cast<float>(1) / (zFar - zNear);
     Result[2][3] = 0.0f;
 
-    Result[3][0] = - (right + left) / (right - left);
-    Result[3][1] = - (top + bottom) / (top - bottom);
-    Result[3][2] = - zNear / (zFar - zNear);
+    Result[3][0] = -(right + left) / (right - left);
+    Result[3][1] = -(top + bottom) / (top - bottom);
+    Result[3][2] = -zNear / (zFar - zNear);
     Result[3][3] = 1.0f;
 }
 
 namespace ImguiNvnBackend {
 
-    NvnBackendData *getBackendData() {
-        ImGuiIO &io = ImGui::GetIO();
-        return (NvnBackendData *) io.BackendRendererUserData;
+    NvnBackendData* getBackendData() {
+        ImGuiIO& io = ImGui::GetIO();
+        return (NvnBackendData*)io.BackendRendererUserData;
     }
 
     // neat tool to cycle through all loaded textures in a texture pool
@@ -90,8 +90,8 @@ namespace ImguiNvnBackend {
 
             /* fun values with bd->device->GetTextureHandle(curId, 256):
              * 282 = Window Texture
-             * 393 = Some sort of render pass (shadow?) nvm it just seems to be the first occurrence of many more textures like it
-             * 257 = debug font texture
+             * 393 = Some sort of render pass (shadow?) nvm it just seems to be the first occurrence of many more
+             * textures like it 257 = debug font texture
              */
 
             return curId;
@@ -99,37 +99,21 @@ namespace ImguiNvnBackend {
     }
 
     // places ImDrawVerts, starting at startIndex, that use the x,y,width, and height values to define vertex coords
-    void createQuad(ImDrawVert *verts, int startIndex, int x, int y, int width, int height, ImU32 col) {
+    void createQuad(ImDrawVert* verts, int startIndex, int x, int y, int width, int height, ImU32 col) {
 
         float minXVal = x;
         float maxXVal = x + width;
-        float minYVal = y; // 400
+        float minYVal = y;          // 400
         float maxYVal = y + height; // 400
 
         // top left
-        ImDrawVert p1 = {
-                .pos = ImVec2(minXVal, minYVal),
-                .uv = ImVec2(0.0f, 0.0f),
-                .col = col
-        };
+        ImDrawVert p1 = {.pos = ImVec2(minXVal, minYVal), .uv = ImVec2(0.0f, 0.0f), .col = col};
         // top right
-        ImDrawVert p2 = {
-                .pos = ImVec2(minXVal, maxYVal),
-                .uv = ImVec2(0.0f, 1.0f),
-                .col = col
-        };
+        ImDrawVert p2 = {.pos = ImVec2(minXVal, maxYVal), .uv = ImVec2(0.0f, 1.0f), .col = col};
         // bottom left
-        ImDrawVert p3 = {
-                .pos = ImVec2(maxXVal, minYVal),
-                .uv = ImVec2(1.0f, 0.0f),
-                .col = col
-        };
+        ImDrawVert p3 = {.pos = ImVec2(maxXVal, minYVal), .uv = ImVec2(1.0f, 0.0f), .col = col};
         // bottom right
-        ImDrawVert p4 = {
-                .pos = ImVec2(maxXVal, maxYVal),
-                .uv = ImVec2(1.0f, 1.0f),
-                .col = col
-        };
+        ImDrawVert p4 = {.pos = ImVec2(maxXVal, maxYVal), .uv = ImVec2(1.0f, 1.0f), .col = col};
 
         verts[startIndex] = p4;
         verts[startIndex + 1] = p2;
@@ -164,7 +148,7 @@ namespace ImguiNvnBackend {
         Logger::log("Setting up ImGui Font.\n");
 
         auto bd = getBackendData();
-        ImGuiIO &io = ImGui::GetIO();
+        ImGuiIO& io = ImGui::GetIO();
 
         // init sampler and texture pools
 
@@ -193,7 +177,7 @@ namespace ImguiNvnBackend {
 
         // convert imgui font texels
 
-        unsigned char *pixels;
+        unsigned char* pixels;
         int width, height, pixelByteSize;
         io.Fonts->GetTexDataAsRGBA32(&pixels, &width, &height, &pixelByteSize);
         int texPoolSize = pixelByteSize * width * height;
@@ -205,11 +189,11 @@ namespace ImguiNvnBackend {
         }
 
         bd->texBuilder.SetDefaults()
-                .SetDevice(bd->device)
-                .SetTarget(nvn::TextureTarget::TARGET_2D)
-                .SetFormat(nvn::Format::RGBA8)
-                .SetSize2D(width, height)
-                .SetStorage(&bd->fontMemPool, 0);
+            .SetDevice(bd->device)
+            .SetTarget(nvn::TextureTarget::TARGET_2D)
+            .SetFormat(nvn::Format::RGBA8)
+            .SetSize2D(width, height)
+            .SetStorage(&bd->fontMemPool, 0);
 
         if (!bd->fontTexture.Initialize(&bd->texBuilder)) {
             Logger::log("Failed to Create Font Texture!\n");
@@ -218,22 +202,20 @@ namespace ImguiNvnBackend {
 
         // setup font texture
 
-        nvn::CopyRegion region = {
-                .xoffset = 0,
-                .yoffset = 0,
-                .zoffset = 0,
-                .width = bd->fontTexture.GetWidth(),
-                .height = bd->fontTexture.GetHeight(),
-                .depth = 1
-        };
+        nvn::CopyRegion region = {.xoffset = 0,
+                                  .yoffset = 0,
+                                  .zoffset = 0,
+                                  .width = bd->fontTexture.GetWidth(),
+                                  .height = bd->fontTexture.GetHeight(),
+                                  .depth = 1};
 
         bd->fontTexture.WriteTexels(nullptr, &region, pixels);
         bd->fontTexture.FlushTexels(nullptr, &region);
 
         bd->samplerBuilder.SetDefaults()
-                .SetDevice(bd->device)
-                .SetMinMagFilter(nvn::MinFilter::LINEAR, nvn::MagFilter::LINEAR)
-                .SetWrapMode(nvn::WrapMode::CLAMP, nvn::WrapMode::CLAMP, nvn::WrapMode::CLAMP);
+            .SetDevice(bd->device)
+            .SetMinMagFilter(nvn::MinFilter::LINEAR, nvn::MagFilter::LINEAR)
+            .SetWrapMode(nvn::WrapMode::CLAMP, nvn::WrapMode::CLAMP, nvn::WrapMode::CLAMP);
 
         if (!bd->fontSampler.Initialize(&bd->samplerBuilder)) {
             Logger::log("Failed to Init Font Sampler!\n");
@@ -254,7 +236,7 @@ namespace ImguiNvnBackend {
         return true;
     }
 
-    bool setupShaders(u8 *shaderBinary, ulong binarySize) {
+    bool setupShaders(u8* shaderBinary, ulong binarySize) {
 
         Logger::log("Setting up ImGui Shaders.\n");
 
@@ -265,24 +247,24 @@ namespace ImguiNvnBackend {
             return false;
         }
 
-        bd->shaderMemory = IM_NEW(MemoryBuffer)(binarySize, shaderBinary, nvn::MemoryPoolFlags::CPU_UNCACHED |
-                                                                          nvn::MemoryPoolFlags::GPU_CACHED |
-                                                                          nvn::MemoryPoolFlags::SHADER_CODE);
+        bd->shaderMemory = IM_NEW(MemoryBuffer)(binarySize, shaderBinary,
+                                                nvn::MemoryPoolFlags::CPU_UNCACHED | nvn::MemoryPoolFlags::GPU_CACHED |
+                                                    nvn::MemoryPoolFlags::SHADER_CODE);
 
         if (!bd->shaderMemory->IsBufferReady()) {
             Logger::log("Shader Memory Pool not Ready! Unable to continue.\n");
             return false;
         }
 
-        BinaryHeader offsetData = BinaryHeader((u32 *) shaderBinary);
+        BinaryHeader offsetData = BinaryHeader((u32*)shaderBinary);
 
         nvn::BufferAddress addr = bd->shaderMemory->GetBufferAddress();
 
-        nvn::ShaderData &vertShaderData = bd->shaderDatas[0];
+        nvn::ShaderData& vertShaderData = bd->shaderDatas[0];
         vertShaderData.data = addr + offsetData.mVertexDataOffset;
         vertShaderData.control = shaderBinary + offsetData.mVertexControlOffset;
 
-        nvn::ShaderData &fragShaderData = bd->shaderDatas[1];
+        nvn::ShaderData& fragShaderData = bd->shaderDatas[1];
         fragShaderData.data = addr + offsetData.mFragmentDataOffset;
         fragShaderData.control = shaderBinary + offsetData.mFragmentControlOffset;
 
@@ -305,7 +287,7 @@ namespace ImguiNvnBackend {
         // setup vertex attrib & stream
 
         bd->attribStates[0].SetDefaults().SetFormat(nvn::Format::RG32F, offsetof(ImDrawVert, pos)); // pos
-        bd->attribStates[1].SetDefaults().SetFormat(nvn::Format::RG32F, offsetof(ImDrawVert, uv)); // uv
+        bd->attribStates[1].SetDefaults().SetFormat(nvn::Format::RG32F, offsetof(ImDrawVert, uv));  // uv
         bd->attribStates[2].SetDefaults().SetFormat(nvn::Format::RGBA8, offsetof(ImDrawVert, col)); // color
 
         bd->streamState.SetDefaults().SetStride(sizeof(ImDrawVert));
@@ -315,15 +297,15 @@ namespace ImguiNvnBackend {
         return true;
     }
 
-    void InitBackend(const NvnBackendInitInfo &initInfo) {
-        ImGuiIO &io = ImGui::GetIO();
+    void InitBackend(const NvnBackendInitInfo& initInfo) {
+        ImGuiIO& io = ImGui::GetIO();
         EXL_ASSERT(!io.BackendRendererUserData, "Already Initialized Imgui Backend!");
 
         io.BackendPlatformName = "Switch";
         io.BackendRendererName = "imgui_impl_nvn";
         io.IniFilename = nullptr;
         io.MouseDrawCursor = false;
-        //io.ConfigFlags |= ImGuiConfigFlags_IsTouchScreen;
+        // io.ConfigFlags |= ImGuiConfigFlags_IsTouchScreen;
         io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;
         io.BackendFlags |= ImGuiBackendFlags_HasGamepad;
         io.BackendFlags |= ImGuiBackendFlags_RendererHasVtxOffset;
@@ -333,8 +315,8 @@ namespace ImguiNvnBackend {
         // calculate ortho matrix
         orthoRH_ZO(projMatrix, 0.0f, io.DisplaySize.x, io.DisplaySize.y, 0.0f, -1.0f, 1.0f);
 
-        auto *bd = IM_NEW(NvnBackendData)();
-        io.BackendRendererUserData = (void *) bd;
+        auto* bd = IM_NEW(NvnBackendData)();
+        io.BackendRendererUserData = (void*)bd;
 
         bd->device = initInfo.device;
         bd->queue = initInfo.queue;
@@ -357,59 +339,55 @@ namespace ImguiNvnBackend {
         }
     }
 
-    void ShutdownBackend() {
+    void ShutdownBackend() {}
 
-    }
-
-    void updateGamepad(ImGuiIO &io) {
-        for (auto [im_k, nx_k]: npad_mapping) {
-            if (InputHelper::isButtonPress((nn::hid::NpadButton) nx_k))
-                io.AddKeyEvent((ImGuiKey) im_k, true);
-            else if (InputHelper::isButtonRelease((nn::hid::NpadButton) nx_k))
-                io.AddKeyEvent((ImGuiKey) im_k, false);
+    void updateGamepad(ImGuiIO& io) {
+        for (auto [im_k, nx_k] : npad_mapping) {
+            if (InputHelper::isButtonPress((nn::hid::NpadButton)nx_k))
+                io.AddKeyEvent((ImGuiKey)im_k, true);
+            else if (InputHelper::isButtonRelease((nn::hid::NpadButton)nx_k))
+                io.AddKeyEvent((ImGuiKey)im_k, false);
         }
 
-    // Process Analog Sticks
-    auto ProcessStick = [&io](const nn::hid::AnalogStickState& Stick,
-                              ImGuiKey KeyLeft, ImGuiKey KeyRight,
-                              ImGuiKey KeyUp, ImGuiKey KeyDown)
-    {
-        constexpr float AnalogMax = 32767.0f;
-        constexpr float Deadzone = 0.15f;
+        // Process Analog Sticks
+        auto ProcessStick = [&io](const nn::hid::AnalogStickState& Stick, ImGuiKey KeyLeft, ImGuiKey KeyRight,
+                                  ImGuiKey KeyUp, ImGuiKey KeyDown) {
+            constexpr float AnalogMax = 32767.0f;
+            constexpr float Deadzone = 0.15f;
 
-        float AxisX = static_cast<float>(Stick.X) / AnalogMax;
-        float AxisY = static_cast<float>(Stick.Y) / AnalogMax;
+            float AxisX = static_cast<float>(Stick.X) / AnalogMax;
+            float AxisY = static_cast<float>(Stick.Y) / AnalogMax;
 
-        AxisX = std::clamp(AxisX, -1.0f, 1.0f);
-        AxisY = std::clamp(AxisY, -1.0f, 1.0f);
+            AxisX = std::clamp(AxisX, -1.0f, 1.0f);
+            AxisY = std::clamp(AxisY, -1.0f, 1.0f);
 
-        if (std::abs(AxisX) < Deadzone) AxisX = 0.0f;
-        if (std::abs(AxisY) < Deadzone) AxisY = 0.0f;
+            if (std::abs(AxisX) < Deadzone)
+                AxisX = 0.0f;
+            if (std::abs(AxisY) < Deadzone)
+                AxisY = 0.0f;
 
-        float ValueLeft  = AxisX < 0.0f ? -AxisX : 0.0f;
-        float ValueRight = AxisX > 0.0f ?  AxisX : 0.0f;
-        float ValueDown  = AxisY < 0.0f ? -AxisY : 0.0f;
-        float ValueUp    = AxisY > 0.0f ?  AxisY : 0.0f;
+            float ValueLeft = AxisX < 0.0f ? -AxisX : 0.0f;
+            float ValueRight = AxisX > 0.0f ? AxisX : 0.0f;
+            float ValueDown = AxisY < 0.0f ? -AxisY : 0.0f;
+            float ValueUp = AxisY > 0.0f ? AxisY : 0.0f;
 
-        // Submit analog events continuously every frame
-        io.AddKeyAnalogEvent(KeyLeft,  ValueLeft > 0.0f,  ValueLeft);
-        io.AddKeyAnalogEvent(KeyRight, ValueRight > 0.0f, ValueRight);
-        io.AddKeyAnalogEvent(KeyDown,  ValueDown > 0.0f,  ValueDown);
-        io.AddKeyAnalogEvent(KeyUp,    ValueUp > 0.0f,    ValueUp);
-    };
+            // Submit analog events continuously every frame
+            io.AddKeyAnalogEvent(KeyLeft, ValueLeft > 0.0f, ValueLeft);
+            io.AddKeyAnalogEvent(KeyRight, ValueRight > 0.0f, ValueRight);
+            io.AddKeyAnalogEvent(KeyDown, ValueDown > 0.0f, ValueDown);
+            io.AddKeyAnalogEvent(KeyUp, ValueUp > 0.0f, ValueUp);
+        };
 
-    ProcessStick(InputHelper::GetControllerState()->mAnalogStickL,
-                 ImGuiKey_GamepadLStickLeft, ImGuiKey_GamepadLStickRight,
-                 ImGuiKey_GamepadLStickUp, ImGuiKey_GamepadLStickDown);
+        ProcessStick(InputHelper::GetControllerState()->mAnalogStickL, ImGuiKey_GamepadLStickLeft,
+                     ImGuiKey_GamepadLStickRight, ImGuiKey_GamepadLStickUp, ImGuiKey_GamepadLStickDown);
 
-    ProcessStick(InputHelper::GetControllerState()->mAnalogStickR,
-                 ImGuiKey_GamepadRStickLeft, ImGuiKey_GamepadRStickRight,
-                 ImGuiKey_GamepadRStickUp, ImGuiKey_GamepadRStickDown);
+        ProcessStick(InputHelper::GetControllerState()->mAnalogStickR, ImGuiKey_GamepadRStickLeft,
+                     ImGuiKey_GamepadRStickRight, ImGuiKey_GamepadRStickUp, ImGuiKey_GamepadRStickDown);
     }
 
     void updateInput() {
 
-        ImGuiIO &io = ImGui::GetIO();
+        ImGuiIO& io = ImGui::GetIO();
 
         InputHelper::updatePadState(); // update input helper
 
@@ -417,12 +395,12 @@ namespace ImguiNvnBackend {
     }
 
     void newFrame() {
-        ImGuiIO &io = ImGui::GetIO();
-        auto *bd = getBackendData();
+        ImGuiIO& io = ImGui::GetIO();
+        auto* bd = getBackendData();
 
         nn::TimeSpan curTick = nn::os::GetSystemTick().ToTimeSpan();
         nn::TimeSpan prevTick(bd->lastTick);
-        io.DeltaTime = fabsf((float) (curTick - prevTick).GetNanoSeconds() / 1e9f);
+        io.DeltaTime = fabsf((float)(curTick - prevTick).GetNanoSeconds() / 1e9f);
 
         bd->lastTick = curTick;
 
@@ -463,29 +441,28 @@ namespace ImguiNvnBackend {
         bd->cmdBuf->SetSamplerPool(&bd->samplerPool);
     }
 
-    void renderDrawData(ImDrawData *drawData) {
+    void renderDrawData(ImDrawData* drawData) {
 
         // we dont need to process any data if it isnt valid
         if (!drawData->Valid) {
-//            Logger::log("Draw Data was Invalid! Skipping Render.");
+            //            Logger::log("Draw Data was Invalid! Skipping Render.");
             return;
         }
         // if we dont have any command lists to draw, we can stop here
         if (drawData->CmdLists.Size == 0) {
-//            Logger::log("Command List was Empty! Skipping Render.\n");
+            //            Logger::log("Command List was Empty! Skipping Render.\n");
             return;
         }
 
         // get both the main backend data and IO from ImGui
         auto bd = getBackendData();
-        ImGuiIO &io = ImGui::GetIO();
+        ImGuiIO& io = ImGui::GetIO();
 
         // if something went wrong during backend setup, don't try to render anything
         if (!bd->isInitialized) {
             Logger::log("Backend Data was not fully initialized!\n");
             return;
         }
-
 
         // initializes/resizes buffer used for all vertex data created by ImGui
         size_t totalVtxSize = drawData->TotalVtxCount * sizeof(ImDrawVert);
@@ -515,7 +492,6 @@ namespace ImguiNvnBackend {
             }
 
             bd->idxBuffer = IM_NEW(MemoryBuffer)(totalIdxSize);
-
         }
 
         // if we fail to resize/init either buffers, end execution before we try to use said invalid buffer(s)
@@ -527,14 +503,15 @@ namespace ImguiNvnBackend {
         bd->cmdBuf->BeginRecording(); // start recording our commands to the cmd buffer
 
         bd->cmdBuf->BindProgram(&bd->shaderProgram, nvn::ShaderStageBits::VERTEX |
-                                                    nvn::ShaderStageBits::FRAGMENT); // bind main imgui shader
+                                                        nvn::ShaderStageBits::FRAGMENT); // bind main imgui shader
 
         bd->cmdBuf->BindUniformBuffer(nvn::ShaderStage::VERTEX, 0, *bd->uniformMemory,
                                       UBOSIZE); // bind uniform block ptr
         bd->cmdBuf->UpdateUniformBuffer(*bd->uniformMemory, UBOSIZE, 0, sizeof(projMatrix),
                                         &projMatrix); // add projection matrix data to uniform data
 
-        setRenderStates(); // sets up the rest of the render state, required so that our shader properly gets drawn to the screen
+        setRenderStates(); // sets up the rest of the render state, required so that our shader properly gets drawn to
+                           // the screen
 
         size_t vtxOffset = 0, idxOffset = 0;
         nvn::TextureHandle boundTextureHandle = 0;
@@ -555,18 +532,15 @@ namespace ImguiNvnBackend {
             memcpy(bd->vtxBuffer->GetMemPtr() + vtxOffset, cmdList->VtxBuffer.Data, vtxSize);
             memcpy(bd->idxBuffer->GetMemPtr() + idxOffset, cmdList->IdxBuffer.Data, idxSize);
 
-            for (auto cmd: cmdList->CmdBuffer) {
+            for (auto cmd : cmdList->CmdBuffer) {
 
+                //                ImVec2 origRes(1280.0f, 720.0f);
+                //                ImVec2 newRes = io.DisplaySize; // (1600.0f, 900.0f);
 
-//                ImVec2 origRes(1280.0f, 720.0f);
-//                ImVec2 newRes = io.DisplaySize; // (1600.0f, 900.0f);
+                // clipping seems to be a bit more broken here than in my other repo, not exactly sure what's changed,
+                // but it's disabled for now.
 
-                // clipping seems to be a bit more broken here than in my other repo, not exactly sure what's changed, but it's disabled for now.
-
-                ImVec4 clipRect = ImVec4(cmd.ClipRect.x,
-                                         cmd.ClipRect.y,
-                                         cmd.ClipRect.z,
-                                         cmd.ClipRect.w);
+                ImVec4 clipRect = ImVec4(cmd.ClipRect.x, cmd.ClipRect.y, cmd.ClipRect.z, cmd.ClipRect.w);
 
                 ImVec2 clip_min(clipRect.x, clipRect.y);
                 ImVec2 clip_max(clipRect.z, clipRect.w);
@@ -575,13 +549,13 @@ namespace ImguiNvnBackend {
                 if (clip_max.x <= clip_min.x || clip_max.y <= clip_min.y)
                     continue;
 
-                bd->cmdBuf->SetViewport(0,0, io.DisplaySize.x, io.DisplaySize.y);
-//                bd->cmdBuf->SetScissor((int) clip_min.x, (int) clip_min.y,
-//                                       (int) clip_size.x, (int) clip_size.y);
-                bd->cmdBuf->SetScissor(0,0, io.DisplaySize.x, io.DisplaySize.y);
+                bd->cmdBuf->SetViewport(0, 0, io.DisplaySize.x, io.DisplaySize.y);
+                //                bd->cmdBuf->SetScissor((int) clip_min.x, (int) clip_min.y,
+                //                                       (int) clip_size.x, (int) clip_size.y);
+                bd->cmdBuf->SetScissor(0, 0, io.DisplaySize.x, io.DisplaySize.y);
 
                 // get texture ID from the command
-                nvn::TextureHandle TexID = *(nvn::TextureHandle *) cmd.GetTexID();
+                nvn::TextureHandle TexID = *(nvn::TextureHandle*)cmd.GetTexID();
                 // if our previous handle is different from the current, bind the texture
                 if (boundTextureHandle != TexID) {
                     boundTextureHandle = TexID;
@@ -589,10 +563,9 @@ namespace ImguiNvnBackend {
                 }
                 // draw our vertices using the indices stored in the buffer, offset by the current command index offset,
                 // as well as the current offset into our buffer.
-                bd->cmdBuf->DrawElementsBaseVertex(nvn::DrawPrimitive::TRIANGLES,
-                                                   nvn::IndexType::UNSIGNED_SHORT, cmd.ElemCount,
-                                                   (*bd->idxBuffer) + (cmd.IdxOffset * sizeof(ImDrawIdx)) + idxOffset,
-                                                   cmd.VtxOffset);
+                bd->cmdBuf->DrawElementsBaseVertex(
+                    nvn::DrawPrimitive::TRIANGLES, nvn::IndexType::UNSIGNED_SHORT, cmd.ElemCount,
+                    (*bd->idxBuffer) + (cmd.IdxOffset * sizeof(ImDrawIdx)) + idxOffset, cmd.VtxOffset);
             }
 
             vtxOffset += vtxSize;
@@ -604,4 +577,4 @@ namespace ImguiNvnBackend {
         bd->queue->SubmitCommands(1, &handle);
     }
 
-}
+} // namespace ImguiNvnBackend

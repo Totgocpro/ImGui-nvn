@@ -16,7 +16,7 @@ namespace nn::gfx {
     class ShaderInfo {
     public:
         void SetDefault(void);
-        void SetShaderCodePtr(nn::gfx::ShaderStage,void const*);
-        void *GetShaderCodePtr(nn::gfx::ShaderStage);
+        void SetShaderCodePtr(nn::gfx::ShaderStage, void const*);
+        void* GetShaderCodePtr(nn::gfx::ShaderStage);
     };
-}
+} // namespace nn::gfx

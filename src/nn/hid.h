@@ -1,12 +1,12 @@
 /**
-* @file hid.h
-* @brief Functions that help process gamepad inputs.
-*/
+ * @file hid.h
+ * @brief Functions that help process gamepad inputs.
+ */
 
 #pragma once
 
-#include <nx/types.h>
 #include <nn/util.h>
+#include <nx/types.h>
 
 namespace nn {
     namespace hid {
@@ -43,10 +43,10 @@ namespace nn {
             Palma = 28,
             Verification = 29,
             HandheldLeftB = 30, // (Left B button on NES controllers in Handheld mode)
-            LeftC = 31, // [12.0.0+] (Left C button in N64 controller)
-            UpC = 32, // [12.0.0+] (Up C button in N64 controller)
-            RightC = 33, // [12.0.0+] (Right C button in N64 controller)
-            DownC = 34, // [12.0.0+] (Down C button in N64 controller)
+            LeftC = 31,         // [12.0.0+] (Left C button in N64 controller)
+            UpC = 32,           // [12.0.0+] (Up C button in N64 controller)
+            RightC = 33,        // [12.0.0+] (Right C button in N64 controller)
+            DownC = 34,         // [12.0.0+] (Down C button in N64 controller)
         };
 
         enum class NpadAttribute {
@@ -59,21 +59,21 @@ namespace nn {
         };
 
         enum class NpadStyleTag {
-            NpadStyleFullKey = 0,         // (Pro Controller)
-            NpadStyleHandheld = 1,         // (Joy-Con controller in handheld mode)
-            NpadStyleJoyDual = 2,         // (Joy-Con controller in dual mode)
-            NpadStyleJoyLeft = 3,         // (Joy-Con left controller in single mode)
-            NpadStyleJoyRight = 4,         // (Joy-Con right controller in single mode)
-            NpadStyleGc = 5,             // (GameCube controller)
-            NpadStylePalma = 6,         // (Poké Ball Plus controller)
-            NpadStyleLark = 7,             // (NES/Famicom controller)
-            NpadStyleHandheldLark = 8,     // (NES/Famicom controller in handheld mode)
-            NpadStyleLucia = 9,         // (SNES controller)
-            NpadStyleLagon = 10,         // [12.0.0+] (N64 controller)
-            NpadStyleLager = 11,         // [13.0.0+] (Sega Genesis controller)
+            NpadStyleFullKey = 0,      // (Pro Controller)
+            NpadStyleHandheld = 1,     // (Joy-Con controller in handheld mode)
+            NpadStyleJoyDual = 2,      // (Joy-Con controller in dual mode)
+            NpadStyleJoyLeft = 3,      // (Joy-Con left controller in single mode)
+            NpadStyleJoyRight = 4,     // (Joy-Con right controller in single mode)
+            NpadStyleGc = 5,           // (GameCube controller)
+            NpadStylePalma = 6,        // (Poké Ball Plus controller)
+            NpadStyleLark = 7,         // (NES/Famicom controller)
+            NpadStyleHandheldLark = 8, // (NES/Famicom controller in handheld mode)
+            NpadStyleLucia = 9,        // (SNES controller)
+            NpadStyleLagon = 10,       // [12.0.0+] (N64 controller)
+            NpadStyleLager = 11,       // [13.0.0+] (Sega Genesis controller)
             // bits 12-28 Reserved
-            NpadStyleSystemExt = 29,     // (generic external controller)
-            NpadStyleSystem = 30,         // (generic controller)
+            NpadStyleSystemExt = 29, // (generic external controller)
+            NpadStyleSystem = 30,    // (generic controller)
             // bit 31 Reserved
         };
 
@@ -88,28 +88,16 @@ namespace nn {
             IsUnsuportedButtonPressedOnNpadSystemExt = 10,
             IsAbxyButtonOriented = 11,
             IsSlSrButtonOriented = 12,
-            IsPlusAvailable = 13, // [4.0.0+]
-            IsMinusAvailable = 14, // [4.0.0+]
+            IsPlusAvailable = 13,               // [4.0.0+]
+            IsMinusAvailable = 14,              // [4.0.0+]
             IsDirectionalButtonsAvailable = 15, // [8.0.0+]
         };
 
-        enum class TouchAttribute {
-            Transferable = 0,
-            IsConnected = 1
-        };
+        enum class TouchAttribute { Transferable = 0, IsConnected = 1 };
 
-        enum class MouseButton {
-            Left,
-            Right,
-            Middle,
-            Forward,
-            Back
-        };
+        enum class MouseButton { Left, Right, Middle, Forward, Back };
 
-        enum class MouseAttribute {
-            Transferable,
-            IsConnected
-        };
+        enum class MouseAttribute { Transferable, IsConnected };
 
         enum class KeyboardKey {
             A = 4,
@@ -298,22 +286,14 @@ namespace nn {
             char reserved[4];
         };
 
-        struct NpadFullKeyState : NpadBaseState {
-        };
-        struct NpadHandheldState : NpadBaseState {
-        };
-        struct NpadJoyDualState : NpadBaseState {
-        };
-        struct NpadJoyLeftState : NpadBaseState {
-        };
-        struct NpadJoyRightState : NpadBaseState {
-        };
-        struct NpadPalmaState : NpadBaseState {
-        };
-        struct NpadSystemState : NpadBaseState {
-        };
-        struct NpadSystemExtState : NpadBaseState {
-        };
+        struct NpadFullKeyState : NpadBaseState {};
+        struct NpadHandheldState : NpadBaseState {};
+        struct NpadJoyDualState : NpadBaseState {};
+        struct NpadJoyLeftState : NpadBaseState {};
+        struct NpadJoyRightState : NpadBaseState {};
+        struct NpadPalmaState : NpadBaseState {};
+        struct NpadSystemState : NpadBaseState {};
+        struct NpadSystemExtState : NpadBaseState {};
 
         struct ControllerSupportArg {
             u8 mMinPlayerCount;
@@ -347,42 +327,41 @@ namespace nn {
 
         void InitializeNpad();
 
-        void SetSupportedNpadIdType(uint const *, ulong);
+        void SetSupportedNpadIdType(uint const*, ulong);
 
         void SetSupportedNpadStyleSet(nn::util::BitFlagSet<32, nn::hid::NpadStyleTag>);
 
-        nn::hid::NpadStyleSet GetNpadStyleSet(uint const &port);
+        nn::hid::NpadStyleSet GetNpadStyleSet(uint const& port);
 
-        void GetNpadState(nn::hid::NpadFullKeyState *, uint const &port);
+        void GetNpadState(nn::hid::NpadFullKeyState*, uint const& port);
 
-        void GetNpadState(nn::hid::NpadHandheldState *, uint const &port);
+        void GetNpadState(nn::hid::NpadHandheldState*, uint const& port);
 
-        void GetNpadState(nn::hid::NpadJoyDualState *, uint const &port);
+        void GetNpadState(nn::hid::NpadJoyDualState*, uint const& port);
 
-        void GetNpadState(nn::hid::NpadJoyLeftState *, uint const &port);
+        void GetNpadState(nn::hid::NpadJoyLeftState*, uint const& port);
 
-        void GetNpadState(nn::hid::NpadJoyRightState *, uint const &port);
+        void GetNpadState(nn::hid::NpadJoyRightState*, uint const& port);
 
-        void GetNpadStates(nn::hid::NpadFullKeyState *, int, uint const &port);
+        void GetNpadStates(nn::hid::NpadFullKeyState*, int, uint const& port);
 
-        void GetNpadStates(nn::hid::NpadHandheldState *, int, uint const &port);
+        void GetNpadStates(nn::hid::NpadHandheldState*, int, uint const& port);
 
-        void GetNpadStates(nn::hid::NpadJoyDualState *, int, uint const &port);
+        void GetNpadStates(nn::hid::NpadJoyDualState*, int, uint const& port);
 
-        void GetNpadStates(nn::hid::NpadJoyLeftState *, int, uint const &port);
+        void GetNpadStates(nn::hid::NpadJoyLeftState*, int, uint const& port);
 
-        void GetNpadStates(nn::hid::NpadJoyRightState *, int, uint const &port);
+        void GetNpadStates(nn::hid::NpadJoyRightState*, int, uint const& port);
 
-        int ShowControllerSupport(nn::hid::ControllerSupportResultInfo *,
-                                  ControllerSupportArg const &);
+        int ShowControllerSupport(nn::hid::ControllerSupportResultInfo*, ControllerSupportArg const&);
 
         void InitializeMouse();
 
         void InitializeKeyboard();
 
-        void GetMouseState(nn::hid::MouseState *);
+        void GetMouseState(nn::hid::MouseState*);
 
-        void GetKeyboardState(nn::hid::KeyboardState *);
-        
-    }  // namespace hid
-}  // namespace nn
+        void GetKeyboardState(nn::hid::KeyboardState*);
+
+    } // namespace hid
+} // namespace nn

@@ -21,11 +21,11 @@ namespace ams::ns {
 
     R_DEFINE_NAMESPACE_RESULT_MODULE(16);
 
-    R_DEFINE_ERROR_RESULT(Canceled,                           90);
-    R_DEFINE_ERROR_RESULT(OutOfMaxRunningTask,               110);
-    R_DEFINE_ERROR_RESULT(CardUpdateNotSetup,                270);
-    R_DEFINE_ERROR_RESULT(CardUpdateNotPrepared,             280);
-    R_DEFINE_ERROR_RESULT(CardUpdateAlreadySetup,            290);
+    R_DEFINE_ERROR_RESULT(Canceled, 90);
+    R_DEFINE_ERROR_RESULT(OutOfMaxRunningTask, 110);
+    R_DEFINE_ERROR_RESULT(CardUpdateNotSetup, 270);
+    R_DEFINE_ERROR_RESULT(CardUpdateNotPrepared, 280);
+    R_DEFINE_ERROR_RESULT(CardUpdateAlreadySetup, 290);
     R_DEFINE_ERROR_RESULT(PrepareCardUpdateAlreadyRequested, 460);
 
-}
+} // namespace ams::ns

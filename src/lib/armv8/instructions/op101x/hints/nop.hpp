@@ -16,4 +16,4 @@ namespace exl::armv8::inst {
     };
 
     static_assert(Nop().Value() == 0xD503201F, "");
-}
+} // namespace exl::armv8::inst

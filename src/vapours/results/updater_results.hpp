@@ -22,9 +22,9 @@ namespace ams::updater {
     R_DEFINE_NAMESPACE_RESULT_MODULE(158);
 
     R_DEFINE_ERROR_RESULT(BootImagePackageNotFound, 2);
-    R_DEFINE_ERROR_RESULT(InvalidBootImagePackage,  3);
-    R_DEFINE_ERROR_RESULT(TooSmallWorkBuffer,       4);
-    R_DEFINE_ERROR_RESULT(NotAlignedWorkBuffer,     5);
-    R_DEFINE_ERROR_RESULT(NeedsRepairBootImages,    6);
+    R_DEFINE_ERROR_RESULT(InvalidBootImagePackage, 3);
+    R_DEFINE_ERROR_RESULT(TooSmallWorkBuffer, 4);
+    R_DEFINE_ERROR_RESULT(NotAlignedWorkBuffer, 5);
+    R_DEFINE_ERROR_RESULT(NeedsRepairBootImages, 6);
 
-}
+} // namespace ams::updater

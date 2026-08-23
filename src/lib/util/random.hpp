@@ -8,4 +8,4 @@ namespace exl::util {
 
     /* TODO: remove along with libnx. */
     extern "C" u64 exl_random();
-}
+} // namespace exl::util

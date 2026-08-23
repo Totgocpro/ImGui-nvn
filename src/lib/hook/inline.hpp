@@ -4,15 +4,14 @@
 
 #include "base.hpp"
 
-#define HOOK_DEFINE_INLINE(name)                        \
-struct name : public ::exl::hook::impl::InlineHook<name>
+#define HOOK_DEFINE_INLINE(name) struct name : public ::exl::hook::impl::InlineHook<name>
 
 namespace exl::hook::impl {
 
-    template<typename Derived>
+    template <typename Derived>
     struct InlineHook {
-        
-        template<typename T = Derived>
+
+        template <typename T = Derived>
         using CallbackFuncPtr = decltype(&T::Callback);
 
         static ALWAYS_INLINE void InstallAtOffset(ptrdiff_t address) {
@@ -23,9 +22,8 @@ namespace exl::hook::impl {
 
         static ALWAYS_INLINE void InstallAtPtr(uintptr_t ptr) {
             _HOOK_STATIC_CALLBACK_ASSERT();
-            
+
             hook::HookInline(ptr, Derived::Callback);
         }
-
     };
-}
+} // namespace exl::hook::impl

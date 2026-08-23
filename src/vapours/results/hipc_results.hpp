@@ -22,20 +22,20 @@ namespace ams::sf::hipc {
     R_DEFINE_NAMESPACE_RESULT_MODULE(11);
 
     R_DEFINE_ABSTRACT_ERROR_RANGE(OutOfResource, 100, 299);
-        R_DEFINE_ERROR_RESULT(OutOfSessionMemory,    102);
-        R_DEFINE_ERROR_RANGE (OutOfSessions,         131, 139);
-        R_DEFINE_ERROR_RESULT(PointerBufferTooSmall, 141);
+    R_DEFINE_ERROR_RESULT(OutOfSessionMemory, 102);
+    R_DEFINE_ERROR_RANGE(OutOfSessions, 131, 139);
+    R_DEFINE_ERROR_RESULT(PointerBufferTooSmall, 141);
 
-        R_DEFINE_ERROR_RESULT(OutOfDomains,          200);
+    R_DEFINE_ERROR_RESULT(OutOfDomains, 200);
 
-    R_DEFINE_ERROR_RESULT(SessionClosed,        301);
+    R_DEFINE_ERROR_RESULT(SessionClosed, 301);
 
-    R_DEFINE_ERROR_RESULT(InvalidRequestSize,   402);
-    R_DEFINE_ERROR_RESULT(UnknownCommandType,   403);
+    R_DEFINE_ERROR_RESULT(InvalidRequestSize, 402);
+    R_DEFINE_ERROR_RESULT(UnknownCommandType, 403);
 
-    R_DEFINE_ERROR_RESULT(InvalidCmifRequest,   420);
+    R_DEFINE_ERROR_RESULT(InvalidCmifRequest, 420);
 
-    R_DEFINE_ERROR_RESULT(TargetNotDomain,      491);
+    R_DEFINE_ERROR_RESULT(TargetNotDomain, 491);
     R_DEFINE_ERROR_RESULT(DomainObjectNotFound, 492);
 
-}
+} // namespace ams::sf::hipc

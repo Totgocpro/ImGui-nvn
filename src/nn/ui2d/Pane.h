@@ -5,21 +5,18 @@
 
 #pragma once
 
-#include "types.h"
 #include "sead/runtime.h"
+#include "types.h"
 
-namespace nn
-{
-    namespace ui2d
-    {
+namespace nn {
+    namespace ui2d {
         class AnimTransform;
         class Layout;
 
-        class Pane
-        {
+        class Pane {
         public:
             Pane();
-            Pane(nn::ui2d::Pane const &);
+            Pane(nn::ui2d::Pane const&);
 
             virtual ~Pane();
 
@@ -32,16 +29,16 @@ namespace nn
             virtual u32 GetMaterialCount() const;
             virtual u64* GetMaterial(s32) const;
 
-            virtual void BindAnimation(nn::ui2d::AnimTransform *, bool, bool);
-            virtual void UnbindAnimation(nn::ui2d::AnimTransform *, bool);
+            virtual void BindAnimation(nn::ui2d::AnimTransform*, bool, bool);
+            virtual void UnbindAnimation(nn::ui2d::AnimTransform*, bool);
 
             void Initialize();
-            void SetName(char const *);
-            void SetUserData(char const *);
-            void AppendChild(nn::ui2d::Pane *);
-            void PrependChild(nn::ui2d::Pane *);
-            void InsertChild(nn::ui2d::Pane *, nn::ui2d::Pane *);
-            void RemoveChild(nn::ui2d::Pane *);
+            void SetName(char const*);
+            void SetUserData(char const*);
+            void AppendChild(nn::ui2d::Pane*);
+            void PrependChild(nn::ui2d::Pane*);
+            void InsertChild(nn::ui2d::Pane*, nn::ui2d::Pane*);
+            void RemoveChild(nn::ui2d::Pane*);
             void GetVertexPos() const;
 
             nn::ui2d::Pane* mParent; // _8
@@ -49,20 +46,20 @@ namespace nn
             u64 _18;
             u64 _20;
             u64 _28;
-            u32 mPositionX; // _30
-            u32 mPositionY; // _34
-            u32 mPositionZ; // _38
-            u32 mRotationX; // _3C
-            u32 mRotationY; // _40
-            u32 mRotationZ; // _44
-            u32 mScaleX; // _48
-            u32 mScaleY; // _4C
-            u32 mSizeX; // _50
-            u32 mSizeY; // _54
-            u8 mFlags; // _58 (pane + 0x8)
-            u8 mAlpha; // _59
+            u32 mPositionX;     // _30
+            u32 mPositionY;     // _34
+            u32 mPositionZ;     // _38
+            u32 mRotationX;     // _3C
+            u32 mRotationY;     // _40
+            u32 mRotationZ;     // _44
+            u32 mScaleX;        // _48
+            u32 mScaleY;        // _4C
+            u32 mSizeX;         // _50
+            u32 mSizeY;         // _54
+            u8 mFlags;          // _58 (pane + 0x8)
+            u8 mAlpha;          // _59
             u8 mAlphaInfluence; // _5A
-            u8 mOriginFlags; // _5B
+            u8 mOriginFlags;    // _5B
             u32 _5C;
             u64 _60;
             u64 _68;
@@ -72,12 +69,12 @@ namespace nn
             u64 _A0;
             u64 _A8;
             void* mAnimExtUserData; // _B0
-            char[0x18] mPanelName; // _B8
+            char[0x18] mPanelName;  // _B8
             u8 _D0;
-            char [8] mUserData; // _D1
+            char[8] mUserData; // _D1
             u8 _D9;
             u16 _DA;
             u32 _DC;
         };
-    };
-};
+    }; // namespace ui2d
+}; // namespace nn

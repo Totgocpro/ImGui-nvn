@@ -22,6 +22,6 @@ namespace ams::psc {
     R_DEFINE_NAMESPACE_RESULT_MODULE(138);
 
     R_DEFINE_ERROR_RESULT(AlreadyInitialized, 2);
-    R_DEFINE_ERROR_RESULT(NotInitialized,     3);
+    R_DEFINE_ERROR_RESULT(NotInitialized, 3);
 
-}
+} // namespace ams::psc

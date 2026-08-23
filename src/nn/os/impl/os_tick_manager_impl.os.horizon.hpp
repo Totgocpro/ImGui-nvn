@@ -23,9 +23,8 @@
 namespace nn::os::detail {
 
     class TickManagerImpl {
-      public:
-        constexpr TickManagerImpl() { /* ... */
-        }
+    public:
+        constexpr TickManagerImpl() { /* ... */ }
 
         ALWAYS_INLINE Tick GetTick() const {
             s64 tick;

@@ -21,22 +21,22 @@ namespace ams::sm {
 
     R_DEFINE_NAMESPACE_RESULT_MODULE(21);
 
-    R_DEFINE_ERROR_RESULT(OutOfProcesses,        1);
-    R_DEFINE_ERROR_RESULT(InvalidClient,         2);
-    R_DEFINE_ERROR_RESULT(OutOfSessions,         3);
-    R_DEFINE_ERROR_RESULT(AlreadyRegistered,     4);
-    R_DEFINE_ERROR_RESULT(OutOfServices,         5);
-    R_DEFINE_ERROR_RESULT(InvalidServiceName,    6);
-    R_DEFINE_ERROR_RESULT(NotRegistered,         7);
-    R_DEFINE_ERROR_RESULT(NotAllowed,            8);
+    R_DEFINE_ERROR_RESULT(OutOfProcesses, 1);
+    R_DEFINE_ERROR_RESULT(InvalidClient, 2);
+    R_DEFINE_ERROR_RESULT(OutOfSessions, 3);
+    R_DEFINE_ERROR_RESULT(AlreadyRegistered, 4);
+    R_DEFINE_ERROR_RESULT(OutOfServices, 5);
+    R_DEFINE_ERROR_RESULT(InvalidServiceName, 6);
+    R_DEFINE_ERROR_RESULT(NotRegistered, 7);
+    R_DEFINE_ERROR_RESULT(NotAllowed, 8);
     R_DEFINE_ERROR_RESULT(TooLargeAccessControl, 9);
 
     /* Results 1000-2000 used as extension for Atmosphere Mitm. */
     namespace mitm {
 
         R_DEFINE_ERROR_RESULT(ShouldForwardToSession, 1000);
-        R_DEFINE_ERROR_RESULT(ProcessNotAssociated,   1100);
+        R_DEFINE_ERROR_RESULT(ProcessNotAssociated, 1100);
 
-    }
+    } // namespace mitm
 
-}
+} // namespace ams::sm

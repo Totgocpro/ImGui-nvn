@@ -1,20 +1,20 @@
 #include "Logger.hpp"
-#include "socket.h"
-#include "nifm.h"
-#include "util.h"
 #include "lib.hpp"
 #include "lib/nx/kernel/svc.h"
+#include "nifm.h"
+#include "socket.h"
+#include "util.h"
 
 #define ISEMU false
 
 char socketPool[0x600000 + 0x20000] __attribute__((aligned(0x1000)));
 
-Logger &Logger::instance() {
+Logger& Logger::instance() {
     static Logger instance;
     return instance;
 }
 
-nn::Result Logger::init(const char *ip, u16 port) {
+nn::Result Logger::init(const char* ip, u16 port) {
     in_addr hostAddress = {0};
     sockaddr serverAddress = {0};
 
@@ -34,7 +34,8 @@ nn::Result Logger::init(const char *ip, u16 port) {
 
     nn::nifm::SubmitNetworkRequest();
 
-    while (nn::nifm::IsNetworkRequestOnHold()) {}
+    while (nn::nifm::IsNetworkRequestOnHold()) {
+    }
 
     if (!nn::nifm::IsNetworkAvailable()) {
         mState = LoggerState::UNAVAILABLE;
@@ -63,7 +64,7 @@ nn::Result Logger::init(const char *ip, u16 port) {
     return result;
 }
 
-void Logger::log(const char *fmt, ...) {
+void Logger::log(const char* fmt, ...) {
     va_list args;
     va_start(args, fmt);
 
@@ -80,7 +81,7 @@ void Logger::log(const char *fmt, ...) {
     }
 }
 
-void Logger::log(const char *fmt, va_list args) {
+void Logger::log(const char* fmt, va_list args) {
     char buffer[0x500] = {};
 
     // Format the variadic arguments into the buffer
@@ -91,6 +92,5 @@ void Logger::log(const char *fmt, va_list args) {
     if (length > 0) {
         // Send the formatted string to the debug output
         svcOutputDebugString(buffer, static_cast<size_t>(length));
-}
-
+    }
 }
